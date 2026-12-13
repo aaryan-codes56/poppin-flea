@@ -3,7 +3,8 @@ import Image from 'next/image';
 import Icon from '../ui/Icon';
 import StringLights from '../ui/StringLights';
 import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, whatsappLink, SITE } from '@/lib/config/site';
-import { WINTER_CARNIVAL as E, VENUE_TBA_LABEL } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import VenueChip from '../ui/VenueChip';
 import styles from './layout.module.css';
 
 // No admin links here, on purpose.
@@ -47,7 +48,7 @@ export default function Footer() {
                 <Icon name="pin" size={18} /> {E.locationLabel}
               </li>
               <li>
-                <span className="chip chip-tba">{VENUE_TBA_LABEL}</span>
+                <VenueChip location="footer" />
               </li>
             </ul>
           </div>

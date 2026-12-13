@@ -23,7 +23,7 @@ function Closed() {
         <h2>Table bookings are closed right now</h2>
         <p>
           Table reservations were available for {TABLE_BOOKING.edition} at {TABLE_BOOKING.venue.name}. If table bookings open for {E.fullName}, you’ll
-          be able to reserve here once the venue is announced.
+          be able to reserve here.
         </p>
         <div className="btn-row">
           <Link href="/winter-carnival" className="btn btn-burgundy">

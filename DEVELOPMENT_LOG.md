@@ -53,3 +53,10 @@ All work was done locally on 10 November 2026. Nothing was committed, pushed or 
 - **Form tapping issues:** error messages no longer pop in when leaving a field (they moved the next field mid-tap); errors show on submit. Removed the tap delay (`touch-action: manipulation`), added scroll margins so focused fields aren't hidden under the navbar, and made the consent row a larger target.
 - **Local dev crashes:** iCloud Desktop sync was creating duplicate files ("LOG 2") inside the Next.js cache. The cache now lives in `.next.nosync` (ignored by iCloud), with `.next` as a symlink, local only.
 - README rewritten as a project showcase with screenshots; local test password removed from public docs.
+
+## 9. Venue confirmed (13 Dec 2026)
+- Venue set to **Cafe The Cartel**, Vidyapati Marg, beside Vidyapati Bhawan, Lodipur, Patna 800001 (near Income Tax Golamber), the same venue as Poppin Christmas 2025, in `lib/config/event.js`.
+- New `VenueChip` component replaces every "Venue to be announced" badge; it shows the venue name and opens Google Maps.
+- Updated: event page "At a glance" (address + directions), stall info table, stall spotlight list, FAQs, homepage and event page search descriptions, Event structured data (street address + postcode), vendor confirmation email, About copy, newsletter and Instagram copy.
+- Social preview image regenerated with "Cafe The Cartel · Patna" under a new file name so WhatsApp and Instagram fetch the new version.
+- Daily timings are still "to be announced".

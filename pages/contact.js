@@ -6,7 +6,8 @@ import Icon from '@/components/ui/Icon';
 import Faq from '@/components/ui/Faq';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
-import { WINTER_CARNIVAL as E, VENUE_TBA_LABEL } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import VenueChip from '@/components/ui/VenueChip';
 import { FAQS } from '@/lib/data/faqs';
 import { track } from '@/lib/analytics';
 import p from '@/styles/pages.module.css';
@@ -33,7 +34,7 @@ export default function Contact() {
     {
       icon: 'instagram',
       title: 'Instagram',
-      body: 'Updates, the venue reveal and DMs.',
+      body: 'Updates, the brand line-up and DMs.',
       action: CONTACT.instagramHandle,
       href: CONTACT.instagramUrl,
       external: true,
@@ -79,7 +80,7 @@ export default function Contact() {
             <div>
               <p className="eyebrow">{E.fullName}</p>
               <p className={p.contactStripText}>
-                {E.dateLabelLong} · {E.locationLabel} · <span className="chip chip-tba">{VENUE_TBA_LABEL}</span>
+                {E.dateLabelLong} · {E.locationLabel} · <VenueChip location="contact" />
               </p>
             </div>
             <Link href="/book-a-stall" className="btn btn-burgundy">

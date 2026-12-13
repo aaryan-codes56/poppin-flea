@@ -40,7 +40,7 @@ export default function Newsletter() {
           <div>
             <p className="eyebrow">Event updates</p>
             <h2 id="news-title" className={f.newsTitle}>
-              Be first to hear the <span className="display-italic">venue reveal.</span>
+              Be first to hear the <span className="display-italic">brand line-up.</span>
             </h2>
             <p className="muted">Occasional emails about Poppin events. No spam, unsubscribe in one click.</p>
           </div>

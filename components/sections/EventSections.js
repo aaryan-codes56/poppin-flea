@@ -4,7 +4,8 @@ import Icon from '../ui/Icon';
 import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
 import ContactButtons from '../ui/ContactButtons';
-import { WINTER_CARNIVAL as E, EXPECTATIONS, VENUE_TBA_LABEL } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E, EXPECTATIONS, venueText } from '@/lib/config/event';
+import VenueChip from '../ui/VenueChip';
 import { CONTACT } from '@/lib/config/site';
 import { ANNOUNCEMENT_TYPES } from '@/lib/config/crm';
 import { TiltBox } from '../ui/motion';
@@ -104,8 +105,7 @@ export function CarnivalAbout() {
         </ol>
         <Reveal className={s.carnivalFoot}>
           <p className="muted">
-            <Icon name="pin" size={18} /> {E.locationLabel} · <span className="chip chip-tba">{VENUE_TBA_LABEL}</span> · Daily timings will be announced
-            officially.
+            <Icon name="pin" size={18} /> {E.locationLabel} · <VenueChip location="three_days" /> · Daily timings will be announced officially.
           </p>
           <Link href="/winter-carnival" className="btn btn-outline">
             Everything about the carnival <Icon name="arrowRight" />
@@ -146,7 +146,7 @@ export function StallSpotlight() {
     'Stall pre-bookings are now open',
     'Limited stalls available',
     '23, 24 & 25 December',
-    'Venue to be announced',
+    `Venue: ${venueText({ withArea: false })}`,
   ];
   return (
     <section className={`section ${s.spotlight} tone-dark`} aria-labelledby="spotlight-title">

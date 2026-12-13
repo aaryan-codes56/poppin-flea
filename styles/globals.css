@@ -498,6 +498,16 @@ h2 {
   white-space: nowrap;
 }
 
+.chip-venue {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background var(--dur), transform var(--dur-fast);
+}
+.chip-venue:hover {
+  transform: translateY(-1px);
+}
 .chip-tba {
   background: rgba(244, 217, 47, 0.14);
   border-color: rgba(244, 217, 47, 0.55);

@@ -13,7 +13,8 @@ import { EventFacts, Stamp } from '@/components/sections/Hero';
 import { WhatToExpect, Announcements } from '@/components/sections/EventSections';
 import { BrandWall } from '@/components/sections/Showcase';
 import Newsletter from '@/components/forms/Newsletter';
-import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, VENUE_TBA_LABEL } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced } from '@/lib/config/event';
+import VenueChip from '@/components/ui/VenueChip';
 import { CONTACT } from '@/lib/config/site';
 import { FAQS } from '@/lib/data/faqs';
 import { eventSchema, faqSchema, graph } from '@/lib/schema';
@@ -28,7 +29,7 @@ export default function WinterCarnival({ announcements }) {
     ['Booking status', 'Pre-bookings open'],
     ['Availability', 'Limited stalls'],
     ['Dates', E.dateLabelLong],
-    ['Location', `${E.locationLabel} · ${VENUE_TBA_LABEL}`],
+    ['Venue', isVenueAnnounced() ? `${E.venue.name}, ${E.venue.address}` : venueText()],
     ['Stall price', E.stalls.price || PENDING],
     ['Stall size & inclusions', E.stalls.dimensions || E.stalls.inclusions || PENDING],
     ['Power & furniture', E.stalls.power || PENDING],
@@ -40,7 +41,7 @@ export default function WinterCarnival({ announcements }) {
       overlayNav
       seo={{
         title: `${E.fullName} — Stalls open · 23–25 Dec, Patna`,
-        description: `${E.headline} ${E.description} Venue to be announced. Book a stall: call ${CONTACT.phone}.`,
+        description: `${E.headline} 23–25 December 2026 at ${venueText()}. ${E.description} Book a stall: call ${CONTACT.phone}.`,
         jsonLd: graph(eventSchema(), faqSchema(FAQS)),
       }}
     >
@@ -93,8 +94,8 @@ export default function WinterCarnival({ announcements }) {
               <p className={p.bigQuote}>{E.description}</p>
               <p>
                 Expect shopping from independent businesses, fashion and lifestyle labels, handmade products, food and refreshments and plenty of
-                unique finds, all wrapped in Christmas and New Year atmosphere. More details, including the venue and daily timings, will be
-                announced officially.
+                unique finds, all wrapped in Christmas and New Year atmosphere, at Cafe The Cartel on Vidyapati Marg, the home of Poppin
+                Christmas 2025. Daily timings will be announced officially.
               </p>
             </Reveal>
             <Reveal className={p.shareBox}>
@@ -121,7 +122,19 @@ export default function WinterCarnival({ announcements }) {
               <div>
                 <dt>Venue</dt>
                 <dd>
-                  <span className="chip chip-tba">{VENUE_TBA_LABEL}</span>
+                  {isVenueAnnounced() ? (
+                    <>
+                      {E.venue.name}
+                      <span className={p.venueAddr}>
+                        {E.venue.address} · {E.venue.landmark}
+                      </span>
+                      <a href={E.venue.mapUrl} target="_blank" rel="noopener noreferrer" className="link">
+                        Get directions
+                      </a>
+                    </>
+                  ) : (
+                    <VenueChip location="glance" />
+                  )}
                 </dd>
               </div>
               <div>

@@ -296,7 +296,7 @@ export function InstagramSection({ eyebrow, title, intro }) {
                 </>
               )
             }
-            intro={intro || 'Reels and posts from Poppin Christmas 2025, straight from Instagram. Swipe through, then follow for the venue reveal.'}
+            intro={intro || 'Reels and posts from Poppin Christmas 2025, straight from Instagram. Swipe through, then follow for carnival updates.'}
           />
         </div>
         <InstagramCarousel posts={INSTAGRAM_POSTS} />

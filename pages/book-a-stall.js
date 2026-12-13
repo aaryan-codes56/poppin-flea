@@ -4,7 +4,8 @@ import PageHeader from '@/components/layout/PageHeader';
 import EnquiryForm from '@/components/forms/EnquiryForm';
 import Icon from '@/components/ui/Icon';
 import Countdown from '@/components/ui/Countdown';
-import { WINTER_CARNIVAL as E, VENUE_TBA_LABEL } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import VenueChip from '@/components/ui/VenueChip';
 import { CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
 import { track } from '@/lib/analytics';
 import p from '@/styles/pages.module.css';
@@ -45,7 +46,7 @@ export default function BookAStall() {
                   <Icon name="pin" size={18} /> {E.locationLabel}
                 </li>
                 <li>
-                  <span className="chip chip-tba">{VENUE_TBA_LABEL}</span>
+                  <VenueChip location="book_aside" />
                 </li>
                 <li>
                   <Icon name="ticket" size={18} /> Limited stalls available

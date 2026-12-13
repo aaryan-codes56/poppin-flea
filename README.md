@@ -4,7 +4,7 @@
 
 # Poppin - Patna's Flea Market & Festive Events Platform
 
-**The official website and organiser dashboard for Poppin' Fun & Flea, built for Poppin Winter Carnival 2026 (23–25 December, Patna).**
+**The official website and organiser dashboard for Poppin' Fun & Flea, built for Poppin Winter Carnival 2026 (23–25 December, Cafe The Cartel, Patna).**
 
 🌐 **Live:** [www.poppinflea.in](https://www.poppinflea.in) · 📸 [@poppinflea](https://www.instagram.com/poppinflea/)
 
@@ -177,7 +177,8 @@ The spreadsheet tabs `Vendor Enquiries`, `Announcements` and `Subscribers` are c
 ## 🛣️ Roadmap
 - [x] Winter Carnival 2026 site, stall booking and vendor CRM
 - [x] Announcements, subscribers, Instagram embeds, animations
-- [ ] Venue reveal, timings and stall pricing (waiting on confirmation)
+- [x] Venue confirmed: Cafe The Cartel, Vidyapati Marg, Patna
+- [ ] Daily timings and stall pricing (waiting on confirmation)
 - [ ] Customer table bookings (built; switched off for now)
 - [ ] Online stall payments after approval
 - [ ] Emailing subscribers directly from the dashboard

@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Icon from '../ui/Icon';
 import Countdown from '../ui/Countdown';
 import StringLights from '../ui/StringLights';
-import { WINTER_CARNIVAL as E, VENUE_TBA_LABEL, isVenueAnnounced } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import VenueChip from '../ui/VenueChip';
 import { track } from '@/lib/analytics';
 import { Snow, SplitWords, useParallax } from '../ui/motion';
 import s from './sections.module.css';
@@ -25,15 +26,7 @@ export function EventFacts({ tone = 'dark' }) {
         </span>
       </li>
       <li>
-        {isVenueAnnounced() ? (
-          <span>
-            <strong>{E.venue.name}</strong>
-          </span>
-        ) : (
-          <span className="chip chip-tba">
-            <Icon name="sparkle" size={14} /> {VENUE_TBA_LABEL}
-          </span>
-        )}
+        <VenueChip location="event_facts" />
       </li>
     </ul>
   );

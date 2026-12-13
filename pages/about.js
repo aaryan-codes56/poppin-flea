@@ -47,7 +47,7 @@ export default function About() {
               </p>
               <p>
                 Our December 2025 edition welcomed Satvika Celebration as Official Celebration Partner and Dream Maker as Official Décor Partner.
-                In December 2026 we’re going bigger with the Poppin Winter Carnival.
+                On 23–25 December 2026 we’re back at Cafe The Cartel, going bigger with the Poppin Winter Carnival.
               </p>
             </Reveal>
             <Reveal className={p.aboutCtas}>
