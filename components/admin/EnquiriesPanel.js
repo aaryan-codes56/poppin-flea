@@ -260,25 +260,25 @@ export default function EnquiriesPanel({ enquiries, setEnquiries, role, loading,
                 const due = e.followUpDate && e.followUpDate <= today && OPEN_STATUSES.includes(e.status);
                 return (
                   <tr key={e.ref}>
-                    <td className={a.mono}>
+                    <td data-label="Ref" className={a.mono}>
                       <button className={a.rowBtn} onClick={() => setSelected(e.ref)}>
                         {e.ref}
                       </button>
                     </td>
-                    <td>
+                    <td data-label="Brand">
                       <strong>{e.brandName}</strong>
                       {e.instagram && <div className={a.muted}>@{e.instagram}</div>}
                     </td>
-                    <td>
+                    <td data-label="Contact">
                       {e.contactName}
                       <div className={a.muted}>{e.phone}</div>
                     </td>
-                    <td>{e.category}</td>
-                    <td>
+                    <td data-label="Category">{e.category}</td>
+                    <td data-label="Status">
                       <StatusBadge status={e.status} />
                     </td>
-                    <td className={due ? a.due : ''}>{e.followUpDate ? fmtDate(e.followUpDate, false) : '—'}</td>
-                    <td>{fmtDate(e.createdAt)}</td>
+                    <td data-label="Follow-up" className={due ? a.due : ''}>{e.followUpDate ? fmtDate(e.followUpDate, false) : '—'}</td>
+                    <td data-label="Submitted">{fmtDate(e.createdAt)}</td>
                   </tr>
                 );
               })}

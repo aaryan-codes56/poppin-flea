@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import Icon from '../ui/Icon';
 import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import { track } from '@/lib/analytics';
 import styles from './layout.module.css';
 
@@ -100,8 +101,25 @@ export default function Navbar({ overlay = false }) {
         </nav>
 
         <div className={styles.navActions}>
-          <Link href="/book-a-stall" className={`btn btn-primary btn-sm ${styles.navCta}`} onClick={() => track('cta_click', { cta: 'book_stall', location: 'nav' })}>
-            Book a stall
+          {TABLE_BOOKING.enabled && (
+            <Link
+              href="/book"
+              className={`btn btn-outline btn-sm ${styles.navCta} ${styles.navCtaAlt}`}
+              aria-label="Book a table"
+              onClick={() => track('cta_click', { cta: 'book_table', location: 'nav' })}
+            >
+              <span className={styles.ctaLong}>Book a table</span>
+              <span className={styles.ctaShort} aria-hidden="true">Table</span>
+            </Link>
+          )}
+          <Link
+            href="/book-a-stall"
+            className={`btn btn-primary btn-sm ${styles.navCta}`}
+            aria-label="Book a stall"
+            onClick={() => track('cta_click', { cta: 'book_stall', location: 'nav' })}
+          >
+            <span className={styles.ctaLong}>Book a stall</span>
+            <span className={styles.ctaShort} aria-hidden="true">Stall</span>
           </Link>
           <button
             ref={toggleRef}
@@ -137,9 +155,16 @@ export default function Navbar({ overlay = false }) {
           <p className={styles.mobileMeta}>
             {E.fullName} · {E.dateLabel} · {E.locationLabel}
           </p>
-          <Link href="/book-a-stall" className="btn btn-primary btn-lg">
-            Book a stall <Icon name="arrowRight" />
-          </Link>
+          <div className={styles.mobileCtas}>
+            <Link href="/book-a-stall" className="btn btn-primary btn-lg">
+              Book a stall <Icon name="arrowRight" />
+            </Link>
+            {TABLE_BOOKING.enabled && (
+              <Link href="/book" className="btn btn-outline btn-lg">
+                Book a table <Icon name="arrowRight" />
+              </Link>
+            )}
+          </div>
           <div className="btn-row">
             <a href={`tel:${CONTACT.phoneE164}`} className="btn btn-outline btn-sm" onClick={() => track('contact_click', { method: 'call', location: 'mobile_menu' })}>
               <Icon name="phone" /> Call

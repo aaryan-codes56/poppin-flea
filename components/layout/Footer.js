@@ -5,6 +5,7 @@ import StringLights from '../ui/StringLights';
 import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, whatsappLink, SITE } from '@/lib/config/site';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import VenueChip from '../ui/VenueChip';
+import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import styles from './layout.module.css';
 
 // No admin links here, on purpose.
@@ -68,6 +69,13 @@ export default function Footer() {
                   Stall enquiry
                 </Link>
               </li>
+              {TABLE_BOOKING.enabled && (
+                <li>
+                  <Link href="/book" className={styles.footerLink}>
+                    Book a table
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 

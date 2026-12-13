@@ -127,7 +127,7 @@ export default function Book() {
   if (status === 'success' && done) {
     const confirmed = done.status === 'Reserved';
     return (
-      <Layout seo={{ title: 'Table reserved', noindex: true }}>
+      <Layout stickyCta={false} seo={{ title: 'Table reserved', noindex: true }}>
         <PageHeader eyebrow={TABLE_BOOKING.edition} title={confirmed ? 'Your table is reserved!' : 'Request received!'} />
         <section className="section bg-cream">
           <div className="container-narrow">
@@ -171,6 +171,7 @@ export default function Book() {
 
   return (
     <Layout
+      stickyCta={false}
       seo={{
         title: `Book a table — ${E.fullName}`,
         description: `Reserve a free table at ${TABLE_BOOKING.venue.name}, Patna for ${E.fullName}, ${E.dateLabel}. 45-minute slots from 4 PM to 9 PM.`,

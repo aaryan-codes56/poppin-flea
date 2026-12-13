@@ -21,7 +21,7 @@
 
 ## Waiting on information from you
 
-- ~~Venue~~ (done: Cafe The Cartel). Still needed: daily timings and stall pricing/sizes/inclusions → `lib/config/event.js`
+- ~~Venue~~ (done: Cafe The Cartel) and ~~timings~~ (done: 4–9 PM daily). Still needed: stall pricing/sizes/inclusions → `lib/config/event.js`
 - Instagram handles and logos for brands and partners (see `BRAND_RESEARCH.md` §7)
 - More high-resolution event photos for the hero and gallery
 - The Winter Carnival 2026 poster image

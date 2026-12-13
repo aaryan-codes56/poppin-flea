@@ -9,12 +9,13 @@ import ContactButtons from '@/components/ui/ContactButtons';
 import ShareButtons from '@/components/ui/ShareButtons';
 import Faq from '@/components/ui/Faq';
 import StringLights from '@/components/ui/StringLights';
-import { EventFacts, Stamp } from '@/components/sections/Hero';
+import { EventFacts, Stamp, OpenBadges } from '@/components/sections/Hero';
 import { WhatToExpect, Announcements, TableCta } from '@/components/sections/EventSections';
 import { BrandWall } from '@/components/sections/Showcase';
 import Newsletter from '@/components/forms/Newsletter';
 import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
+import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import { CONTACT } from '@/lib/config/site';
 import { FAQS } from '@/lib/data/faqs';
 import { eventSchema, faqSchema, graph } from '@/lib/schema';
@@ -52,6 +53,7 @@ export default function WinterCarnival({ announcements }) {
         <StringLights className={p.wcLights} count={26} />
         <Snow count={40} />
         <div className={`container ${p.wcHeroInner}`}>
+          <OpenBadges />
           <p className="eyebrow">{E.returnLine}</p>
           <h1 id="wc-title" className={p.wcTitle}>
             <SplitWords delay={120} step={110}>
@@ -65,9 +67,15 @@ export default function WinterCarnival({ announcements }) {
             <Link href="/book-a-stall" className="btn btn-primary btn-lg">
               Book a stall <Icon name="arrowRight" />
             </Link>
-            <a href="#details" className="btn btn-outline btn-lg">
-              Event details
-            </a>
+            {TABLE_BOOKING.enabled ? (
+              <Link href="/book" className="btn btn-outline btn-lg">
+                Book a table <Icon name="arrowRight" />
+              </Link>
+            ) : (
+              <a href="#details" className="btn btn-outline btn-lg">
+                Event details
+              </a>
+            )}
           </div>
           <div className={p.wcCountdown}>
             <Countdown />
@@ -95,7 +103,7 @@ export default function WinterCarnival({ announcements }) {
               <p>
                 Expect shopping from independent businesses, fashion and lifestyle labels, handmade products, food and refreshments and plenty of
                 unique finds, all wrapped in Christmas and New Year atmosphere, at Cafe The Cartel on Vidyapati Marg, the home of Poppin
-                Christmas 2025. Daily timings will be announced officially.
+                Christmas 2025. Doors are open 4 PM to 9 PM on all three days.
               </p>
             </Reveal>
             <Reveal className={p.shareBox}>

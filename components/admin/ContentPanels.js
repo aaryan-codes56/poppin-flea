@@ -206,13 +206,13 @@ export function SubscribersPanel() {
           <tbody>
             {(subs || []).map((s) => (
               <tr key={s.email}>
-                <td>{s.email}</td>
-                <td>{s.name || '—'}</td>
-                <td>
+                <td data-label="Email">{s.email}</td>
+                <td data-label="Name">{s.name || '—'}</td>
+                <td data-label="Status">
                   <span className={`${a.badge} ${s.status === 'subscribed' ? a.tone_good : a.tone_neutral}`}>{s.status}</span>
                 </td>
-                <td>{fmtDate(s.createdAt)}</td>
-                <td>{s.source || '—'}</td>
+                <td data-label="Joined">{fmtDate(s.createdAt)}</td>
+                <td data-label="Page">{s.source || '—'}</td>
               </tr>
             ))}
             {subs && !subs.length && (

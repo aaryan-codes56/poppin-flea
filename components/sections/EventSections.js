@@ -107,7 +107,7 @@ export function CarnivalAbout() {
         </ol>
         <Reveal className={s.carnivalFoot}>
           <p className="muted">
-            <Icon name="pin" size={18} /> {E.locationLabel} · <VenueChip location="three_days" /> · Daily timings will be announced officially.
+            <Icon name="pin" size={18} /> {E.locationLabel} · <VenueChip location="three_days" /> · {E.timings || 'Daily timings will be announced officially.'}
           </p>
           <Link href="/winter-carnival" className="btn btn-outline">
             Everything about the carnival <Icon name="arrowRight" />

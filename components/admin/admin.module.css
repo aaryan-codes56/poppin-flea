@@ -118,7 +118,10 @@
 }
 @media (max-width: 860px) {
   .shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    min-width: 0;
   }
   .sidebar {
     position: static;
@@ -656,4 +659,95 @@ button.stat:hover {
   background: var(--burgundy-800);
   border-color: var(--burgundy-800);
   color: var(--cream-50);
+}
+
+/* ---------- Phones: tables become labelled cards ---------- */
+@media (max-width: 700px) {
+  .main {
+    padding: 0.9rem;
+  }
+  .tableWrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+  .table {
+    min-width: 0;
+  }
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  .table tr {
+    margin-bottom: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--r-md);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .table tbody tr:hover {
+    background: var(--white);
+  }
+  .table td {
+    border: 0;
+    padding: 0.35rem 0;
+    max-width: none;
+    overflow-wrap: anywhere;
+  }
+  .table td + td {
+    border-top: 1px dashed var(--line);
+  }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .actBtn {
+    min-height: 42px;
+  }
+  .rowBtn {
+    min-height: 40px;
+  }
+  .toolbar {
+    grid-template-columns: 1fr !important;
+  }
+  .panelHead h1,
+  .panelHead h2 {
+    font-size: 1.5rem;
+  }
+  .drawer {
+    padding: 1rem;
+  }
+  .details div {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .statValue {
+    font-size: 1.9rem;
+  }
+  .annItem {
+    flex-direction: column;
+  }
+  .sideBrand span {
+    display: none;
+  }
+  .loginCard {
+    padding: 1.5rem;
+  }
 }

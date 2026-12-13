@@ -165,22 +165,22 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
             {!loading &&
               list.map((b) => (
                 <tr key={b.rowIndex}>
-                  <td className={a.mono}>#{b.refId}</td>
-                  <td>
+                  <td data-label="Ref" className={a.mono}>#{b.refId}</td>
+                  <td data-label="Guest">
                     <strong>{b.name}</strong>
                     <div className={a.muted}>{b.phone}</div>
                     <div className={a.muted}>{b.email}</div>
                   </td>
-                  <td>
+                  <td data-label="When">
                     {b.area}
                     <div className={a.muted}>
                       {b.date} · {b.timeSlot ? slotLabel(b.timeSlot) : '—'}
                     </div>
                   </td>
-                  <td>
+                  <td data-label="Guests">
                     {b.adults} A · {b.children} C
                   </td>
-                  {PAYMENT_REQUIRED && <td className={a.small}>
+                  {PAYMENT_REQUIRED && <td data-label="Payment" className={a.small}>
                     <div>Txn: {b.transactionId || 'N/A'}</div>
                     <div>UPI: {b.upiName || 'N/A'}</div>
                     {b.screenshotLink && /^https:\/\//.test(b.screenshotLink) && (
@@ -189,13 +189,13 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
                       </a>
                     )}
                   </td>}
-                  <td className={a.small} title={b.comments}>
+                  <td data-label="Comments" className={a.small} title={b.comments}>
                     {b.comments}
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <span className={`${a.badge} ${a[`bk_${b.status.replace(/\s+/g, '')}`] || ''}`}>{b.status}</span>
                   </td>
-                  <td>
+                  <td data-label="Manage">
                     <div className={a.actions}>
                       {b.status === 'Pending Verification' && (
                         <button

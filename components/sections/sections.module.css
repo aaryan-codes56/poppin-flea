@@ -52,6 +52,20 @@
   gap: 1.15rem;
   justify-items: start;
 }
+.openBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.openBadges .heroChip {
+  text-decoration: none;
+  white-space: normal;
+  transition: background var(--dur), border-color var(--dur);
+}
+.openBadges .heroChip:hover {
+  background: rgba(251, 246, 236, 0.16);
+  border-color: rgba(251, 246, 236, 0.45);
+}
 .heroChip {
   color: var(--cream-50);
   background: rgba(251, 246, 236, 0.08);
@@ -1153,4 +1167,15 @@ a.partnerInner:hover {
   place-items: center;
   background: var(--burgundy-800);
   color: var(--pop-yellow);
+}
+
+.heroMore {
+  color: var(--cream-50);
+  font-size: var(--fs-sm);
+}
+@media (max-width: 420px) {
+  .heroCopy :global(.btn-row) .btn,
+  .heroCopy :global(.btn-row) :global(.btn) {
+    flex: 1 1 100%;
+  }
 }

@@ -194,7 +194,7 @@ check('logout clears cookie', /Max-Age=0/.test(out.headers.get('set-cookie') || 
 
 // ---------- 9. SEO basics ----------
 const wc = await req('/winter-carnival');
-check('carnival page has Event JSON-LD with 2026-12-23', wc.text.includes('"@type":"Event"') && wc.text.includes('"startDate":"2026-12-23"') && wc.text.includes('"endDate":"2026-12-25"'));
+check('carnival page has Event JSON-LD with 2026-12-23', wc.text.includes('"@type":"Event"') && wc.text.includes('"startDate":"2026-12-23') && wc.text.includes('"endDate":"2026-12-25'));
 check('carnival page has OG image + canonical', wc.text.includes('og:image') && wc.text.includes('rel="canonical"'));
 check('no public admin links on homepage', !/href="\/admin/.test(home.text));
 const sm = await req('/sitemap.xml');

@@ -55,7 +55,7 @@ export default function Countdown({ tone = 'dark', compact = false, label = true
 
   return (
     <div className={`${styles.countdown} ${styles[`cd_${tone}`]} ${compact ? styles.cdCompact : ''}`}>
-      {label && <p className={styles.cdLabel}>Countdown to 23 December · IST</p>}
+      {label && <p className={styles.cdLabel}>Countdown to 23 December · 4 PM IST</p>}
       <div className={styles.cdGrid} role="timer" aria-label={summary} aria-live="off">
         {units.map(([key, text]) => (
           <div key={key} className={styles.cdUnit} aria-hidden="true">

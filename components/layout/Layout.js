@@ -7,6 +7,7 @@ import Seo from './Seo';
 import Icon from '../ui/Icon';
 import { ScrollProgress } from '../ui/motion';
 import { CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
+import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import { captureSource, track } from '@/lib/analytics';
 import styles from './layout.module.css';
 
@@ -43,9 +44,14 @@ function MobileCta() {
   const show = scrolled && !footerVisible && !typing;
   return (
     <div className={`${styles.mobileCta} ${show ? styles.mobileCtaShow : ''}`} aria-hidden={!show}>
-      <Link href="/book-a-stall" className="btn btn-primary" tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_stall', location: 'sticky' })}>
-        Book a stall
+      <Link href="/book-a-stall" className={`btn btn-primary ${styles.mobileCtaMain}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_stall', location: 'sticky' })}>
+        <Icon name="store" /> {TABLE_BOOKING.enabled ? 'Stall' : 'Book a stall'}
       </Link>
+      {TABLE_BOOKING.enabled && (
+        <Link href="/book" className={`btn ${styles.mobileCtaMain} ${styles.mobileCtaTable}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_table', location: 'sticky' })}>
+          <Icon name="ticket" /> Table
+        </Link>
+      )}
       <a
         href={whatsappLink(WHATSAPP_MESSAGES.stall)}
         target="_blank"

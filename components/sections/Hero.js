@@ -6,9 +6,26 @@ import Countdown from '../ui/Countdown';
 import StringLights from '../ui/StringLights';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import VenueChip from '../ui/VenueChip';
+import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import { track } from '@/lib/analytics';
 import { Snow, SplitWords, useParallax } from '../ui/motion';
 import s from './sections.module.css';
+
+// "Stall pre-bookings are now open" / "Table bookings are now open" badges.
+export function OpenBadges({ className = '' }) {
+  return (
+    <div className={`${s.openBadges} ${className}`} style={{ '--d': '0ms' }}>
+      <Link href="/book-a-stall" className={`chip ${s.heroChip}`}>
+        <span className="live-dot" aria-hidden="true" /> Stall pre-bookings open
+      </Link>
+      {TABLE_BOOKING.enabled && (
+        <Link href="/book" className={`chip ${s.heroChip}`}>
+          <span className="live-dot" aria-hidden="true" /> Table bookings open · Free
+        </Link>
+      )}
+    </div>
+  );
+}
 
 export function EventFacts({ tone = 'dark' }) {
   return (
@@ -19,6 +36,14 @@ export function EventFacts({ tone = 'dark' }) {
           <strong>{E.dateLabel}</strong>
         </span>
       </li>
+      {E.timings && (
+        <li>
+          <Icon name="clock" size={20} />
+          <span>
+            <strong>{E.timings}</strong>
+          </span>
+        </li>
+      )}
       <li>
         <Icon name="pin" size={20} />
         <span>
@@ -59,9 +84,7 @@ export default function Hero() {
       <Snow />
       <div className={`container ${s.heroGrid}`}>
         <div className={s.heroCopy}>
-          <p className={`${s.heroIn} chip ${s.heroChip}`} style={{ '--d': '0ms' }}>
-            <span className="live-dot" aria-hidden="true" /> Stall pre-bookings are now open
-          </p>
+          <OpenBadges className={s.heroIn} />
           <p className={`eyebrow ${s.heroIn}`} style={{ '--d': '80ms' }}>
             {E.fullName}
           </p>
@@ -80,10 +103,21 @@ export default function Hero() {
             <Link href="/book-a-stall" className="btn btn-primary btn-lg" onClick={() => track('cta_click', { cta: 'book_stall', location: 'hero' })}>
               Book a stall <Icon name="arrowRight" />
             </Link>
-            <Link href="/winter-carnival" className="btn btn-outline btn-lg" onClick={() => track('cta_click', { cta: 'explore_carnival', location: 'hero' })}>
-              Explore the carnival
-            </Link>
+            {TABLE_BOOKING.enabled ? (
+              <Link href="/book" className="btn btn-outline btn-lg" onClick={() => track('cta_click', { cta: 'book_table', location: 'hero' })}>
+                Book a table <Icon name="arrowRight" />
+              </Link>
+            ) : (
+              <Link href="/winter-carnival" className="btn btn-outline btn-lg" onClick={() => track('cta_click', { cta: 'explore_carnival', location: 'hero' })}>
+                Explore the carnival
+              </Link>
+            )}
           </div>
+          {TABLE_BOOKING.enabled && (
+            <Link href="/winter-carnival" className={`link ${s.heroIn} ${s.heroMore}`} style={{ '--d': '400ms' }}>
+              Explore the carnival →
+            </Link>
+          )}
         </div>
 
         <div ref={visual} className={`${s.heroVisual} ${s.heroIn}`} style={{ '--d': '200ms' }}>

@@ -71,3 +71,15 @@ All work was done locally on 10 November 2026. Nothing was committed, pushed or 
 - Site: "Book a Table" in the navigation and footer, a "Save your table" section on the homepage and Winter Carnival page, a table FAQ, free-booking terms, `/book` in the sitemap.
 - Instagram: added the Winter Carnival 2026 reels and posters from the @poppinflea grid (26 Nov – 7 Dec 2026), newest first on the homepage; Past Events keeps the 2025 posts.
 - Not done: a live test booking against the real Google Sheet (blocked by the local permission system, which treats writing test data to production as risky). Please do one real test booking after deploy (see the hand-over notes).
+
+## 11. Timings confirmed (14 Dec 2026)
+- Event timings set to **4 PM – 9 PM daily**, same as 2025 (`lib/config/event.js`).
+- Shown in the hero facts, the "three days" section, the event page (description and "At a glance"), FAQs and the vendor confirmation email.
+- Countdown now runs to 4 PM IST on 23 December; the "happening now" message ends at 9 PM on 25 December.
+- Event structured data now has exact start/end times (2026-12-23T16:00+05:30 to 2026-12-25T21:00+05:30).
+
+## 12. Book a table everywhere + full small-screen pass (14 Dec 2026)
+- "Book a table" sits next to "Book a stall" in the navbar (short "Table" / "Stall" labels under 520 px), the homepage and Winter Carnival heroes, the phone bottom bar, the mobile menu and the footer.
+- Hero badges: "Stall pre-bookings open" and "Table bookings open · Free", both tappable.
+- Admin portal on phones: tables become labelled cards; the menu tabs no longer stretch the page; stats in two columns; toolbars stack.
+- Checked with a stricter test that measures every element against the screen edge (the page-wide overflow guard can hide overflow from a simple width check): 10 public pages at 320/390/1024 px and all 5 admin tabs at 320/390/768 px, no overflow and no console errors.

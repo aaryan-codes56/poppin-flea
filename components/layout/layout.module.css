@@ -340,8 +340,14 @@ main:focus {
   transform: translateY(140%);
   transition: transform var(--dur) var(--ease-out);
 }
-.mobileCta > :first-child {
+.mobileCtaMain {
   flex: 1;
+  min-width: 0;
+  padding-inline: 0.6rem;
+}
+.mobileCtaTable {
+  --btn-bg: var(--cream-50);
+  --btn-fg: var(--burgundy-900);
 }
 .mobileCtaIcon {
   width: 48px;
@@ -360,4 +366,46 @@ main:focus {
   .mobileCta {
     display: flex;
   }
+}
+
+/* Navbar booking buttons: full labels on wide screens, short ones on phones. */
+.ctaShort {
+  display: none;
+}
+.navCtaAlt {
+  color: var(--cream-50);
+  --btn-fg: var(--cream-50);
+  border-color: rgba(251, 246, 236, 0.55);
+}
+.navCtaAlt:hover {
+  --btn-bg: var(--cream-50);
+  --btn-fg: var(--burgundy-900);
+  color: var(--burgundy-900);
+}
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .desktopNav ul {
+    gap: 0;
+  }
+  .navLink {
+    padding: 0 0.45rem;
+    font-size: 0.86rem;
+  }
+}
+@media (max-width: 520px) {
+  .ctaLong {
+    display: none;
+  }
+  .ctaShort {
+    display: inline;
+  }
+  .navActions {
+    gap: 0.4rem;
+  }
+  .navCta {
+    padding-inline: 0.85rem;
+  }
+}
+.mobileCtas {
+  display: grid;
+  gap: 0.6rem;
 }
