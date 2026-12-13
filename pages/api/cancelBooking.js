@@ -1,6 +1,6 @@
 import { withAdmin } from '@/lib/server/auth';
 import { getRow, setStatus, COL } from '@/lib/server/bookings';
-import { TABLE_BOOKING } from '@/lib/config/tableBooking';
+import { TABLE_BOOKING, PAYMENT_REQUIRED } from '@/lib/config/tableBooking';
 import { body, isEmail } from '@/lib/server/validate';
 import { sendMail, bookingCancelledEmail } from '@/lib/server/mailer';
 
@@ -15,8 +15,7 @@ async function handler(req, res) {
     if (isEmail(email)) {
       await sendMail({
         to: email,
-        ...bookingCancelledEmail({ refId: row[COL.REF], name: row[COL.NAME], queriesPhone: TABLE_BOOKING.queriesPhone }),
-        fromName: 'PoppinFlea',
+        ...bookingCancelledEmail({ refId: row[COL.REF], name: row[COL.NAME], queriesPhone: TABLE_BOOKING.queriesPhone, paid: PAYMENT_REQUIRED }),
       });
     }
     return res.status(200).json({ message: 'Booking cancelled successfully' });

@@ -4,13 +4,13 @@
 // validated and emails are HTML-escaped.
 
 import formidable from 'formidable';
-import { TABLE_BOOKING, areaLimit } from '@/lib/config/tableBooking';
+import { TABLE_BOOKING, PAYMENT_REQUIRED, areaLimit } from '@/lib/config/tableBooking';
 import { getAllRows, appendRow, COL } from '@/lib/server/bookings';
 import { getSession } from '@/lib/server/auth';
 import { dataDriver } from '@/lib/server/google';
 import { rateLimit, clientIp } from '@/lib/server/rateLimit';
 import { clean, isEmail, normalisePhone, LIMITS } from '@/lib/server/validate';
-import { sendMail, bookingReceivedEmail } from '@/lib/server/mailer';
+import { sendMail, bookingReceivedEmail, bookingConfirmedEmail } from '@/lib/server/mailer';
 
 export const config = { api: { bodyParser: false } };
 
@@ -36,6 +36,15 @@ async function uploadScreenshot(file, transactionId, name) {
     console.error('Cloudinary upload failed:', e.message);
     return { link: '', error: e.message };
   }
+}
+
+// Serialise "check capacity → assign reference → save" so two bookings arriving
+// together can't overfill a slot or get the same reference number.
+let queue = Promise.resolve();
+function withBookingLock(fn) {
+  const run = queue.then(fn, fn);
+  queue = run.catch(() => {});
+  return run;
 }
 
 export default async function handler(req, res) {
@@ -91,40 +100,48 @@ export default async function handler(req, res) {
     }
 
     const screenshot = files.screenshot ? (Array.isArray(files.screenshot) ? files.screenshot[0] : files.screenshot) : null;
-    if (!screenshot && !isOnSpot) return res.status(400).json({ message: 'Payment screenshot is required for verification' });
-    if (!isOnSpot && !transactionId) return res.status(400).json({ message: 'Transaction ID is required' });
-
-    // Capacity check (adults only; cancelled rows ignored) — unchanged logic.
-    const rows = await getAllRows();
-    const taken = rows
-      .filter((r) => r[COL.DATE] === date && r[COL.TIME] === timeSlot && r[COL.AREA] === area && r[COL.STATUS] !== 'Cancelled')
-      .reduce((t, r) => t + (parseInt(r[COL.ADULTS] || 0, 10) || 0), 0);
-    if (taken + adults > limit) {
-      const remaining = Math.max(0, limit - taken);
-      return res.status(400).json({
-        message: `Sorry, only ${remaining} spot${remaining !== 1 ? 's' : ''} left for adults in ${area} for this time slot.`,
-      });
+    if (PAYMENT_REQUIRED && !isOnSpot) {
+      if (!screenshot) return res.status(400).json({ message: 'Payment screenshot is required for verification' });
+      if (!transactionId) return res.status(400).json({ message: 'Transaction ID is required' });
     }
 
-    const upload = screenshot ? await uploadScreenshot(screenshot, transactionId, name) : { link: '', error: null };
+    // Free bookings are confirmed straight away; paid ones wait for payment verification.
+    const status = PAYMENT_REQUIRED && !isOnSpot ? 'Pending Verification' : 'Reserved';
+    const upload = PAYMENT_REQUIRED && screenshot ? await uploadScreenshot(screenshot, transactionId, name) : { link: '', error: null };
 
-    const refId = String(rows.length).padStart(3, '0');
-    await appendRow([
-      refId, name, phone, email, area, date, timeSlot, adults, children,
-      comments, transactionId, upiName, upload.link, 'Pending Verification',
-    ]);
+    const result = await withBookingLock(async () => {
+      // Capacity check (adults only; cancelled rows ignored).
+      const rows = await getAllRows();
+      const taken = rows
+        .filter((r) => r[COL.DATE] === date && r[COL.TIME] === timeSlot && r[COL.AREA] === area && r[COL.STATUS] !== 'Cancelled')
+        .reduce((t, r) => t + (parseInt(r[COL.ADULTS] || 0, 10) || 0), 0);
+      if (taken + adults > limit) {
+        const remaining = Math.max(0, limit - taken);
+        return {
+          error: remaining === 0
+            ? `Sorry, ${area} is fully booked for this time slot. Please pick another slot or area.`
+            : `Sorry, only ${remaining} adult spot${remaining !== 1 ? 's' : ''} left in ${area} for this time slot.`,
+        };
+      }
+      const refId = String(rows.length).padStart(3, '0');
+      await appendRow([
+        refId, name, phone, email, area, date, timeSlot, adults, children,
+        comments, PAYMENT_REQUIRED ? transactionId : '', PAYMENT_REQUIRED ? upiName : '', upload.link, status,
+      ]);
+      return { refId };
+    });
+    if (result.error) return res.status(409).json({ message: result.error });
+    const { refId } = result;
 
+    const details = { refId, name, date, timeSlot, area, adults, children, queriesPhone: TABLE_BOOKING.queriesPhone };
     await sendMail({
       to: email,
-      ...bookingReceivedEmail({
-        refId, name, date, timeSlot, area, adults, children, transactionId,
-        total: (adults + children) * TABLE_BOOKING.pricePerGuest,
-        queriesPhone: TABLE_BOOKING.queriesPhone,
-      }),
-      fromName: 'PoppinFlea',
+      ...(status === 'Reserved'
+        ? bookingConfirmedEmail({ ...details, venue: TABLE_BOOKING.venue, paid: false })
+        : bookingReceivedEmail({ ...details, transactionId, total: (adults + children) * (TABLE_BOOKING.payment.pricePerGuest || 0) })),
     });
 
-    return res.status(200).json({ message: 'Booking created successfully', refId, uploadError: upload.error });
+    return res.status(200).json({ message: 'Booking created successfully', refId, status, uploadError: upload.error });
   } catch (error) {
     if (error?.code === 1009 || /maxFileSize/i.test(error?.message || '')) {
       return res.status(413).json({ message: 'Screenshot is too large (max 5 MB).' });

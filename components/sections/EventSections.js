@@ -9,6 +9,8 @@ import VenueChip from '../ui/VenueChip';
 import { CONTACT } from '@/lib/config/site';
 import { ANNOUNCEMENT_TYPES } from '@/lib/config/crm';
 import { TiltBox } from '../ui/motion';
+import { TABLE_BOOKING, PAYMENT_REQUIRED } from '@/lib/config/tableBooking';
+import { track } from '@/lib/analytics';
 import s from './sections.module.css';
 
 const EXPECT_ICONS = { brands: 'star', fashion: 'shirt', local: 'store', food: 'cup', handmade: 'hand', festive: 'gift' };
@@ -135,6 +137,50 @@ export function WhatToExpect({ tone = 'light' }) {
             </Reveal>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+// ---------- Table booking CTA (visitors) ----------
+export function TableCta() {
+  if (!TABLE_BOOKING.enabled) return null;
+  const facts = [
+    ['calendar', 'Wed 23 – Fri 25 December'],
+    ['clock', `Hourly slots, 4 PM – 9 PM · ${TABLE_BOOKING.slotMinutes} min`],
+    ['pin', `${TABLE_BOOKING.venue.name}, Patna`],
+    ['ticket', PAYMENT_REQUIRED ? 'Reserve online' : 'Free · confirmed instantly'],
+  ];
+  return (
+    <section className={`section ${s.tableCta}`} aria-labelledby="table-title">
+      <div className={`container ${s.tableGrid}`}>
+        <div>
+          <SectionHeading
+            id="table-title"
+            eyebrow="For visitors"
+            title={
+              <>
+                Coming to the carnival? <span className="display-italic">Save your table.</span>
+              </>
+            }
+            intro="Skip the wait for a seat: reserve a table at Cafe The Cartel for any day of the carnival. Choose your slot and you’ll get a confirmation by email."
+          />
+          <Reveal className="btn-row">
+            <Link href="/book" className="btn btn-burgundy btn-lg" onClick={() => track('cta_click', { cta: 'book_table', location: 'table_cta' })}>
+              Book a table <Icon name="arrowRight" />
+            </Link>
+          </Reveal>
+        </div>
+        <Reveal as="ul" className={s.tableFacts} delay={120}>
+          {facts.map(([icon, text]) => (
+            <li key={text}>
+              <span className={s.tableFactIcon}>
+                <Icon name={icon} size={20} />
+              </span>
+              {text}
+            </li>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

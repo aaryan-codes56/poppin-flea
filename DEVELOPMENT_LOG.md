@@ -60,3 +60,14 @@ All work was done locally on 10 November 2026. Nothing was committed, pushed or 
 - Updated: event page "At a glance" (address + directions), stall info table, stall spotlight list, FAQs, homepage and event page search descriptions, Event structured data (street address + postcode), vendor confirmation email, About copy, newsletter and Instagram copy.
 - Social preview image regenerated with "Cafe The Cartel · Patna" under a new file name so WhatsApp and Instagram fetch the new version.
 - Daily timings are still "to be announced".
+
+## 10. Table booking live + latest Instagram (14 Dec 2026)
+- **Table booking switched on** for Poppin Winter Carnival 2026 at Cafe The Cartel: 23, 24, 25 Dec; hourly 45-minute slots 4–9 PM; Indoor 16 + Library (Smoking) 4 adults per slot (same as 2025). **Free this year**: no price, QR, transaction ID or screenshot. Bookings are confirmed instantly with a confirmation email; queries number 8409455524.
+- New `/book` page: day, area and slot pickers with live seats left, validation, instant confirmation screen with directions. Paid flow kept behind `payment.required`.
+- Booking API: a lock around "check capacity → assign reference → save" prevents overbooking and duplicate references when people book at the same moment (tested: 3 simultaneous bookings for a 4-seat slot → 2 confirmed, 1 refused).
+- Google Sheets: reference, date and time are saved as plain text, and values read back are normalised (e.g. `24/12/2026`, `4:00 PM`), so capacity checks don't depend on the sheet's cell formatting.
+- Emails rewritten for free bookings (no payment/voucher text); cancellation email updated.
+- Dashboard: Table bookings tab back (day filter, search, guest totals; payment columns hidden while free); overview shows table bookings, guests booked and guests arrived.
+- Site: "Book a Table" in the navigation and footer, a "Save your table" section on the homepage and Winter Carnival page, a table FAQ, free-booking terms, `/book` in the sitemap.
+- Instagram: added the Winter Carnival 2026 reels and posters from the @poppinflea grid (26 Nov – 7 Dec 2026), newest first on the homepage; Past Events keeps the 2025 posts.
+- Not done: a live test booking against the real Google Sheet (blocked by the local permission system, which treats writing test data to production as risky). Please do one real test booking after deploy (see the hand-over notes).

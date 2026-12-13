@@ -47,6 +47,7 @@ export default function PastEvents() {
         </div>
       </section>
       <InstagramSection
+        edition="2025"
         eyebrow="Poppin Christmas 2025"
         title={
           <>

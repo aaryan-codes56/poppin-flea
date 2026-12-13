@@ -179,7 +179,7 @@ The spreadsheet tabs `Vendor Enquiries`, `Announcements` and `Subscribers` are c
 - [x] Announcements, subscribers, Instagram embeds, animations
 - [x] Venue confirmed: Cafe The Cartel, Vidyapati Marg, Patna
 - [ ] Daily timings and stall pricing (waiting on confirmation)
-- [ ] Customer table bookings (built; switched off for now)
+- [x] Free customer table bookings for Winter Carnival 2026 (23–25 Dec, 4–9 PM slots)
 - [ ] Online stall payments after approval
 - [ ] Emailing subscribers directly from the dashboard
 

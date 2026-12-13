@@ -15,9 +15,9 @@
 | I. Vendor spotlight | ✅ | Brand cards with category, blurb, event, Instagram |
 | J. Announcement management | ✅ | Admin create/edit/publish/pin/delete; pages refresh immediately |
 
-## Later (switched off for now)
+## Live now
 
-- **Customer table bookings**: fully built and kept; set `NEXT_PUBLIC_TABLE_BOOKING_ENABLED=true` and update the edition/dates in `lib/config/tableBooking.js` when you want them back.
+- **Customer table bookings** (Winter Carnival 2026): free, confirmed instantly, 23–25 Dec, hourly 45-minute slots 4–9 PM, Indoor 16 + Library (Smoking) 4 adults per slot. Settings in `lib/config/tableBooking.js`; switch off with `NEXT_PUBLIC_TABLE_BOOKING_ENABLED=false`. Paid bookings (UPI QR + screenshot) can be switched back on with `payment.required`.
 
 ## Waiting on information from you
 

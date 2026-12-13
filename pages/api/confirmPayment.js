@@ -16,7 +16,7 @@ async function handler(req, res) {
     if (isEmail(b.email)) {
       await sendMail({
         to: b.email,
-        ...bookingConfirmedEmail({ ...b, venue: TABLE_BOOKING.venue, queriesPhone: TABLE_BOOKING.queriesPhone }),
+        ...bookingConfirmedEmail({ ...b, venue: TABLE_BOOKING.venue, queriesPhone: TABLE_BOOKING.queriesPhone, paid: true }),
       });
     }
     return res.status(200).json({ message: 'Payment confirmed and email sent' });

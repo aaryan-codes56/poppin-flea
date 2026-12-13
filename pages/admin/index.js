@@ -12,8 +12,8 @@ import { AnnouncementsPanel, SubscribersPanel } from '@/components/admin/Content
 import Icon from '@/components/ui/Icon';
 import { api, todayIST } from '@/components/admin/api';
 import { OPEN_STATUSES } from '@/lib/config/crm';
-import { TABLE_BOOKING } from '@/lib/config/tableBooking';
-import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import { TABLE_BOOKING, PAYMENT_REQUIRED } from '@/lib/config/tableBooking';
+import { WINTER_CARNIVAL as E, venueText } from '@/lib/config/event';
 import { getSession, authConfigured } from '@/lib/server/auth';
 import a from '@/components/admin/admin.module.css';
 
@@ -126,6 +126,8 @@ function Dashboard({ session }) {
       followUps: enquiries.filter((e) => e.followUpDate && e.followUpDate <= today && OPEN_STATUSES.includes(e.status)).length,
       conversion: enquiries.length ? Math.round((confirmed / enquiries.length) * 100) : 0,
       bookingsActive: bookings.filter((b) => b.status !== 'Cancelled').length,
+      guestsBooked: bookings.filter((b) => b.status !== 'Cancelled').reduce((t, b) => t + (Number(b.adults) || 0) + (Number(b.children) || 0), 0),
+      arrived: bookings.filter((b) => b.status === 'Guest Arrived').length,
       bookingsPending: bookings.filter((b) => b.status === 'Pending Verification').length,
     };
   }, [enquiries, bookings]);
@@ -178,7 +180,7 @@ function Dashboard({ session }) {
               <div>
                 <h1 id="ov-title">Overview</h1>
                 <p className={a.muted}>
-                  {E.fullName} · {E.dateLabel} · {E.locationLabel}
+                  {E.fullName} · {E.dateLabel} · {venueText()}
                 </p>
               </div>
             </div>
@@ -203,8 +205,10 @@ function Dashboard({ session }) {
             </div>
             {TABLE_BOOKING.enabled && (
               <div className={a.statGrid}>
-                <Stat label="Table bookings (active)" value={loading.bk ? '…' : stats.bookingsActive} onClick={() => go('bookings')} />
-                <Stat label="Payments to verify" value={loading.bk ? '…' : stats.bookingsPending} onClick={() => go('bookings')} />
+                <Stat label="Table bookings" value={loading.bk ? '…' : stats.bookingsActive} hint="Active (not cancelled)" onClick={() => go('bookings')} accent />
+                <Stat label="Guests booked" value={loading.bk ? '…' : stats.guestsBooked} hint="Adults + children" onClick={() => go('bookings')} />
+                <Stat label="Guests arrived" value={loading.bk ? '…' : stats.arrived} hint="Marked at the door" onClick={() => go('bookings')} />
+                {PAYMENT_REQUIRED && <Stat label="Payments to verify" value={loading.bk ? '…' : stats.bookingsPending} onClick={() => go('bookings')} />}
               </div>
             )}
           </section>

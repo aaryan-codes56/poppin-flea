@@ -146,31 +146,38 @@ if (!tableEnabled) {
   check('public table booking refused while closed', closed.status === 403, `got ${closed.status}`);
   check('/book redirects to /book-a-stall', ((await req('/book')).headers.get('location') || '').includes('/book-a-stall'));
 } else {
-const slots = await req('/api/getSlots?date=2025-12-24');
+const slots = await req('/api/getSlots?date=2026-12-24');
+const slotsDate = '2026-12-24';
 check('getSlots returns counts only', slots.status === 200 && slots.json?.availability?.['16:00']?.Indoor?.limit === 16 && !slots.text.includes('@'));
 check('getSlots rejects unknown dates', (await req('/api/getSlots?date=2030-01-01')).status === 400);
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 const mk = (extra = {}) => {
   const f = new FormData();
-  Object.entries({ name: 'QA Guest', phone: '9876501234', email: 'qa-guest@example.com', area: 'Indoor', date: '2025-12-24', timeSlot: '17:00', adults: '2', children: '1', comments: 'QA', transactionId: 'UTRQA123', upiName: 'QA Guest', ...extra }).forEach(([k, v]) => f.append(k, v));
+  Object.entries({ name: 'QA Guest', phone: '9876501234', email: 'qa-guest@example.com', area: 'Indoor', date: '2026-12-24', timeSlot: '17:00', adults: '2', children: '1', comments: 'QA', ...extra }).forEach(([k, v]) => f.append(k, v));
   return f;
 };
-const noShot = await req('/api/createBooking', { method: 'POST', form: mk() });
-check('booking without screenshot rejected', noShot.status === 400, noShot.json?.message);
-const f1 = mk(); f1.append('screenshot', new Blob([png], { type: 'image/png' }), 'pay.png');
-const booked = await req('/api/createBooking', { method: 'POST', form: f1 });
-check('customer booking created (Pending Verification)', booked.status === 200 && booked.json?.refId, `ref #${booked.json?.refId}`);
+check('old 2025 dates rejected', (await req('/api/createBooking', { method: 'POST', form: mk({ date: '2025-12-24' }) })).status === 400);
+check('invalid phone rejected', (await req('/api/createBooking', { method: 'POST', form: mk({ phone: '123' }) })).status === 400);
+// Free mode: a booking with no payment details is accepted and confirmed straight away.
+const booked = await req('/api/createBooking', { method: 'POST', form: mk() });
+const FREE = booked.json?.status === 'Reserved';
+check('free table booking created and confirmed instantly (Reserved)', booked.status === 200 && booked.json?.refId && FREE, `ref #${booked.json?.refId} status=${booked.json?.status}`);
+const fill = [];
+for (let i = 0; i < 2; i++) fill.push(req('/api/createBooking', { method: 'POST', form: mk({ area: 'Library (Smoking)', timeSlot: '20:00', adults: '2', name: `Parallel QA ${i}`, phone: `98765012${40 + i}` }) }));
+const third = req('/api/createBooking', { method: 'POST', form: mk({ area: 'Library (Smoking)', timeSlot: '20:00', adults: '2', name: 'Parallel QA 2', phone: '9876501299' }) });
+const par = await Promise.all([...fill, third]);
+check('3 simultaneous bookings for a 4-seat slot: 2 succeed, 1 refused', par.filter((r) => r.status === 200).length === 2 && par.filter((r) => r.status === 409).length === 1, par.map((r) => r.status).join(','));
+check('simultaneous bookings get different references', new Set(par.filter((r) => r.status === 200).map((r) => r.json.refId)).size === 2);
 const spoof = await req('/api/createBooking', { method: 'POST', form: mk({ isOnSpot: 'true' }) });
 check('on-spot booking without admin session → 401', spoof.status === 401);
 const onspot = await req('/api/createBooking', { method: 'POST', cookie: ADMIN, form: mk({ isOnSpot: 'true', name: 'Walk-in QA', adults: '1' }) });
 check('on-spot booking with admin session works', onspot.status === 200, `ref #${onspot.json?.refId}`);
 const over = await req('/api/createBooking', { method: 'POST', cookie: ADMIN, form: mk({ isOnSpot: 'true', area: 'Library (Smoking)', adults: '5' }) });
-check('capacity limit enforced (Library max 4)', over.status === 400, over.json?.message);
+check('capacity limit enforced (Library max 4)', over.status === 400 || over.status === 409, over.json?.message);
 const bks = await req('/api/getBookings', { cookie: STAFF });
 const b = bks.json?.bookings?.find((x) => x.refId === booked.json?.refId);
 check('booking visible to organisers', Boolean(b));
-const conf = await req('/api/confirmPayment', { method: 'POST', cookie: ADMIN, body: { rowIndex: b.rowIndex, bookingDetails: { email: 'attacker@evil.example' } } });
-check('verify payment → Reserved', conf.status === 200);
+check('booking status is Reserved in the sheet', b?.status === 'Reserved', b?.status);
 check('invalid booking status rejected', (await req('/api/updateBookingStatus', { method: 'POST', cookie: ADMIN, body: { rowIndex: b.rowIndex, status: '=HYPERLINK("x")' } })).status === 400);
 const arrived = await req('/api/updateBookingStatus', { method: 'POST', cookie: ADMIN, body: { rowIndex: b.rowIndex, status: 'Guest Arrived' } });
 check('mark guest arrived', arrived.status === 200);

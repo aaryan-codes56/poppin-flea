@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Icon from '../ui/Icon';
 import { api } from './api';
-import { TABLE_BOOKING } from '@/lib/config/tableBooking';
+import { TABLE_BOOKING, PAYMENT_REQUIRED, slotLabel } from '@/lib/config/tableBooking';
 import a from './admin.module.css';
 
 const EMPTY = {
@@ -15,6 +15,18 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(EMPTY);
   const [submitting, setSubmitting] = useState(false);
+  const [day, setDay] = useState('all');
+  const [q, setQ] = useState('');
+
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return bookings
+      .filter((b) => (day === 'all' ? true : b.date === day))
+      .filter((b) => !needle || [b.refId, b.name, b.phone, b.email].some((v) => String(v || '').toLowerCase().includes(needle)))
+      .sort((a, b) => (a.date + a.timeSlot).localeCompare(b.date + b.timeSlot));
+  }, [bookings, day, q]);
+  const active = list.filter((b) => b.status !== 'Cancelled');
+  const guests = active.reduce((t, b) => t + (Number(b.adults) || 0) + (Number(b.children) || 0), 0);
 
   async function act(booking, path, body, label) {
     if (!confirm(label)) return;
@@ -60,6 +72,7 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
           <h2 id="bk-title">Table bookings</h2>
           <p className={a.muted}>
             {TABLE_BOOKING.edition} · {TABLE_BOOKING.venue.name} · Public booking is {TABLE_BOOKING.enabled ? 'open' : 'closed'}
+            {PAYMENT_REQUIRED ? ' · Payment required' : ' · Free, confirmed instantly'}
           </p>
         </div>
         <div className="btn-row">
@@ -96,10 +109,12 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
           </select>
           <input className={a.input} name="adults" type="number" min="1" value={form.adults} onChange={set} aria-label="Adults" />
           <input className={a.input} name="children" type="number" min="0" value={form.children} onChange={set} aria-label="Children" />
-          <input className={a.input} name="transactionId" placeholder="Transaction ID / UTR" required value={form.transactionId} onChange={set} aria-label="Transaction ID" />
+          {PAYMENT_REQUIRED && (
+            <input className={a.input} name="transactionId" placeholder="Transaction ID / UTR" required value={form.transactionId} onChange={set} aria-label="Transaction ID" />
+          )}
           <input className={a.input} name="comments" placeholder="Comments" value={form.comments} onChange={set} aria-label="Comments" />
           <p className={a.totalBar}>
-            Total: Rs. {total} ({form.adults} adults + {form.children} children)
+            {form.adults} adults + {form.children} children{PAYMENT_REQUIRED ? ` · Total: Rs. ${total}` : ' · Free'}
           </p>
           <button className="btn btn-primary" disabled={submitting}>
             {submitting ? 'Booking…' : 'Book now'}
@@ -107,6 +122,23 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
         </form>
       )}
 
+      <div className={a.toolbar} style={{ gridTemplateColumns: 'minmax(220px, 2fr) auto' }}>
+        <label className={a.search}>
+          <Icon name="search" size={18} />
+          <span className="visually-hidden">Search table bookings</span>
+          <input className={a.input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, phone, email, ref…" />
+        </label>
+        <div className={a.quickStatus} role="group" aria-label="Filter by day">
+          {[{ value: 'all', label: 'All days' }, ...TABLE_BOOKING.dates].map((d) => (
+            <button key={d.value} type="button" className={`${a.statusChip} ${day === d.value ? a.statusChipOn : ''}`} aria-pressed={day === d.value} onClick={() => setDay(d.value)}>
+              {d.value === 'all' ? d.label : d.label.split(' —')[0]}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className={a.muted}>
+        {active.length} active booking{active.length === 1 ? '' : 's'} · {guests} guests{day !== 'all' ? ' on this day' : ''}
+      </p>
       {error && <p className={a.error}>{error}</p>}
       <div className={a.tableWrap}>
         <table className={a.table}>
@@ -116,7 +148,7 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
               <th>Guest</th>
               <th>Area · Date · Time</th>
               <th>Guests</th>
-              <th>Payment</th>
+              {PAYMENT_REQUIRED && <th>Payment</th>}
               <th>Comments</th>
               <th>Status</th>
               <th>Manage</th>
@@ -131,7 +163,7 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
               </tr>
             )}
             {!loading &&
-              bookings.map((b) => (
+              list.map((b) => (
                 <tr key={b.rowIndex}>
                   <td className={a.mono}>#{b.refId}</td>
                   <td>
@@ -142,13 +174,13 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
                   <td>
                     {b.area}
                     <div className={a.muted}>
-                      {b.date} · {b.timeSlot || '—'}
+                      {b.date} · {b.timeSlot ? slotLabel(b.timeSlot) : '—'}
                     </div>
                   </td>
                   <td>
                     {b.adults} A · {b.children} C
                   </td>
-                  <td className={a.small}>
+                  {PAYMENT_REQUIRED && <td className={a.small}>
                     <div>Txn: {b.transactionId || 'N/A'}</div>
                     <div>UPI: {b.upiName || 'N/A'}</div>
                     {b.screenshotLink && /^https:\/\//.test(b.screenshotLink) && (
@@ -156,7 +188,7 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
                         View screenshot
                       </a>
                     )}
-                  </td>
+                  </td>}
                   <td className={a.small} title={b.comments}>
                     {b.comments}
                   </td>
@@ -196,7 +228,7 @@ export default function BookingsPanel({ bookings, reload, loading, error }) {
                   </td>
                 </tr>
               ))}
-            {!loading && !bookings.length && (
+            {!loading && !list.length && (
               <tr>
                 <td colSpan={8} className={a.empty}>
                   No table bookings found.

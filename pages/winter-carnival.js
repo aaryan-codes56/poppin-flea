@@ -10,7 +10,7 @@ import ShareButtons from '@/components/ui/ShareButtons';
 import Faq from '@/components/ui/Faq';
 import StringLights from '@/components/ui/StringLights';
 import { EventFacts, Stamp } from '@/components/sections/Hero';
-import { WhatToExpect, Announcements } from '@/components/sections/EventSections';
+import { WhatToExpect, Announcements, TableCta } from '@/components/sections/EventSections';
 import { BrandWall } from '@/components/sections/Showcase';
 import Newsletter from '@/components/forms/Newsletter';
 import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced } from '@/lib/config/event';
@@ -151,6 +151,7 @@ export default function WinterCarnival({ announcements }) {
       </section>
 
       <WhatToExpect tone="dark" />
+      <TableCta />
 
       {/* Vendor categories */}
       <section className="section bg-white" aria-labelledby="cats-title">

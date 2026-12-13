@@ -8,7 +8,7 @@ import { publishedBrands, brandCategories, MIN_BRANDS_FOR_FILTERS } from '@/lib/
 import { publishedPartners, PARTNER_TIERS } from '@/lib/data/partners';
 import { PAST_EVENTS } from '@/lib/data/events';
 import { CONTACT } from '@/lib/config/site';
-import { INSTAGRAM_POSTS } from '@/lib/data/instagram';
+import { INSTAGRAM_POSTS, postsFor } from '@/lib/data/instagram';
 import InstagramCarousel from '../ui/InstagramCarousel';
 import { TiltBox, CountUp } from '../ui/motion';
 import s from './sections.module.css';
@@ -281,7 +281,7 @@ export function PastEventsPreview() {
 }
 
 // ---------- Instagram ----------
-export function InstagramSection({ eyebrow, title, intro }) {
+export function InstagramSection({ eyebrow, title, intro, edition }) {
   return (
     <section className="section bg-cream-deep" aria-labelledby="ig-title">
       <div className="container">
@@ -296,10 +296,10 @@ export function InstagramSection({ eyebrow, title, intro }) {
                 </>
               )
             }
-            intro={intro || 'Reels and posts from Poppin Christmas 2025, straight from Instagram. Swipe through, then follow for carnival updates.'}
+            intro={intro || 'The latest Winter Carnival 2026 reels and posts, plus highlights from Christmas 2025, straight from Instagram. Swipe through, then follow for updates.'}
           />
         </div>
-        <InstagramCarousel posts={INSTAGRAM_POSTS} />
+        <InstagramCarousel posts={edition ? postsFor(edition) : INSTAGRAM_POSTS} />
         <Reveal className={s.igFollow}>
           <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-burgundy">
             <Icon name="instagram" /> Follow {CONTACT.instagramHandle}

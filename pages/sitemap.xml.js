@@ -4,6 +4,7 @@ const ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'daily' },
   { path: '/winter-carnival', priority: '0.95', changefreq: 'daily' },
   { path: '/book-a-stall', priority: '0.9', changefreq: 'weekly' },
+  { path: '/book', priority: '0.9', changefreq: 'weekly' },
   { path: '/brands', priority: '0.7', changefreq: 'weekly' },
   { path: '/past-events', priority: '0.6', changefreq: 'monthly' },
   { path: '/about', priority: '0.6', changefreq: 'monthly' },

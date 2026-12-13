@@ -1,6 +1,6 @@
 import Layout from '@/components/layout/Layout';
 import Hero, { Ribbon } from '@/components/sections/Hero';
-import { AboutPoppin, CarnivalAbout, WhatToExpect, StallSpotlight, Announcements } from '@/components/sections/EventSections';
+import { AboutPoppin, CarnivalAbout, WhatToExpect, StallSpotlight, Announcements, TableCta } from '@/components/sections/EventSections';
 import { BrandWall, PartnerWall, PastEventsPreview, InstagramSection, StatsStrip } from '@/components/sections/Showcase';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Gallery from '@/components/ui/Gallery';
@@ -30,6 +30,7 @@ export default function Home({ announcements }) {
       <Announcements items={announcements} />
       <AboutPoppin />
       <CarnivalAbout />
+      <TableCta />
       <StallSpotlight />
       <BrandWall limit={8} showFilters={false} />
       <PartnerWall compact />

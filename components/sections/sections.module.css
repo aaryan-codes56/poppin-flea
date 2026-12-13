@@ -1111,3 +1111,46 @@ a.partnerInner:hover {
 .partnerMarquee:hover .partnerMarqueeTrack {
   animation-play-state: paused;
 }
+
+/* ================= TABLE CTA ================= */
+.tableCta {
+  background: var(--cream-100);
+  border-block: 1px solid var(--cream-200);
+}
+.tableGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .tableGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.tableFacts {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+.tableFacts li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 700;
+}
+.tableFactIcon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--burgundy-800);
+  color: var(--pop-yellow);
+}
