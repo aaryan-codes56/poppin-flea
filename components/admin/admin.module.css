@@ -235,6 +235,10 @@
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 0.75rem;
 }
+/* Stacked stat rows (enquiries, brand kits, table bookings) need a gap. */
+.statGrid + .statGrid {
+  margin-top: 1.25rem;
+}
 .stat {
   display: grid;
   gap: 0.1rem;
