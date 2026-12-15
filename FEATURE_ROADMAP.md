@@ -14,14 +14,17 @@
 | H. SEO-ready event pages | ✅ | Config-driven event, Event JSON-LD, sitemap. A future edition = new config + page. |
 | I. Vendor spotlight | ✅ | Brand cards with category, blurb, event, Instagram |
 | J. Announcement management | ✅ | Admin create/edit/publish/pin/delete; pages refresh immediately |
+| K. Brand kits + 2026 line-up | ✅ | Private upload link for confirmed vendors, review/publish in the dashboard, `/lineup` pages |
 
 ## Live now
 
-- **Customer table bookings** (Winter Carnival 2026): free, confirmed instantly, 23–25 Dec, hourly 45-minute slots 4–9 PM, Indoor 16 + Library (Smoking) 4 adults per slot. Settings in `lib/config/tableBooking.js`; switch off with `NEXT_PUBLIC_TABLE_BOOKING_ENABLED=false`. Paid bookings (UPI QR + screenshot) can be switched back on with `payment.required`.
+- **Customer table bookings** (Winter Carnival 2026): free, confirmed instantly, 23–25 Dec, 45-minute slots starting hourly from 4 PM (last slot 9 PM), Indoor 16 + Library (Smoking) 4 adults per slot. Settings in `lib/config/tableBooking.js`; switch off with `NEXT_PUBLIC_TABLE_BOOKING_ENABLED=false`. Paid bookings (UPI QR + screenshot) can be switched back on with `payment.required`.
+
+- **Brand kits + line-up**: request from confirmed vendors in Dashboard → Brand kits. Deadline shown to vendors: Saturday 19 December (`lib/config/brandKit.js`).
 
 ## Waiting on information from you
 
-- ~~Venue~~ (done: Cafe The Cartel) and ~~timings~~ (done: 4–9 PM daily). Still needed: stall pricing/sizes/inclusions → `lib/config/event.js`
+- ~~Venue~~ (done: Cafe The Cartel) and ~~timings~~ (done: 4 PM onwards, daily). Still needed: stall pricing/sizes/inclusions → `lib/config/event.js`
 - Instagram handles and logos for brands and partners (see `BRAND_RESEARCH.md` §7)
 - More high-resolution event photos for the hero and gallery
 - The Winter Carnival 2026 poster image

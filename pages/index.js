@@ -11,8 +11,10 @@ import { FAQS } from '@/lib/data/faqs';
 import { WINTER_CARNIVAL as E, venueText } from '@/lib/config/event';
 import { eventSchema, organizationSchema, faqSchema, graph } from '@/lib/schema';
 import { publishedAnnouncements } from '@/lib/server/announcements';
+import { liveLineup } from '@/lib/server/brandKits';
+import { LineupSection } from '@/components/sections/Lineup';
 
-export default function Home({ announcements }) {
+export default function Home({ announcements, lineup }) {
   const homeFaqs = FAQS.slice(0, 10);
   return (
     <Layout
@@ -32,6 +34,7 @@ export default function Home({ announcements }) {
       <CarnivalAbout />
       <TableCta />
       <StallSpotlight />
+      <LineupSection brands={lineup} tone="white" />
       <BrandWall limit={8} showFilters={false} />
       <PartnerWall compact />
       <PastEventsPreview />
@@ -67,5 +70,6 @@ export default function Home({ announcements }) {
 }
 
 export async function getStaticProps() {
-  return { props: { announcements: await publishedAnnouncements(3) }, revalidate: 120 };
+  const [announcements, lineup] = await Promise.all([publishedAnnouncements(3), liveLineup()]);
+  return { props: { announcements, lineup }, revalidate: 120 };
 }

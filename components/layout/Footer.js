@@ -65,6 +65,11 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <Link href="/lineup" className={styles.footerLink}>
+                  2026 line-up
+                </Link>
+              </li>
+              <li>
                 <Link href="/book-a-stall" className={styles.footerLink}>
                   Stall enquiry
                 </Link>

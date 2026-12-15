@@ -36,6 +36,7 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 - 💬 **One-tap Call and WhatsApp** everywhere, with a ready-made stall enquiry message
 - 📰 **Announcements** (venue reveal, partners, updates) published from the dashboard
 - 📧 **Email update sign-ups** with consent and one-click unsubscribe
+- 🛍️ **The 2026 line-up** (`/lineup`): a page for every confirmed brand, with logo, tagline, story, photo gallery, owner spotlight and Instagram link. It also appears on the homepage and the carnival page once the first brand is approved
 - 📱 **Built for phones first**: tested from 320px wide, sticky booking bar, no sideways scrolling, large tap targets
 
 ### Stall booking
@@ -49,6 +50,13 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 - Protected against double submissions, spam bots and repeated requests
 - Clear messaging that an enquiry is **not** a confirmed booking until the team confirms it
 
+### Brand kits (confirmed vendors)
+- One tap in the dashboard emails every confirmed vendor a **private link** (no Google Form, no login)
+- The vendor adds their brand name, tagline or quote, brand description, logo, **3–5 brand photos** and an **owner photo** from their phone; photos are resized in the browser before upload
+- They can edit until it's approved; the team reviews it, **asks for changes** with a note, or **approves and publishes** it to the website line-up in one click
+- Emails at each step (request, reminder, changes needed, live), WhatsApp share of the link, and a ZIP download of every image for Instagram posts
+- Images are stored on Cloudinary; the details are kept in the `Brand Kits` sheet tab
+
 ### Organiser dashboard (`/admin`)
 
 <p align="center"><img src="docs/screenshots/admin-overview.jpg" alt="Dashboard overview" width="440" /> <img src="docs/screenshots/admin-enquiry.jpg" alt="Vendor enquiry details" width="440" /></p>
@@ -58,6 +66,8 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 - **Pipeline:** New → Contacted → Interested → Approved → Payment Pending → Confirmed (or Rejected / Cancelled), with one-tap status buttons
 - **Notes and follow-ups:** private notes, follow-up dates and an activity log of who changed what
 - **CSV export** of all enquiries
+- **Brand kits:** request from all confirmed vendors at once, filter by status, review photos, approve & publish, request changes, unpublish, send reminders, copy or WhatsApp the vendor link, download all images
+- **Table bookings:** day filters, search, guest totals, mark guests arrived, cancel bookings
 - **Announcements editor:** create, publish, pin, edit and delete site announcements
 - **Subscribers:** list and export email sign-ups
 - Not linked anywhere on the public site; every admin action is checked on the server
@@ -145,7 +155,8 @@ Useful scripts:
 | `npm run build:local` / `npm run start:local` | Production build and server using local data only |
 | `npm run hash-password -- "<password>"` | Generates an admin password hash and a session secret |
 | `npm run check-env` | Shows which environment variables are set (never their values) |
-| `npm run test:api -- <password>` | 50+ API checks against localhost (security, enquiries, CRM) |
+| `npm run test:api -- <password>` | 60+ API checks against localhost (security, enquiries, CRM, table bookings) |
+| `node scripts/brandkit-smoke-test.mjs <password>` | 60+ checks of the brand kit flow against localhost |
 
 See [`.env.example`](.env.example) for every variable.
 
@@ -158,10 +169,11 @@ Deployed on **Vercel** from `main`. Required environment variables:
 | `GOOGLE_SHEETS_CLIENT_EMAIL`, `GOOGLE_SHEETS_PRIVATE_KEY`, `GOOGLE_SHEET_ID` | Google service account and spreadsheet |
 | `EMAIL_USER`, `EMAIL_PASS` (Gmail App Password), `ORGANISER_EMAIL` (optional) | Confirmation emails and organiser alerts |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET` | Dashboard login |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Brand kit image uploads |
 | `NEXT_PUBLIC_TABLE_BOOKING_ENABLED` (optional) | `true` re-opens customer table bookings |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (optional) | Cookieless analytics |
 
-The spreadsheet tabs `Vendor Enquiries`, `Announcements` and `Subscribers` are created automatically on first use. `Sheet1` holds customer table bookings.
+The spreadsheet tabs `Vendor Enquiries`, `Brand Kits`, `Announcements` and `Subscribers` are created automatically on first use. `Sheet1` holds customer table bookings.
 
 ## ✏️ Updating content
 
@@ -173,14 +185,17 @@ The spreadsheet tabs `Vendor Enquiries`, `Announcements` and `Subscribers` are c
 | Gallery photos and videos | `lib/data/gallery.js` + `public/gallery/` |
 | Instagram posts on the site | `lib/data/instagram.js` (paste the post link) |
 | Site announcements | Dashboard → Announcements (no code needed) |
+| Brand kit deadline, photo limits | `lib/config/brandKit.js` |
+| Brands on the line-up | Dashboard → Brand kits (no code needed) |
 
 ## 🛣️ Roadmap
 - [x] Winter Carnival 2026 site, stall booking and vendor CRM
 - [x] Announcements, subscribers, Instagram embeds, animations
 - [x] Venue confirmed: Cafe The Cartel, Vidyapati Marg, Patna
-- [x] Timings confirmed: 4 PM – 9 PM daily
+- [x] Timings confirmed: 4 PM onwards, daily (no fixed closing time)
 - [ ] Stall pricing (waiting on confirmation)
-- [x] Free customer table bookings for Winter Carnival 2026 (23–25 Dec, 4–9 PM slots)
+- [x] Free customer table bookings for Winter Carnival 2026 (23–25 Dec, hourly slots from 4 PM, last slot 9 PM)
+- [x] Brand kits from confirmed vendors + public 2026 line-up
 - [ ] Online stall payments after approval
 - [ ] Emailing subscribers directly from the dashboard
 

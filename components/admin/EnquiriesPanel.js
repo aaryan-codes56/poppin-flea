@@ -3,6 +3,7 @@ import Icon from '../ui/Icon';
 import { api, fmtDate, todayIST } from './api';
 import { ENQUIRY_STATUSES, ENQUIRY_STATUS_KEYS, OPEN_STATUSES } from '@/lib/config/crm';
 import { VENDOR_CATEGORIES } from '@/lib/config/event';
+import { KitBadge } from './BrandKitsPanel';
 import a from './admin.module.css';
 
 export function StatusBadge({ status }) {
@@ -10,7 +11,54 @@ export function StatusBadge({ status }) {
   return <span className={`${a.badge} ${a[`tone_${tone}`]}`}>{status}</span>;
 }
 
-function Drawer({ enquiry, onClose, onSaved }) {
+function KitBox({ enquiry, kit, reloadKits, openKits }) {
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  async function send() {
+    setBusy(true);
+    setMsg('');
+    try {
+      const { results } = await api('/api/admin/brand-kits', { method: 'POST', body: { refs: [enquiry.ref] } });
+      const r = results[0];
+      setMsg(r.ok ? (r.emailed ? (r.reminder ? 'Reminder emailed.' : 'Request emailed.') : 'Saved, but the email could not be sent — share the link from Brand kits on WhatsApp.') : r.reason);
+      await reloadKits?.();
+    } catch (e) {
+      setMsg(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  const canSend = !kit || kit.status === 'Requested' || kit.status === 'Changes requested';
+  return (
+    <div className={a.kitBox}>
+      <h3>Brand kit {kit && <KitBadge status={kit.status} />}</h3>
+      <p className={a.muted}>
+        {!kit
+          ? 'Ask this vendor for their logo, tagline, brand story, 3–5 photos and an owner photo for the website line-up.'
+          : kit.status === 'Submitted'
+            ? 'They’ve sent their brand kit — review and publish it.'
+            : kit.status === 'Live'
+              ? 'Their brand is live on the website line-up.'
+              : 'Waiting for the vendor to send their brand kit.'}
+      </p>
+      <div className={a.quick}>
+        {canSend && (
+          <button type="button" className="btn btn-primary btn-sm" onClick={send} disabled={busy}>
+            <Icon name="mail" /> {busy ? 'Sending…' : kit ? 'Email a reminder' : 'Request brand kit'}
+          </button>
+        )}
+        {kit && (
+          <button type="button" className="btn btn-outline btn-sm" onClick={openKits}>
+            Open in Brand kits
+          </button>
+        )}
+      </div>
+      {msg && <p className={a.small} role="status">{msg}</p>}
+    </div>
+  );
+}
+
+function Drawer({ enquiry, onClose, onSaved, kit, reloadKits, openKits }) {
   const [status, setStatus] = useState(enquiry.status);
   const [followUp, setFollowUp] = useState(enquiry.followUpDate || '');
   const [note, setNote] = useState('');
@@ -72,6 +120,8 @@ function Drawer({ enquiry, onClose, onSaved }) {
             <Icon name="mail" /> Email
           </a>
         </div>
+
+        {enquiry.status === 'Confirmed' && <KitBox enquiry={enquiry} kit={kit} reloadKits={reloadKits} openKits={openKits} />}
 
         <dl className={a.details}>
           {[
@@ -161,7 +211,7 @@ function Drawer({ enquiry, onClose, onSaved }) {
   );
 }
 
-export default function EnquiriesPanel({ enquiries, setEnquiries, role, loading, initialFilter }) {
+export default function EnquiriesPanel({ enquiries, setEnquiries, role, loading, initialFilter, kits = [], reloadKits, openKits }) {
   const [q, setQ] = useState('');
   const [status, setStatus] = useState(initialFilter?.status || 'All');
   const [category, setCategory] = useState('All');
@@ -297,6 +347,9 @@ export default function EnquiriesPanel({ enquiries, setEnquiries, role, loading,
         <Drawer
           key={current.ref + current.updatedAt}
           enquiry={current}
+          kit={kits.find((k) => k.ref === current.ref)}
+          reloadKits={reloadKits}
+          openKits={openKits}
           onClose={() => setSelected(null)}
           onSaved={(updated) => setEnquiries((list) => list.map((x) => (x.ref === updated.ref ? updated : x)))}
         />

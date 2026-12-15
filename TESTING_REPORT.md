@@ -98,3 +98,15 @@ The one live-sheet side effect from this session (an empty "Announcements" tab) 
 | Stall form filled by tapping and typing at 320 px → submitted, reference shown, saved | ✅ |
 | API smoke test | ✅ 52 / 52 |
 | Production build | ✅ |
+
+## Brand kits re-test (16 Dec 2026)
+Local dev server (`DATA_DRIVER=local`, `EMAIL_DRIVER=log`), made-up test vendors only; Cloudinary and the live sheet were not touched.
+| Check | Result |
+|---|---|
+| Brand kit API flow (`scripts/brandkit-smoke-test.mjs`): admin-only APIs, confirmed-only requests, reminders, signed links, wrong/other-vendor tokens, upload type/size/slot checks, path traversal, field validation, 3–5 photo limit, outside/other-kit image URLs, changes → resubmit → publish → line-up/home/carnival/sitemap → locked after live → unpublish | ✅ 63 / 63 |
+| Existing API smoke test | ✅ 66 / 66 |
+| Vendor form in headless Chrome at 320 and 390 px with real JPG photos: prefill, error messages, logo/photos/owner upload, 6th photo refused, remove and re-add, compression (140–190 KB each), no overflow, submit → thank-you, saved on the server | ✅ |
+| `/lineup`, a brand page, home and carnival page at 320 / 390 / 768 / 1280 px: no overflow, no console errors | ✅ |
+| Admin Brand kits tab, review drawer and vendor-drawer box at 320 / 390 / 768 / 1280 px: no overflow, no console errors | ✅ |
+| Production build (`npm run build:local`) | ✅ |
+| Not tested on purpose: real Cloudinary uploads and ZIP download, and writes to the live Google Sheet. Do one real test from the live site (see the guide). | ⚠️ |

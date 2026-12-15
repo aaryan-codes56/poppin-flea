@@ -751,3 +751,115 @@ button.stat:hover {
     padding: 1.5rem;
   }
 }
+
+/* ---------- Brand kits ---------- */
+.okMsg {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--r-md);
+  background: #e6f4ea;
+  color: #1d5b2c;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.chipCount {
+  margin-left: 0.3rem;
+  font-size: 0.75em;
+  opacity: 0.7;
+}
+.kitPreview {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: var(--r-md);
+  background: var(--white);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.kitPreview h3 {
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-500);
+}
+.kitHead {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.kitHead > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kitLogo {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--cream-100);
+  border: 1px solid var(--line);
+  font-size: 0.7rem;
+  color: var(--ink-500);
+  text-align: center;
+}
+.kitLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+.kitTagline {
+  font-style: italic;
+  color: var(--ink-500);
+  font-size: var(--fs-sm);
+}
+.kitDesc {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-sm);
+}
+.kitPhotos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 110px), 1fr));
+  gap: 0.5rem;
+}
+.kitPhotos a {
+  display: block;
+  border-radius: var(--r-sm, 8px);
+  overflow: hidden;
+  background: var(--cream-100);
+}
+.kitPhotos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+.kitOwner {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.kitOwner img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.kitBox {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: var(--r-md);
+  background: var(--white);
+  border: 1px dashed var(--cream-300, #e5d9c3);
+}
+.kitBox h3 {
+  font-size: var(--fs-md);
+}

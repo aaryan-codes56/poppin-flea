@@ -174,7 +174,7 @@ export default function Book() {
       stickyCta={false}
       seo={{
         title: `Book a table — ${E.fullName}`,
-        description: `Reserve a free table at ${TABLE_BOOKING.venue.name}, Patna for ${E.fullName}, ${E.dateLabel}. 45-minute slots from 4 PM to 9 PM.`,
+        description: `Reserve a free table at ${TABLE_BOOKING.venue.name}, Patna for ${E.fullName}, ${E.dateLabel}. 45-minute slots starting every hour from 4 PM, last slot 9 PM.`,
       }}
     >
       <PageHeader
@@ -333,7 +333,7 @@ export default function Book() {
               <h2 className={p.asideTitle}>Good to know</h2>
               <ul className={p.asideList}>
                 <li><Icon name="calendar" size={18} /> {E.dateLabelLong}</li>
-                <li><Icon name="clock" size={18} /> Hourly slots, 4 PM to 9 PM</li>
+                <li><Icon name="clock" size={18} /> Hourly slots from 4 PM, last slot 9 PM</li>
                 <li><VenueChip location="book_table" /></li>
                 {!PAYMENT_REQUIRED && <li><Icon name="ticket" size={18} /> Free to reserve</li>}
               </ul>

@@ -83,3 +83,20 @@ All work was done locally on 10 November 2026. Nothing was committed, pushed or 
 - Hero badges: "Stall pre-bookings open" and "Table bookings open · Free", both tappable.
 - Admin portal on phones: tables become labelled cards; the menu tabs no longer stretch the page; stats in two columns; toolbars stack.
 - Checked with a stricter test that measures every element against the screen edge (the page-wide overflow guard can hide overflow from a simple width check): 10 public pages at 320/390/1024 px and all 5 admin tabs at 320/390/768 px, no overflow and no console errors.
+
+## 13. Brand kits + 2026 line-up (16 Dec 2026)
+- **Why a built-in form instead of Google Forms:** photos stay with the right vendor automatically, nobody needs a Google login, and an approved kit goes straight onto the website without copying anything by hand.
+- **Flow:** Dashboard → Brand kits → "Request from N confirmed" (or "Request brand kit" in a vendor's details) → the vendor gets an email with a private link (`/brand-kit/<ref>?t=<signed token>`) → fills in name, tagline/quote, description (60–700 characters), Instagram, logo (optional), 3–5 photos and an owner photo → organiser email alert → review in the dashboard → **Approve & publish** or **Request changes** (the note is shown to the vendor and emailed) → live on `/lineup/<slug>` and in the line-up section on the homepage and carnival page.
+- Only vendors marked **Confirmed** can be sent a request. Links are HMAC-signed per reference; a vendor can edit until the kit goes live, then it's locked (they call to reopen; the team can unpublish).
+- **Images:** resized in the browser (photos max 1800 px, logos 1200 px, under 3 MB) so each upload stays under Vercel's request limit; one file per request; JPG/PNG/WebP up to 4 MB checked again on the server. Stored on Cloudinary under `poppin_brand_kits/<ref>/` (full path in the public ID, so it works in either Cloudinary folder mode). A submission can only reference images uploaded for that same kit. Locally, images go to `.data/uploads`. If Cloudinary isn't configured on the live site, uploads fail with a clear error instead of writing to the server disk.
+- **Admin:** new Brand kits tab (filters by status, review drawer with photos, approve/publish, request changes, unpublish, email reminder, copy link, WhatsApp link, ZIP of all images via Cloudinary), four overview stats, and a brand-kit box in each confirmed vendor's details.
+- **Public:** `/lineup`, `/lineup/[slug]` (story, owner spotlight, gallery with full-screen viewer, Instagram, more brands), on-demand refresh when a kit is published or unpublished, sitemap entries, brand photo used as the share image.
+- **Data:** new `Brand Kits` sheet tab, created on first write.
+- Fix found while testing: the "Please check the highlighted parts" message stayed visible after every field was fixed; it now hides itself.
+
+## 14. Timings corrected: 4 PM onwards (16 Dec 2026)
+- The carnival has no fixed closing time, so "4 PM – 9 PM daily" is now **"4 PM onwards, daily"** everywhere (hero, carnival page, FAQs, emails).
+- Event structured data keeps the 4 PM start; the end is now the date only (2026-12-25), with no closing time.
+- The countdown shows "happening now" until the end of 25 December.
+- Table booking slots are unchanged (first at 4 PM, last at 9 PM); the wording now says "last slot 9 PM" so it doesn't read as a closing time.
+- New share image `public/og/winter-carnival-2026-from-4pm.jpg` ("23–25 December · From 4 PM"), replacing the 4–9 PM one. The new file name also makes WhatsApp and Facebook fetch the new preview.

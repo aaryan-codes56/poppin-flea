@@ -8,6 +8,7 @@ import Link from 'next/link';
 import AdminLogin from '@/components/admin/AdminLogin';
 import EnquiriesPanel from '@/components/admin/EnquiriesPanel';
 import BookingsPanel from '@/components/admin/BookingsPanel';
+import BrandKitsPanel from '@/components/admin/BrandKitsPanel';
 import { AnnouncementsPanel, SubscribersPanel } from '@/components/admin/ContentPanels';
 import Icon from '@/components/ui/Icon';
 import { api, todayIST } from '@/components/admin/api';
@@ -20,6 +21,7 @@ import a from '@/components/admin/admin.module.css';
 const TABS = [
   { key: 'overview', label: 'Overview', icon: 'sparkle' },
   { key: 'enquiries', label: 'Vendor enquiries', icon: 'store' },
+  { key: 'kits', label: 'Brand kits', icon: 'image' },
   { key: 'bookings', label: 'Table bookings', icon: 'ticket', hidden: !TABLE_BOOKING.enabled },
   { key: 'announcements', label: 'Announcements', icon: 'megaphone', adminOnly: true },
   { key: 'subscribers', label: 'Subscribers', icon: 'mail', adminOnly: true },
@@ -73,7 +75,9 @@ function Dashboard({ session }) {
   const [tab, setTab] = useState('overview');
   const [enquiries, setEnquiries] = useState([]);
   const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState({ enq: true, bk: true });
+  const [kits, setKits] = useState([]);
+  const [kitDeadline, setKitDeadline] = useState('');
+  const [loading, setLoading] = useState({ enq: true, bk: true, kits: true });
   const [errors, setErrors] = useState({});
   const [filter, setFilter] = useState(null);
   const isAdmin = session.role === 'admin';
@@ -101,17 +105,32 @@ function Dashboard({ session }) {
     }
   }, []);
 
+  const loadKits = useCallback(async () => {
+    try {
+      const d = await api('/api/admin/brand-kits');
+      setKits(d.kits);
+      setKitDeadline(d.deadlineLabel || '');
+      setErrors((e) => ({ ...e, kits: null }));
+    } catch (e) {
+      setErrors((x) => ({ ...x, kits: e.message }));
+    } finally {
+      setLoading((l) => ({ ...l, kits: false }));
+    }
+  }, []);
+
   useEffect(() => {
     loadEnquiries();
+    loadKits();
     if (TABLE_BOOKING.enabled) loadBookings();
     const id = setInterval(() => {
       if (document.visibilityState === 'visible') {
         loadEnquiries();
+        loadKits();
         if (TABLE_BOOKING.enabled) loadBookings();
       }
     }, 30000);
     return () => clearInterval(id);
-  }, [loadEnquiries, loadBookings]);
+  }, [loadEnquiries, loadBookings, loadKits]);
 
   const stats = useMemo(() => {
     const today = todayIST();
@@ -129,8 +148,12 @@ function Dashboard({ session }) {
       guestsBooked: bookings.filter((b) => b.status !== 'Cancelled').reduce((t, b) => t + (Number(b.adults) || 0) + (Number(b.children) || 0), 0),
       arrived: bookings.filter((b) => b.status === 'Guest Arrived').length,
       bookingsPending: bookings.filter((b) => b.status === 'Pending Verification').length,
+      kitsToReview: kits.filter((k) => k.status === 'Submitted').length,
+      kitsLive: kits.filter((k) => k.status === 'Live').length,
+      kitsWaiting: kits.filter((k) => k.status === 'Requested' || k.status === 'Changes requested').length,
+      kitsNotRequested: enquiries.filter((e) => e.status === 'Confirmed' && !kits.some((k) => k.ref === e.ref)).length,
     };
-  }, [enquiries, bookings]);
+  }, [enquiries, bookings, kits]);
 
   const go = (t, f = null) => {
     setFilter(f);
@@ -156,6 +179,7 @@ function Dashboard({ session }) {
                 <button className={a.tab} aria-current={tab === t.key ? 'page' : undefined} onClick={() => go(t.key)}>
                   <Icon name={t.icon} size={18} /> {t.label}
                   {t.key === 'enquiries' && stats.new > 0 && <span className={a.count}>{stats.new}</span>}
+                  {t.key === 'kits' && stats.kitsToReview > 0 && <span className={a.count}>{stats.kitsToReview}</span>}
                 </button>
               </li>
             ))}
@@ -203,6 +227,12 @@ function Dashboard({ session }) {
                 })}
               />
             </div>
+            <div className={a.statGrid}>
+              <Stat label="Brand kits to review" value={loading.kits ? '…' : stats.kitsToReview} hint="Submitted by vendors" onClick={() => go('kits')} accent />
+              <Stat label="Live on line-up" value={loading.kits ? '…' : stats.kitsLive} hint="Showing on the website" onClick={() => go('kits')} />
+              <Stat label="Waiting on vendors" value={loading.kits ? '…' : stats.kitsWaiting} hint="Link sent, not submitted" onClick={() => go('kits')} />
+              <Stat label="Not requested yet" value={loading.kits ? '…' : stats.kitsNotRequested} hint="Confirmed stalls" onClick={() => go('kits')} />
+            </div>
             {TABLE_BOOKING.enabled && (
               <div className={a.statGrid}>
                 <Stat label="Table bookings" value={loading.bk ? '…' : stats.bookingsActive} hint="Active (not cancelled)" onClick={() => go('bookings')} accent />
@@ -214,8 +244,9 @@ function Dashboard({ session }) {
           </section>
         )}
         {tab === 'enquiries' && (
-          <EnquiriesPanel enquiries={enquiries} setEnquiries={setEnquiries} role={session.role} loading={loading.enq} initialFilter={filter} />
+          <EnquiriesPanel enquiries={enquiries} setEnquiries={setEnquiries} role={session.role} loading={loading.enq} initialFilter={filter} kits={kits} reloadKits={loadKits} openKits={() => go('kits')} />
         )}
+        {tab === 'kits' && <BrandKitsPanel enquiries={enquiries} kits={kits} deadlineLabel={kitDeadline} loading={loading.kits || loading.enq} error={errors.kits} reload={loadKits} />}
         {tab === 'bookings' && TABLE_BOOKING.enabled && <BookingsPanel bookings={bookings} reload={loadBookings} loading={loading.bk} error={errors.bk} />}
         {tab === 'announcements' && isAdmin && <AnnouncementsPanel />}
         {tab === 'subscribers' && isAdmin && <SubscribersPanel />}

@@ -147,7 +147,7 @@ export function TableCta() {
   if (!TABLE_BOOKING.enabled) return null;
   const facts = [
     ['calendar', 'Wed 23 – Fri 25 December'],
-    ['clock', `Hourly slots, 4 PM – 9 PM · ${TABLE_BOOKING.slotMinutes} min`],
+    ['clock', `Hourly slots from 4 PM, last slot 9 PM · ${TABLE_BOOKING.slotMinutes} min`],
     ['pin', `${TABLE_BOOKING.venue.name}, Patna`],
     ['ticket', PAYMENT_REQUIRED ? 'Reserve online' : 'Free · confirmed instantly'],
   ];

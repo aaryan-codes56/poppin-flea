@@ -20,12 +20,14 @@ import { CONTACT } from '@/lib/config/site';
 import { FAQS } from '@/lib/data/faqs';
 import { eventSchema, faqSchema, graph } from '@/lib/schema';
 import { publishedAnnouncements } from '@/lib/server/announcements';
+import { liveLineup } from '@/lib/server/brandKits';
+import { LineupSection } from '@/components/sections/Lineup';
 import { Snow, SplitWords } from '@/components/ui/motion';
 import p from '@/styles/pages.module.css';
 
 const PENDING = 'Shared by the team when you enquire';
 
-export default function WinterCarnival({ announcements }) {
+export default function WinterCarnival({ announcements, lineup }) {
   const stallInfo = [
     ['Booking status', 'Pre-bookings open'],
     ['Availability', 'Limited stalls'],
@@ -103,7 +105,7 @@ export default function WinterCarnival({ announcements }) {
               <p>
                 Expect shopping from independent businesses, fashion and lifestyle labels, handmade products, food and refreshments and plenty of
                 unique finds, all wrapped in Christmas and New Year atmosphere, at Cafe The Cartel on Vidyapati Marg, the home of Poppin
-                Christmas 2025. Doors are open 4 PM to 9 PM on all three days.
+                Christmas 2025. Doors open at 4 PM on all three days.
               </p>
             </Reveal>
             <Reveal className={p.shareBox}>
@@ -158,6 +160,7 @@ export default function WinterCarnival({ announcements }) {
         </div>
       </section>
 
+      <LineupSection brands={lineup} tone="cream" />
       <WhatToExpect tone="dark" />
       <TableCta />
 
@@ -268,5 +271,6 @@ export default function WinterCarnival({ announcements }) {
 }
 
 export async function getStaticProps() {
-  return { props: { announcements: await publishedAnnouncements(3) }, revalidate: 120 };
+  const [announcements, lineup] = await Promise.all([publishedAnnouncements(3), liveLineup()]);
+  return { props: { announcements, lineup }, revalidate: 120 };
 }

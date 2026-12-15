@@ -2,7 +2,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { SITE } from '@/lib/config/site';
 
-const DEFAULT_IMAGE = '/og/winter-carnival-2026-4-9pm.jpg';
+const DEFAULT_IMAGE = '/og/winter-carnival-2026-from-4pm.jpg';
 
 export default function Seo({ title, description, image = DEFAULT_IMAGE, imageAlt, noindex = false, jsonLd, path }) {
   const router = useRouter();
@@ -27,7 +27,7 @@ export default function Seo({ title, description, image = DEFAULT_IMAGE, imageAl
       <meta property="og:image" content={img} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={imageAlt || 'Poppin Winter Carnival 2026 — 23–25 December, 4–9 PM, Cafe The Cartel, Patna'} />
+      <meta property="og:image:alt" content={imageAlt || 'Poppin Winter Carnival 2026 — 23–25 December, from 4 PM, Cafe The Cartel, Patna'} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={desc} />
