@@ -1,4 +1,6 @@
 import { Html, Head, Main, NextScript } from 'next/document';
+import Splash, { splashCss, splashHeadScript } from '@/components/layout/Splash';
+import { WINTER_CARNIVAL as EV } from '@/lib/config/event';
 
 export default function Document() {
   return (
@@ -10,8 +12,15 @@ export default function Document() {
         <meta name="format-detection" content="telephone=no" />
         {/* Marks that JS is running so scroll-reveal styles only apply when they can be undone. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* First-visit loading screen: skip it before paint when it is not wanted. */}
+        <script dangerouslySetInnerHTML={{ __html: splashHeadScript }} />
+        <style dangerouslySetInnerHTML={{ __html: splashCss }} />
+        <noscript>
+          <style>{'#pp-splash{display:none}'}</style>
+        </noscript>
       </Head>
       <body>
+        <Splash tagline={`<span>${EV.name.replace('Poppin ', '')}</span> <span><b>${EV.dateLabel.replace(' 2026', '')}</b> · ${EV.city}</span>`} />
         <Main />
         <NextScript />
       </body>

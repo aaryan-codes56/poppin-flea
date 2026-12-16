@@ -100,3 +100,10 @@ All work was done locally on 10 November 2026. Nothing was committed, pushed or 
 - The countdown shows "happening now" until the end of 25 December.
 - Table booking slots are unchanged (first at 4 PM, last at 9 PM); the wording now says "last slot 9 PM" so it doesn't read as a closing time.
 - New share image `public/og/winter-carnival-2026-from-4pm.jpg` ("23–25 December · From 4 PM"), replacing the 4–9 PM one. The new file name also makes WhatsApp and Facebook fetch the new preview.
+
+## 15. Opening loading screen (16 Dec 2026)
+- A Poppin splash plays when someone first opens the site: the logo pops in on the burgundy background with rings, two confetti bursts, falling snow, bouncing dots and "Winter Carnival · 23–25 December · Patna", then fades into the page. It lasts about 2.5–3 seconds.
+- `components/layout/Splash.js`, rendered from `pages/_document.js` with inline CSS and a tiny inline script, so it paints with the first HTML, before fonts or JS bundles load. It animates only transform and opacity, and the splash box is isolated (`contain: strict`) so it doesn't make the page underneath redo work.
+- It leaves when the page has loaded, but not before 2.5 s, and never later than 3.5 s; tapping it skips it. It shows once per browser tab (sessionStorage), never on `/admin` or `/brand-kit`, and never without JavaScript. Reduced-motion users get a plain fade. `?nosplash` turns it off for testing.
+- Logo for it: `public/brand/poppin-logo-splash.webp` (560 px, 28 KB). The splash adds about 6 KB to each page's HTML (less when compressed).
+- Tested on the production build at 320, 360, 375, 390, 414, 768 and 1280 px and in landscape (568×320, 844×390): fits every screen, no sideways scroll, page scrolls normally after, no console errors. On a phone CPU slowed 6×, frame rate, load time and background work matched the site with the splash turned off.
