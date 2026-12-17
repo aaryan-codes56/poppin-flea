@@ -10,8 +10,14 @@ export default function Document() {
         <link rel="apple-touch-icon" href="/favicon.png" />
         <meta name="theme-color" content="#2b0710" />
         <meta name="format-detection" content="telephone=no" />
-        {/* Marks that JS is running so scroll-reveal styles only apply when they can be undone. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* `js`: JS is running, so scroll-reveal styles only apply when they can be undone.
+            `pp-cursor`: Poppin cursor everywhere except the admin panel (see CursorFx). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "var h=document.documentElement;h.classList.add('js');if(!/^\\/admin(\\/|$)/.test(location.pathname))h.classList.add('pp-cursor')",
+          }}
+        />
         {/* First-visit loading screen: skip it before paint when it is not wanted. */}
         <script dangerouslySetInnerHTML={{ __html: splashHeadScript }} />
         <style dangerouslySetInnerHTML={{ __html: splashCss }} />

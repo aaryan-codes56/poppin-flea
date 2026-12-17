@@ -1,5 +1,6 @@
 import { Fraunces, Manrope } from 'next/font/google';
 import '@/styles/globals.css';
+import CursorFx from '@/components/layout/CursorFx';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -22,6 +23,7 @@ export default function App({ Component, pageProps }) {
           --font-manrope: ${manrope.style.fontFamily};
         }
       `}</style>
+      <CursorFx />
       <Component {...pageProps} />
     </>
   );

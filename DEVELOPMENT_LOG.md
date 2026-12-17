@@ -107,3 +107,9 @@ All work was done locally on 10 November 2026. Nothing was committed, pushed or 
 - It leaves when the page has loaded, but not before 2.5 s, and never later than 3.5 s; tapping it skips it. It shows once per browser tab (sessionStorage), never on `/admin` or `/brand-kit`, and never without JavaScript. Reduced-motion users get a plain fade. `?nosplash` turns it off for testing.
 - Logo for it: `public/brand/poppin-logo-splash.webp` (560 px, 28 KB). The splash adds about 6 KB to each page's HTML (less when compressed).
 - Tested on the production build at 320, 360, 375, 390, 414, 768 and 1280 px and in landscape (568×320, 844×390): fits every screen, no sideways scroll, page scrolls normally after, no console errors. On a phone CPU slowed 6×, frame rate, load time and background work matched the site with the splash turned off.
+
+## 16. Poppin cursor (18 Dec 2026)
+- On laptops and desktops the pointer is a Poppin-yellow comic arrow (black outline, offset shadow, like the logo); over links and buttons it turns teal with a yellow sparkle. A click makes a small confetti pop (yellow, teal, red dots and a ring).
+- The cursors are real cursor images (`public/cursors/`, 32 px plus 64 px for Retina, SVG sources alongside), drawn by the operating system, so they can't lag. Set in `styles/globals.css` with zero-specificity selectors and a `--cursor-pointer` variable, so existing special cursors still win: text fields keep the text cursor, gallery photos keep zoom, full slots and disabled buttons keep not-allowed.
+- `pp-cursor` class on `<html>` (head script in `_document`, kept in sync by `components/layout/CursorFx.js`) turns it on everywhere except `/admin`. Mouse/trackpad only (`hover: hover` and `pointer: fine`); phones are unchanged.
+- The click pop (`CursorFx`) is mouse-only, skipped with reduced motion, uses only transform/opacity, removes itself after 0.65 s and allows at most 4 at once.

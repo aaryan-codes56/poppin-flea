@@ -82,7 +82,7 @@
   font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--burgundy-700);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 .preview {
   width: 100%;

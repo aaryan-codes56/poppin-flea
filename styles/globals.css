@@ -152,7 +152,7 @@ textarea {
 }
 
 button {
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   background: none;
   border: 0;
 }
@@ -600,5 +600,106 @@ h2 {
 @keyframes shimmer {
   to {
     background-position: -200% 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Poppin cursor: a yellow comic-style arrow (logo colours, black outline and
+   offset shadow) that turns teal with a sparkle over anything clickable.
+   Real cursor images drawn by the operating system, so they can't lag.
+   Mouse/trackpad only; phones and the admin panel keep normal cursors
+   (the `pp-cursor` class is set in _document / CursorFx).
+   Zero-specificity selectors, so specific rules (zoom-in on gallery photos,
+   not-allowed on disabled buttons and full slots) still win.
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  html.pp-cursor {
+    --pp-cursor-arrow: url('/cursors/pop-arrow.png') 4 3, auto;
+    --cursor-pointer: url('/cursors/pop-pointer.png') 4 3, pointer;
+    cursor: var(--pp-cursor-arrow);
+  }
+  /* Sharp 2x images on Retina screens where the browser supports it. */
+  @supports (cursor: -webkit-image-set(url('/cursors/pop-arrow.png') 1x) 4 3, auto) {
+    html.pp-cursor {
+      --pp-cursor-arrow: -webkit-image-set(url('/cursors/pop-arrow.png') 1x, url('/cursors/pop-arrow@2x.png') 2x) 4 3, auto;
+      --cursor-pointer: -webkit-image-set(url('/cursors/pop-pointer.png') 1x, url('/cursors/pop-pointer@2x.png') 2x) 4 3, pointer;
+    }
+  }
+  @supports (cursor: image-set(url('/cursors/pop-arrow.png') 1x) 4 3, auto) {
+    html.pp-cursor {
+      --pp-cursor-arrow: image-set(url('/cursors/pop-arrow.png') 1x, url('/cursors/pop-arrow@2x.png') 2x) 4 3, auto;
+      --cursor-pointer: image-set(url('/cursors/pop-pointer.png') 1x, url('/cursors/pop-pointer@2x.png') 2x) 4 3, pointer;
+    }
+  }
+  :where(html.pp-cursor) :where(a[href], summary, label[for], select, [role='button'], [role='tab'],
+      input:is([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='file'])) {
+    cursor: var(--cursor-pointer);
+  }
+  :where(html.pp-cursor) :where(input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button'],
+      [type='file'], [type='range'], [type='color']), textarea, [contenteditable='true']) {
+    cursor: text;
+  }
+}
+
+/* Click "pop": a few confetti dots burst from the cursor (CursorFx). */
+.pp-pop {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483001;
+}
+.pp-pop i {
+  position: absolute;
+  left: -3.5px;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pop-yellow);
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  animation: pp-pop-out 0.55s cubic-bezier(0.15, 0.8, 0.3, 1) forwards;
+}
+.pp-pop i:nth-child(3n + 2) {
+  background: var(--pop-teal);
+}
+.pp-pop i:nth-child(3n) {
+  background: #e8475a;
+}
+.pp-pop b {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--pop-yellow);
+  opacity: 0;
+  animation: pp-pop-ring 0.45s ease-out forwards;
+}
+@keyframes pp-pop-out {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(4px) scale(1);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--d)) scale(0.5);
+  }
+}
+@keyframes pp-pop-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
   }
 }
