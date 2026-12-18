@@ -36,7 +36,8 @@ function detailErrors(v, workshop, photos) {
   if (v.attendees.trim().length < 2) e.attendees = 'Please enter the name of everyone attending.';
   if (!v.ageGroups.length) e.ageGroups = 'Please choose at least one age group.';
   if (!PHONE_RE.test(tenDigits(v.phone))) e.phone = 'Please enter a valid 10-digit mobile number.';
-  if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.email.trim())) e.email = 'Please enter a valid email, or leave it empty.';
+  if (!v.email.trim()) e.email = 'Please enter your email: your confirmation is sent there.';
+  else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.email.trim())) e.email = 'Please enter a valid email address.';
   if (!v.instagram.trim()) e.instagram = 'Please enter your Instagram handle.';
   else if (!igOk(v.instagram)) e.instagram = 'That doesn’t look like an Instagram handle.';
   if (workshop.photos && photos.length < workshop.photos.min) e.photos = 'Please upload at least one picture for your vision board.';
@@ -411,10 +412,10 @@ export default function WorkshopForm({ workshop }) {
             </div>
             <div className={`${f.field} ${errors.email ? f.hasError : ''}`}>
               <label htmlFor="email" className={f.label}>
-                Email <span className={f.optional}>(optional)</span>
+                Email <span className={f.req}>*</span>
               </label>
               <input id="email" name="email" type="email" inputMode="email" className={f.input} value={values.email} onChange={onChange} autoComplete="email" maxLength={160} {...aria('email')} />
-              <p className={f.hint}>For your confirmation email.</p>
+              <p className={f.hint}>We’ll email your confirmation here.</p>
               <Err name="email" />
             </div>
           </div>

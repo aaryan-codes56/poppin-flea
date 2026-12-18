@@ -37,7 +37,8 @@ export function validateRegistration(input) {
   if (v.attendees.length < 2) errors.attendees = 'Please enter the name of everyone attending.';
   if (!v.ageGroups.length) errors.ageGroups = 'Please choose at least one age group.';
   if (!v.phone) errors.phone = 'Please enter a valid 10-digit Indian mobile number.';
-  if (v.email && !isEmail(v.email)) errors.email = 'Please enter a valid email address, or leave it empty.';
+  if (!v.email) errors.email = 'Please enter your email: your confirmation is sent there.';
+  else if (!isEmail(v.email)) errors.email = 'Please enter a valid email address.';
   if (!v.instagram) errors.instagram = v.instagram === null ? 'That doesn’t look like an Instagram handle.' : 'Please enter your Instagram handle.';
   if (v.seats < 1 || v.seats > MAX_ONLINE_SEATS) errors.seats = `Please choose 1 to ${MAX_ONLINE_SEATS} seats.`;
   if (!v.utr) errors.utr = 'Please enter the UPI transaction ID (UTR) from your payment app: usually 12 digits.';

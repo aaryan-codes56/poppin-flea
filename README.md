@@ -62,7 +62,7 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 - A registration page per workshop (`/workshops/clay-polaroid-frame`, `/workshops/vision-board`) with the Brew & Brush poster, the same questions as their Google Forms, a live price (every 2 seats at the couple rate), UPI payment by QR, copyable UPI ID or a one-tap UPI app link on phones, then the UPI transaction ID (UTR)
 - Vision Board registrations upload 1–10 pictures for the board
 - Progress is saved on the device, so switching to the UPI app and back loses nothing; a UTR can only be used once
-- Dashboard **Workshops** tab: verify each payment, confirm or mark "payment not found" (emails the person if they gave an email), cancel, notes, WhatsApp message, CSV, picture ZIP
+- Dashboard **Workshops** tab: verify each payment, confirm or mark "payment not found" (emails the person), cancel, notes, WhatsApp message, CSV, picture ZIP
 - Registrations can go to a **separate Google Sheet** to share with Brew & Brush (see `WORKSHOPS_SHEET_ID`)
 
 ### Organiser dashboard (`/admin`)
