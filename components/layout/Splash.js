@@ -10,12 +10,23 @@
  * MAX_MS.
  */
 
+import { CHRISTMAS_GAME_PATH } from '@/lib/christmasGame';
+
 const MIN_MS = 2500;
 const MAX_MS = 3500;
 const KEY = 'pp_splash_seen';
 
+// Hidden pages that skip the splash are matched by a hash of their path, so
+// this script (sent with every page) never spells out their address.
+const pathHash = (p) => {
+  let h = 0;
+  for (let i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) | 0;
+  return h;
+};
+const HIDDEN = [CHRISTMAS_GAME_PATH, `${CHRISTMAS_GAME_PATH}/`].map(pathHash);
+
 // Runs in <head>, before the splash is painted: decide whether to skip it.
-export const splashHeadScript = `try{if(sessionStorage.getItem('${KEY}')||/^\\/(admin|brand-kit)(\\/|$)/.test(location.pathname)||/[?&]nosplash\\b/.test(location.search))document.documentElement.classList.add('pp-nosplash')}catch(e){}`;
+export const splashHeadScript = `try{var p=location.pathname,x=0;for(var i=0;i<p.length;i++)x=(x*31+p.charCodeAt(i))|0;if(sessionStorage.getItem('${KEY}')||/^\\/(admin|brand-kit)(\\/|$)/.test(p)||${JSON.stringify(HIDDEN)}.indexOf(x)>-1||/[?&]nosplash\\b/.test(location.search))document.documentElement.classList.add('pp-nosplash')}catch(e){}`;
 
 // Runs right after the splash markup: schedule its exit.
 const bodyScript = `(function(){var d=document,h=d.documentElement,s=d.getElementById('pp-splash');if(!s)return;if(h.classList.contains('pp-nosplash')){s.remove();return}

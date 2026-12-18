@@ -65,6 +65,15 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 - Dashboard **Workshops** tab: verify each payment, confirm or mark "payment not found" (emails the person), cancel, notes, WhatsApp message, CSV, picture ZIP
 - Registrations can go to a **separate Google Sheet** to share with Brew & Brush (see `WORKSHOPS_SHEET_ID`)
 
+### Christmas tree game (hidden campaign page, `/christmas-game`)
+- An exclusive, mobile-first game for the influencer campaign: decorate a Christmas tree in **60 seconds** with stars, baubles in four colours, fairy lights, ribbon, candy canes, bells, bows, snowflakes and gifts. Tap a decoration then tap the tree, or drag it on; drag to move, drag off the picture to remove, Undo. Three tree styles (Classic, Frosted, Poppin teal). Keyboard players press Enter on a decoration to add one.
+- **Score** (max 995) rewards variety (9 kinds), bauble colour mix, spreading decorations over the whole tree, a star on the tip and gifts underneath; quantity counts only up to 25, so spamming one ornament can't win. **Titles:** Christmas Rookie (0–349), Festive Artist (350–599), Ornament Master (600–849), Poppin Superstar (850+). Rules live in `lib/christmasGame.js`; the server re-scores every tree, so a score sent by a browser is ignored.
+- **Instagram handle required** before playing ("Enter your Instagram handle to unlock your Poppin experience!"). It appears on the result card and every event is recorded against it. Handles are self-reported, not verified.
+- **Result:** title, score, breakdown and tips, plus a 1080×1920 (9:16) Story image made in the browser (Poppin logo, the tree, handle, score sticker, title, "Can you make one better?"). **Save to phone** (iPhone: the share sheet's "Save Image" puts it in Photos; elsewhere it downloads) and **Share to Instagram Story** (the Web Share API with the image file, which offers Instagram in the share sheet on iPhone and Android; if a browser can't share files, the image downloads and the page explains how to post it to a Story). The picture can also be pressed and held to save. **Play again** starts a new round.
+- **Hidden:** not in the menu, footer, homepage, sitemap or any link; `noindex, nofollow` meta tag and `X-Robots-Tag` header; no site navbar, footer or splash screen. It isn't in `robots.txt` on purpose (that would publish the address). Hidden is not private: anyone with the address can play. Like every Next.js page, the route name is in the site's internal JavaScript route list.
+- **One universal QR code** for every influencer, in the dashboard (**Christmas game** tab) as PNG (1200 px) and SVG downloads. It always encodes `https://www.poppinflea.in/christmas-game` (`CHRISTMAS_GAME_URL`), whichever server makes it, so it can never point at localhost. No per-influencer codes, links or tokens.
+- **Dashboard tab:** QR preview and downloads, copy/open link, scans / visits, unique visitors, games started and completed, Story shares, saves, replays, average and top score, top-performing handles, titles earned, a searchable per-handle table, and CSV exports (by handle, or every event).
+
 ### Organiser dashboard (`/admin`)
 
 <p align="center"><img src="docs/screenshots/admin-overview.jpg" alt="Dashboard overview" width="440" /> <img src="docs/screenshots/admin-enquiry.jpg" alt="Vendor enquiry details" width="440" /></p>
@@ -165,8 +174,17 @@ Useful scripts:
 | `npm run check-env` | Shows which environment variables are set (never their values) |
 | `npm run test:api -- <password>` | 60+ API checks against localhost (security, enquiries, CRM, table bookings) |
 | `node scripts/brandkit-smoke-test.mjs <password>` | 60+ checks of the brand kit flow against localhost |
+| `npm run test:unit` | Unit tests (Node's built-in runner): game scoring and validation, session tokens and cookies, analytics counting |
+| `npm run test:game -- <password>` | 48 end-to-end checks of the Christmas game against localhost (env `BASE_URL`, default `http://localhost:3001`): hidden page, visitor cookie, handle, scoring, shares, replays, rate limits, admin stats, CSV and QR |
 
 See [`.env.example`](.env.example) for every variable.
+
+### Christmas game: QR code and analytics
+
+- **Get the QR code:** Dashboard → **Christmas game** → *Download PNG* (print, WhatsApp) or *Download SVG* (designers, any size). Every influencer gets this same file. It is made by `pages/api/admin/christmas-game/qr.js` with the `qrcode` package and encodes `CHRISTMAS_GAME_URL` from `lib/christmasGame.js`.
+- **How a play is counted:** opening the page sets a signed, HttpOnly visitor cookie (a random id, nothing personal; 60 days). A page open counts as a **scan / visit** unless the same visitor opened it in the last 30 minutes, so refreshes don't count; **unique visitors** are distinct cookies. The QR code and the plain address open the same page, so scans and direct visits are counted together. *Start* needs a valid handle and returns a signed game token; *finish* needs that token, must come at least 3 seconds after the start and within the round plus 90 seconds, and is scored on the server; it returns a signed result token that *save* and *share* need. *Play again* after a finished game is a **replay**.
+- **Storage:** every event is one appended row (`visit`, `start`, `complete`, `replay`, `share`, `save`) with time, handle, visitor id, game id, score and title (no IP addresses or device details). The dashboard counts each game once per event type, so duplicates never inflate the numbers. Visits before a handle is entered are credited to the handle that visitor goes on to use. If the spreadsheet can't be reached, the game still works and only that event is missing.
+- **Limits:** per network 120 visits, 60 starts, 60 finishes and 60 shares a minute, plus 15 starts and 15 finishes a minute per visitor; same-site POST only. Like the rest of the site, limits are per server instance.
 
 ## ☁️ Deployment
 
@@ -180,10 +198,11 @@ Deployed on **Vercel** from `main`. Required environment variables:
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Brand kit image uploads |
 | `WORKSHOPS_SHEET_ID` (optional) | Separate spreadsheet for workshop registrations (share it with the service account as Editor). Without it they go to a `Workshop Registrations` tab in the main sheet |
 | `WORKSHOP_NOTIFY_EMAIL` (optional) | Extra addresses (comma-separated) alerted about each workshop registration, e.g. Brew & Brush |
+| `CHRISTMAS_GAME_SHEET_ID` (optional) | Separate spreadsheet for Christmas game analytics (share it with the service account as Editor). Without it they go to a `Christmas Game Events` tab in the main sheet. The game also needs `SESSION_SECRET` (already set for the dashboard) |
 | `NEXT_PUBLIC_TABLE_BOOKING_ENABLED` (optional) | `true` re-opens customer table bookings |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (optional) | Cookieless analytics |
 
-The spreadsheet tabs `Vendor Enquiries`, `Brand Kits`, `Announcements`, `Subscribers` and `Workshop Registrations` are created automatically on first use. `Sheet1` holds customer table bookings.
+The spreadsheet tabs `Vendor Enquiries`, `Brand Kits`, `Announcements`, `Subscribers`, `Workshop Registrations` and `Christmas Game Events` are created automatically on first use. `Sheet1` holds customer table bookings.
 
 ## ✏️ Updating content
 

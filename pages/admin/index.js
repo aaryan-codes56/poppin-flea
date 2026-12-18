@@ -10,6 +10,7 @@ import EnquiriesPanel from '@/components/admin/EnquiriesPanel';
 import BookingsPanel from '@/components/admin/BookingsPanel';
 import BrandKitsPanel from '@/components/admin/BrandKitsPanel';
 import WorkshopsPanel from '@/components/admin/WorkshopsPanel';
+import ChristmasGamePanel from '@/components/admin/ChristmasGamePanel';
 import { AnnouncementsPanel, SubscribersPanel } from '@/components/admin/ContentPanels';
 import Icon from '@/components/ui/Icon';
 import { api, todayIST } from '@/components/admin/api';
@@ -25,6 +26,7 @@ const TABS = [
   { key: 'enquiries', label: 'Vendor enquiries', icon: 'store' },
   { key: 'kits', label: 'Brand kits', icon: 'image' },
   { key: 'workshops', label: 'Workshops', icon: 'hand' },
+  { key: 'game', label: 'Christmas game', icon: 'gift' },
   { key: 'bookings', label: 'Table bookings', icon: 'ticket', hidden: !TABLE_BOOKING.enabled },
   { key: 'announcements', label: 'Announcements', icon: 'megaphone', adminOnly: true },
   { key: 'subscribers', label: 'Subscribers', icon: 'mail', adminOnly: true },
@@ -282,6 +284,7 @@ function Dashboard({ session }) {
         )}
         {tab === 'kits' && <BrandKitsPanel enquiries={enquiries} kits={kits} deadlineLabel={kitDeadline} loading={loading.kits || loading.enq} error={errors.kits} reload={loadKits} />}
         {tab === 'workshops' && <WorkshopsPanel registrations={workshops} sheet={wsSheet} loading={loading.ws} error={errors.ws} reload={loadWorkshops} />}
+        {tab === 'game' && <ChristmasGamePanel />}
         {tab === 'bookings' && TABLE_BOOKING.enabled && <BookingsPanel bookings={bookings} reload={loadBookings} loading={loading.bk} error={errors.bk} />}
         {tab === 'announcements' && isAdmin && <AnnouncementsPanel />}
         {tab === 'subscribers' && isAdmin && <SubscribersPanel />}

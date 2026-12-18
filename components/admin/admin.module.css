@@ -874,3 +874,68 @@ button.stat:hover {
 .kitBox h3 {
   font-size: var(--fs-md);
 }
+
+/* Christmas game tab: the universal QR code */
+.qrCard {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.qrImg {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--white);
+  image-rendering: pixelated;
+}
+.qrUrl {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--fs-sm);
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: var(--cream-100);
+  word-break: break-all;
+  margin: 0.4rem 0 0.8rem;
+}
+.qrCard :global(.btn-row) {
+  margin-top: 0.4rem;
+}
+.topList {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  counter-reset: top;
+}
+.topList li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  counter-increment: top;
+}
+.topList li::before {
+  content: counter(top);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--pop-yellow);
+  font-weight: 800;
+}
+.gameCols {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (min-width: 900px) {
+  .qrCard {
+    grid-template-columns: auto 1fr;
+  }
+  .gameCols {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
