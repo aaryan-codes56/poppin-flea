@@ -1,0 +1,101 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import Layout from '@/components/layout/Layout';
+import Icon from '@/components/ui/Icon';
+import { Snow } from '@/components/ui/motion';
+import { CollabLockup, CraftStickers } from '@/components/sections/Workshops';
+import WorkshopForm from '@/components/forms/WorkshopForm';
+import { whatsappLink } from '@/lib/config/site';
+import { PARTNER, WORKSHOPS, workshopBySlug, registrationOpen } from '@/lib/config/workshops';
+import s from '@/components/sections/workshops.module.css';
+
+export default function WorkshopPage({ slug }) {
+  const w = workshopBySlug(slug);
+  const open = registrationOpen(w);
+  return (
+    <Layout
+      stickyCta={false}
+      seo={{
+        title: `${w.name}: Poppin × ${PARTNER.name}`,
+        description: `${w.description} ${w.dateLabel}, ${w.time} at ${w.venue.name}, ${w.venue.area}. ₹${w.price.single} single, ₹${w.price.couple} couple. Register and pay online.`,
+        image: w.poster.src,
+        imageAlt: w.name,
+      }}
+    >
+      <header className={`${s.wsHero} tone-dark`}>
+        <Snow count={12} />
+        <div className={s.desktopOnly}>
+          <CraftStickers />
+        </div>
+        <div className={`container ${s.wsHeroGrid}`}>
+          <div>
+            <Link href="/workshops" className={s.back}>
+              <Icon name="arrowRight" size={16} /> All workshops
+            </Link>
+            <CollabLockup tone="dark" size="sm" />
+            <p className="eyebrow">{w.kicker}</p>
+            <h1 className={s.wsTitle}>{w.name}</h1>
+            <p className="lead">{w.description}</p>
+          </div>
+          <div>
+            <a href={w.poster.src} target="_blank" rel="noopener noreferrer" className={`${s.poster} ${w.accent === 'teal' ? s.posterTeal : ''}`} aria-label={`Open the ${w.name} poster full size`}>
+              <Image src={w.poster.src} alt={`${w.name} poster: ${w.dateLabel}, ${w.venue.name}, ${w.time}, all materials provided`} width={w.poster.width} height={w.poster.height} priority sizes="(max-width: 860px) 300px, 360px" />
+              <span className={`${s.stamp} ${s[`stamp_${w.accent}`]}`} aria-hidden="true">
+                <span>{w.dayLabel}</span>
+                <strong>{w.dayNum}</strong>
+                <span>Dec</span>
+              </span>
+            </a>
+            <ul className={s.heroChips} style={{ justifyContent: 'center', marginTop: '2rem' }}>
+              <li className={s.heroChip}>
+                <Icon name="calendar" size={16} /> {w.dateLabel}
+              </li>
+              <li className={s.heroChip}>
+                <Icon name="clock" size={16} /> {w.time}
+              </li>
+              <li className={s.heroChip}>
+                <Icon name="pin" size={16} />{' '}
+                <a href={w.venue.mapUrl} target="_blank" rel="noopener noreferrer">
+                  {w.venue.name}, {w.venue.area}
+                </a>
+              </li>
+              <li className={s.heroChip}>
+                <Icon name="gift" size={16} /> All materials provided
+              </li>
+              <li className={s.heroChip}>
+                <Icon name="ticket" size={16} /> ₹{w.price.single} single · ₹{w.price.couple} couple
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <section className="section bg-cream" aria-label="Register">
+        <div className="container" style={{ maxWidth: '820px' }}>
+          {open ? (
+            <WorkshopForm workshop={w} />
+          ) : (
+            <div style={{ textAlign: 'center', display: 'grid', gap: '1rem', justifyItems: 'center' }}>
+              <h2 className={s.wsTitle} style={{ color: 'var(--ink-900)' }}>
+                Registration is closed.
+              </h2>
+              <p className="muted">Online registration for this workshop has closed. WhatsApp us to check for walk-in seats.</p>
+              <a href={whatsappLink(`Hi Poppin! Are there any seats left for the ${w.name}?`)} className="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                <Icon name="whatsapp" /> WhatsApp us
+              </a>
+            </div>
+          )}
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
+export function getStaticPaths() {
+  return { paths: WORKSHOPS.map((w) => ({ params: { slug: w.slug } })), fallback: false };
+}
+
+export function getStaticProps({ params }) {
+  if (!workshopBySlug(params.slug)) return { notFound: true };
+  return { props: { slug: params.slug }, revalidate: 600 };
+}

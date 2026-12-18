@@ -9,12 +9,14 @@ import AdminLogin from '@/components/admin/AdminLogin';
 import EnquiriesPanel from '@/components/admin/EnquiriesPanel';
 import BookingsPanel from '@/components/admin/BookingsPanel';
 import BrandKitsPanel from '@/components/admin/BrandKitsPanel';
+import WorkshopsPanel from '@/components/admin/WorkshopsPanel';
 import { AnnouncementsPanel, SubscribersPanel } from '@/components/admin/ContentPanels';
 import Icon from '@/components/ui/Icon';
 import { api, todayIST } from '@/components/admin/api';
 import { OPEN_STATUSES } from '@/lib/config/crm';
 import { TABLE_BOOKING, PAYMENT_REQUIRED } from '@/lib/config/tableBooking';
 import { WINTER_CARNIVAL as E, venueText } from '@/lib/config/event';
+import { REG_STATUS } from '@/lib/config/workshops';
 import { getSession, authConfigured } from '@/lib/server/auth';
 import a from '@/components/admin/admin.module.css';
 
@@ -22,6 +24,7 @@ const TABS = [
   { key: 'overview', label: 'Overview', icon: 'sparkle' },
   { key: 'enquiries', label: 'Vendor enquiries', icon: 'store' },
   { key: 'kits', label: 'Brand kits', icon: 'image' },
+  { key: 'workshops', label: 'Workshops', icon: 'hand' },
   { key: 'bookings', label: 'Table bookings', icon: 'ticket', hidden: !TABLE_BOOKING.enabled },
   { key: 'announcements', label: 'Announcements', icon: 'megaphone', adminOnly: true },
   { key: 'subscribers', label: 'Subscribers', icon: 'mail', adminOnly: true },
@@ -77,7 +80,9 @@ function Dashboard({ session }) {
   const [bookings, setBookings] = useState([]);
   const [kits, setKits] = useState([]);
   const [kitDeadline, setKitDeadline] = useState('');
-  const [loading, setLoading] = useState({ enq: true, bk: true, kits: true });
+  const [workshops, setWorkshops] = useState([]);
+  const [wsSheet, setWsSheet] = useState(null);
+  const [loading, setLoading] = useState({ enq: true, bk: true, kits: true, ws: true });
   const [errors, setErrors] = useState({});
   const [filter, setFilter] = useState(null);
   const isAdmin = session.role === 'admin';
@@ -118,19 +123,34 @@ function Dashboard({ session }) {
     }
   }, []);
 
+  const loadWorkshops = useCallback(async () => {
+    try {
+      const d = await api('/api/admin/workshops');
+      setWorkshops(d.registrations);
+      setWsSheet(d.sheet);
+      setErrors((e) => ({ ...e, ws: null }));
+    } catch (e) {
+      setErrors((x) => ({ ...x, ws: e.message }));
+    } finally {
+      setLoading((l) => ({ ...l, ws: false }));
+    }
+  }, []);
+
   useEffect(() => {
     loadEnquiries();
     loadKits();
+    loadWorkshops();
     if (TABLE_BOOKING.enabled) loadBookings();
     const id = setInterval(() => {
       if (document.visibilityState === 'visible') {
         loadEnquiries();
         loadKits();
+        loadWorkshops();
         if (TABLE_BOOKING.enabled) loadBookings();
       }
     }, 30000);
     return () => clearInterval(id);
-  }, [loadEnquiries, loadBookings, loadKits]);
+  }, [loadEnquiries, loadBookings, loadKits, loadWorkshops]);
 
   const stats = useMemo(() => {
     const today = todayIST();
@@ -152,8 +172,12 @@ function Dashboard({ session }) {
       kitsLive: kits.filter((k) => k.status === 'Live').length,
       kitsWaiting: kits.filter((k) => k.status === 'Requested' || k.status === 'Changes requested').length,
       kitsNotRequested: enquiries.filter((e) => e.status === 'Confirmed' && !kits.some((k) => k.ref === e.ref)).length,
+      wsPending: workshops.filter((r) => r.status === REG_STATUS.pending).length,
+      wsRegs: workshops.filter((r) => r.status !== REG_STATUS.cancelled).length,
+      wsSeats: workshops.filter((r) => r.status === REG_STATUS.confirmed).reduce((t, r) => t + (Number(r.seats) || 0), 0),
+      wsMoney: workshops.filter((r) => r.status === REG_STATUS.confirmed).reduce((t, r) => t + (Number(r.amount) || 0), 0),
     };
-  }, [enquiries, bookings, kits]);
+  }, [enquiries, bookings, kits, workshops]);
 
   const go = (t, f = null) => {
     setFilter(f);
@@ -180,6 +204,7 @@ function Dashboard({ session }) {
                   <Icon name={t.icon} size={18} /> {t.label}
                   {t.key === 'enquiries' && stats.new > 0 && <span className={a.count}>{stats.new}</span>}
                   {t.key === 'kits' && stats.kitsToReview > 0 && <span className={a.count}>{stats.kitsToReview}</span>}
+                  {t.key === 'workshops' && stats.wsPending > 0 && <span className={a.count}>{stats.wsPending}</span>}
                 </button>
               </li>
             ))}
@@ -233,6 +258,12 @@ function Dashboard({ session }) {
               <Stat label="Waiting on vendors" value={loading.kits ? '…' : stats.kitsWaiting} hint="Link sent, not submitted" onClick={() => go('kits')} />
               <Stat label="Not requested yet" value={loading.kits ? '…' : stats.kitsNotRequested} hint="Confirmed stalls" onClick={() => go('kits')} />
             </div>
+            <div className={a.statGrid}>
+              <Stat label="Workshop payments to verify" value={loading.ws ? '…' : stats.wsPending} hint="Brew & Brush workshops" onClick={() => go('workshops')} accent />
+              <Stat label="Workshop registrations" value={loading.ws ? '…' : stats.wsRegs} hint="Not cancelled" onClick={() => go('workshops')} />
+              <Stat label="Workshop seats confirmed" value={loading.ws ? '…' : stats.wsSeats} onClick={() => go('workshops')} />
+              <Stat label="Workshop payments confirmed" value={loading.ws ? '…' : `₹${stats.wsMoney.toLocaleString('en-IN')}`} onClick={() => go('workshops')} />
+            </div>
             {TABLE_BOOKING.enabled && (
               <div className={a.statGrid}>
                 <Stat label="Table bookings" value={loading.bk ? '…' : stats.bookingsActive} hint="Active (not cancelled)" onClick={() => go('bookings')} accent />
@@ -247,6 +278,7 @@ function Dashboard({ session }) {
           <EnquiriesPanel enquiries={enquiries} setEnquiries={setEnquiries} role={session.role} loading={loading.enq} initialFilter={filter} kits={kits} reloadKits={loadKits} openKits={() => go('kits')} />
         )}
         {tab === 'kits' && <BrandKitsPanel enquiries={enquiries} kits={kits} deadlineLabel={kitDeadline} loading={loading.kits || loading.enq} error={errors.kits} reload={loadKits} />}
+        {tab === 'workshops' && <WorkshopsPanel registrations={workshops} sheet={wsSheet} loading={loading.ws} error={errors.ws} reload={loadWorkshops} />}
         {tab === 'bookings' && TABLE_BOOKING.enabled && <BookingsPanel bookings={bookings} reload={loadBookings} loading={loading.bk} error={errors.bk} />}
         {tab === 'announcements' && isAdmin && <AnnouncementsPanel />}
         {tab === 'subscribers' && isAdmin && <SubscribersPanel />}

@@ -57,6 +57,14 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 - Emails at each step (request, reminder, changes needed, live), WhatsApp share of the link, and a ZIP download of every image for Instagram posts
 - Images are stored on Cloudinary; the details are kept in the `Brand Kits` sheet tab
 
+### Workshops: Poppin × Brew & Brush (`/workshops`)
+- A workshops page (hero, both Cafe The Cartel workshops as ticket cards, how it works, the 10 upcoming Bailey Square Mall workshops, a gallery of past Brew & Brush workshops) plus a teaser section on the homepage and carnival page
+- A registration page per workshop (`/workshops/clay-polaroid-frame`, `/workshops/vision-board`) with the Brew & Brush poster, the same questions as their Google Forms, a live price (every 2 seats at the couple rate), UPI payment by QR, copyable UPI ID or a one-tap UPI app link on phones, then the UPI transaction ID (UTR)
+- Vision Board registrations upload 1–10 pictures for the board
+- Progress is saved on the device, so switching to the UPI app and back loses nothing; a UTR can only be used once
+- Dashboard **Workshops** tab: verify each payment, confirm or mark "payment not found" (emails the person if they gave an email), cancel, notes, WhatsApp message, CSV, picture ZIP
+- Registrations can go to a **separate Google Sheet** to share with Brew & Brush (see `WORKSHOPS_SHEET_ID`)
+
 ### Organiser dashboard (`/admin`)
 
 <p align="center"><img src="docs/screenshots/admin-overview.jpg" alt="Dashboard overview" width="440" /> <img src="docs/screenshots/admin-enquiry.jpg" alt="Vendor enquiry details" width="440" /></p>
@@ -170,10 +178,12 @@ Deployed on **Vercel** from `main`. Required environment variables:
 | `EMAIL_USER`, `EMAIL_PASS` (Gmail App Password), `ORGANISER_EMAIL` (optional) | Confirmation emails and organiser alerts |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET` | Dashboard login |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Brand kit image uploads |
+| `WORKSHOPS_SHEET_ID` (optional) | Separate spreadsheet for workshop registrations (share it with the service account as Editor). Without it they go to a `Workshop Registrations` tab in the main sheet |
+| `WORKSHOP_NOTIFY_EMAIL` (optional) | Extra addresses (comma-separated) alerted about each workshop registration, e.g. Brew & Brush |
 | `NEXT_PUBLIC_TABLE_BOOKING_ENABLED` (optional) | `true` re-opens customer table bookings |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (optional) | Cookieless analytics |
 
-The spreadsheet tabs `Vendor Enquiries`, `Brand Kits`, `Announcements` and `Subscribers` are created automatically on first use. `Sheet1` holds customer table bookings.
+The spreadsheet tabs `Vendor Enquiries`, `Brand Kits`, `Announcements`, `Subscribers` and `Workshop Registrations` are created automatically on first use. `Sheet1` holds customer table bookings.
 
 ## ✏️ Updating content
 

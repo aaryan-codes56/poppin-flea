@@ -22,6 +22,7 @@ import { eventSchema, faqSchema, graph } from '@/lib/schema';
 import { publishedAnnouncements } from '@/lib/server/announcements';
 import { liveLineup } from '@/lib/server/brandKits';
 import { LineupSection } from '@/components/sections/Lineup';
+import { WorkshopsSpotlight } from '@/components/sections/Workshops';
 import { Snow, SplitWords } from '@/components/ui/motion';
 import p from '@/styles/pages.module.css';
 
@@ -163,6 +164,7 @@ export default function WinterCarnival({ announcements, lineup }) {
       <LineupSection brands={lineup} tone="cream" />
       <WhatToExpect tone="dark" />
       <TableCta />
+      <WorkshopsSpotlight />
 
       {/* Vendor categories */}
       <section className="section bg-white" aria-labelledby="cats-title">

@@ -1,0 +1,668 @@
+/* Poppin × Brew & Brush workshops. Comic "sticker" style borrowed from the
+   Poppin logo: ink outlines, offset ink shadows, yellow / teal / red pops. */
+
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.6rem, 0.4rem + 1vw, 1.1rem);
+  max-width: 100%;
+}
+.lockupPoppin {
+  width: auto;
+  height: var(--lk-h, 64px);
+}
+.lockupPartner {
+  width: auto;
+  height: calc(var(--lk-h, 64px) * 0.62);
+}
+.lockupX {
+  font-family: var(--font-display);
+  font-size: calc(var(--lk-h, 64px) * 0.62);
+  line-height: 1;
+  color: var(--pop-teal);
+  font-weight: 700;
+  transform: translateY(-4%);
+}
+.lockup_lg {
+  --lk-h: clamp(56px, 40px + 6vw, 104px);
+}
+.lockup_md {
+  --lk-h: clamp(48px, 36px + 3vw, 72px);
+}
+.lockup_sm {
+  --lk-h: clamp(40px, 32px + 2vw, 56px);
+  margin-bottom: var(--sp-5);
+}
+
+/* ---------- Floating craft stickers ---------- */
+.stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sticker {
+  position: absolute;
+  width: clamp(38px, 28px + 2.6vw, 64px);
+  height: auto;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.35));
+  animation: ws-float 6s ease-in-out infinite;
+}
+.st1 {
+  top: 14%;
+  left: 4%;
+  --r: -14deg;
+}
+.st2 {
+  top: 10%;
+  right: 6%;
+  --r: 12deg;
+  animation-delay: -1.5s;
+}
+.st3 {
+  bottom: 12%;
+  left: 7%;
+  --r: 6deg;
+  animation-delay: -3s;
+}
+.st4 {
+  bottom: 16%;
+  right: 4%;
+  --r: -8deg;
+  animation-delay: -4.2s;
+}
+.st5 {
+  top: 48%;
+  right: 16%;
+  --r: 0deg;
+  width: clamp(26px, 20px + 1.4vw, 38px);
+  animation-delay: -2.4s;
+}
+@keyframes ws-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--r) + 6deg));
+  }
+}
+@media (max-width: 760px) {
+  .st2,
+  .st3,
+  .st5 {
+    display: none;
+  }
+  .st1 {
+    top: 6%;
+  }
+  .st2 {
+    top: 4%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
+    animation: none;
+    transform: rotate(var(--r));
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(3rem, 2rem + 4vw, 5.5rem);
+  background: radial-gradient(120% 90% at 50% 0%, var(--burgundy-700) 0%, var(--burgundy-900) 55%, var(--burgundy-950) 100%);
+  text-align: center;
+}
+.heroInner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-5);
+}
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.heroIntro {
+  max-width: 56ch;
+  font-size: var(--fs-md);
+  color: var(--text-muted);
+}
+.heroChips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+.heroChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.heroChip svg {
+  color: var(--pop-yellow);
+}
+
+/* ---------- Ticket cards (Cartel workshops) ---------- */
+.ticketGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .ticketGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}
+.ticketCell {
+  display: flex;
+  min-width: 0;
+}
+.ticket {
+  --accent: var(--pop-yellow);
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--white);
+  color: var(--ink-900);
+  border: 2.5px solid var(--ink-900);
+  border-radius: var(--r-lg);
+  box-shadow: 7px 7px 0 var(--ink-900);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.ticket_teal {
+  --accent: var(--pop-teal);
+}
+.ticket:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--ink-900);
+}
+.ticketMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-bottom: 2.5px solid var(--ink-900);
+  border-radius: calc(var(--r-lg) - 3px) calc(var(--r-lg) - 3px) 0 0;
+  background: var(--accent);
+}
+.ticketMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+  border-radius: inherit;
+}
+.stamp {
+  position: absolute;
+  right: 1rem;
+  bottom: -2.1rem;
+  width: 4.6rem;
+  height: 4.6rem;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--pop-yellow);
+  border: 2.5px solid var(--ink-900);
+  box-shadow: 3px 3px 0 var(--ink-900);
+  color: var(--ink-900);
+  transform: rotate(-10deg);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.stamp strong {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.stamp_teal {
+  background: var(--pop-teal);
+  transform: rotate(8deg);
+}
+.ticketBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  padding-top: clamp(1.5rem, 1.2rem + 1.5vw, 2.2rem);
+}
+.kicker {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--burgundy-600);
+}
+.ticketTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  padding-right: 4.5rem;
+}
+.ticketDesc {
+  color: var(--ink-700);
+}
+.facts {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+}
+.facts li {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+}
+.facts svg {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--burgundy-600);
+}
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+}
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--r-pill);
+  border: 2px solid var(--ink-900);
+  background: var(--cream-50);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.price small {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.priceCouple {
+  background: var(--accent);
+}
+.priceCouple small {
+  color: var(--ink-700);
+}
+.ticketCta {
+  width: 100%;
+  margin-top: var(--sp-2);
+}
+.closed {
+  display: block;
+  text-align: center;
+  padding: 0.8rem;
+  border-radius: var(--r-pill);
+  background: var(--cream-100);
+  font-weight: 700;
+  color: var(--ink-500);
+}
+
+/* ---------- How it works ---------- */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  counter-reset: step;
+}
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.step {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 2px solid var(--ink-900);
+  box-shadow: 4px 4px 0 var(--ink-900);
+  color: var(--ink-900);
+}
+.step span:last-child {
+  color: var(--ink-500);
+  font-size: var(--fs-sm);
+}
+.stepNum {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--pop-yellow);
+  border: 2px solid var(--ink-900);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink-900) !important;
+}
+.step:nth-child(2) .stepNum {
+  background: var(--pop-teal);
+}
+.step:nth-child(3) .stepNum {
+  background: #e8475a;
+  color: var(--white) !important;
+}
+.step:nth-child(4) .stepNum {
+  background: var(--cream-200);
+}
+
+/* ---------- Bailey Square ---------- */
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--r-pill);
+  background: var(--ink-900);
+  color: var(--pop-yellow);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.baileyGrid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--sp-4);
+}
+.bTile {
+  --tile: var(--pop-yellow);
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 2px solid var(--ink-900);
+  box-shadow: 4px 4px 0 var(--tile);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.bTile:hover {
+  transform: translateY(-3px) rotate(-0.6deg);
+  box-shadow: 6px 7px 0 var(--tile);
+}
+.bTile_1 {
+  --tile: var(--pop-teal);
+}
+.bTile_2 {
+  --tile: #e8475a;
+}
+.bTile_3 {
+  --tile: var(--burgundy-700);
+}
+.bTile p {
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
+}
+.bNum {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink-900);
+}
+.bName {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+}
+.kids {
+  justify-self: start;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-pill);
+  background: var(--cream-100);
+  border: 1px solid var(--cream-300);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+/* ---------- Past workshops ---------- */
+.galleryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+/* ---------- Spotlight band (home + carnival) ---------- */
+.spot {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream-100);
+  border-block: 1px solid var(--cream-200);
+}
+.spotDark {
+  background: radial-gradient(110% 120% at 0% 0%, var(--burgundy-700), var(--burgundy-900) 60%, var(--burgundy-950));
+  border: 0;
+}
+.spotGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .spotGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.spotList {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-4);
+}
+.spotItem {
+  --accent: var(--pop-yellow);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  color: var(--ink-900);
+  border: 2.5px solid var(--ink-900);
+  box-shadow: 6px 6px 0 var(--accent);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.spotItem_teal {
+  --accent: var(--pop-teal);
+}
+.spotItem:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 var(--accent);
+}
+.spotItem .stamp {
+  position: static;
+  width: 3.9rem;
+  height: 3.9rem;
+}
+.spotItem .stamp strong {
+  font-size: 1.35rem;
+}
+.spotText {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.spotText strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+}
+.spotText span {
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
+}
+.spotArrow {
+  color: var(--burgundy-700);
+  transition: transform var(--dur) var(--ease-out);
+}
+.spotItem:hover .spotArrow {
+  transform: translateX(4px);
+}
+@media (max-width: 420px) {
+  .spotItem {
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .spotItem .stamp {
+    width: 3.3rem;
+    height: 3.3rem;
+    font-size: 0.58rem;
+  }
+  .spotArrow {
+    display: none;
+  }
+  .spotItem {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+/* ---------- Workshop page (register) ---------- */
+.wsHero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  background: radial-gradient(120% 90% at 50% 0%, var(--burgundy-700) 0%, var(--burgundy-900) 55%, var(--burgundy-950) 100%);
+}
+.wsHeroGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .wsHeroGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--gold-300);
+}
+.back svg {
+  transform: rotate(180deg);
+}
+.wsTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+  margin-block: var(--sp-3);
+}
+/* Brew & Brush poster, shown as a tilted polaroid on the workshop page */
+.poster {
+  position: relative;
+  display: block;
+  width: min(100%, 360px);
+  margin-inline: auto;
+  padding: 10px 10px 34px;
+  background: var(--white);
+  border: 2.5px solid var(--ink-900);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 var(--pop-yellow);
+  transform: rotate(2.5deg);
+  transition: transform var(--dur) var(--ease-out);
+}
+.posterTeal {
+  box-shadow: 8px 8px 0 var(--pop-teal);
+  transform: rotate(-2.5deg);
+}
+.poster:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.poster .stamp {
+  top: -1.4rem;
+  right: -1.2rem;
+  bottom: auto;
+}
+@media (max-width: 860px) {
+  .poster {
+    width: min(66%, 270px);
+  }
+}
+.desktopOnly {
+  display: contents;
+}
+@media (max-width: 860px) {
+  .desktopOnly {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster:hover {
+    transform: none;
+  }
+}
+
+/* Denser grid for the 16 past-workshop photos */
+.pastGallery > ul {
+  columns: 4 200px;
+}
+@media (max-width: 600px) {
+  .pastGallery > ul {
+    columns: 2;
+  }
+}
+
+/* Keep the spotlight's left column clear of stickers */
+.spot .st1,
+.spot .st3 {
+  display: none;
+}
