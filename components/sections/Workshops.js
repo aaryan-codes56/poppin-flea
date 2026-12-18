@@ -189,20 +189,58 @@ export function WorkshopsSpotlight({ tone = 'dark' }) {
           </Reveal>
         </div>
         <ul className={s.spotList}>
-          {WORKSHOPS.map((w, i) => (
-            <Reveal as="li" key={w.slug} delay={120 + i * 100}>
-              <Link href={`/workshops/${w.slug}`} className={`${s.spotItem} ${s[`spotItem_${w.accent}`]}`} onClick={() => track('cta_click', { cta: 'workshop_register', workshop: w.slug, location: 'spotlight' })}>
-                <DateStamp w={w} />
-                <span className={s.spotText}>
-                  <strong>{w.name}</strong>
-                  <span>
-                    {w.time} · from ₹{w.price.single}
-                  </span>
-                </span>
-                <Icon name="arrowRight" className={s.spotArrow} />
-              </Link>
-            </Reveal>
-          ))}
+          {WORKSHOPS.map((w, i) => {
+            const href = `/workshops/${w.slug}`;
+            const open = registrationOpen(w);
+            const onClick = (cta) => () => track('cta_click', { cta, workshop: w.slug, location: 'spotlight' });
+            return (
+              <Reveal as="li" key={w.slug} delay={120 + i * 100}>
+                <article className={`${s.spotCard} ${s[`spotCard_${w.accent}`]}`}>
+                  <Link href={href} className={s.spotPoster} tabIndex={-1} aria-hidden="true" onClick={onClick('workshop_poster')}>
+                    <Image src={w.poster.src} alt="" width={w.poster.width} height={w.poster.height} sizes="120px" />
+                    <DateStamp w={w} />
+                  </Link>
+                  <div className={s.spotBody}>
+                    <p className={s.kicker}>{w.kicker}</p>
+                    <h3 className={s.spotName}>
+                      <Link href={href} onClick={onClick('workshop_title')}>
+                        {w.name}
+                      </Link>
+                    </h3>
+                    <p className={s.spotDesc}>{w.description.split(/(?<=[!.?])\s/)[0]}</p>
+                    <ul className={s.spotFacts}>
+                      <li>
+                        <Icon name="calendar" size={14} /> {w.dayLabel}, {w.dayNum} Dec
+                      </li>
+                      <li>
+                        <Icon name="clock" size={14} /> {w.time}
+                      </li>
+                      <li>
+                        <Icon name="pin" size={14} /> {w.venue.name}
+                      </li>
+                    </ul>
+                  </div>
+                  <div className={s.spotFoot}>
+                    <span className={s.spotPrices}>
+                      <span className={s.price}>
+                        <small>Single</small> ₹{w.price.single}
+                      </span>
+                      <span className={`${s.price} ${s.priceCouple}`}>
+                        <small>Couple</small> ₹{w.price.couple}
+                      </span>
+                    </span>
+                    {open ? (
+                      <Link href={href} className="btn btn-burgundy btn-sm" onClick={onClick('workshop_register')}>
+                        Register <Icon name="arrowRight" size={16} />
+                      </Link>
+                    ) : (
+                      <span className={s.closed}>Registration closed</span>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </ul>
       </div>
     </section>

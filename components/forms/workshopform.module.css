@@ -215,7 +215,7 @@
   line-height: 1.1;
 }
 @media (max-width: 480px) {
-  .total .btn,
+  .total :global(.btn),
   .total button {
     width: 100%;
   }
@@ -334,7 +334,7 @@
   .payActions {
     flex-direction: column-reverse;
   }
-  .payActions .btn {
+  .payActions :global(.btn) {
     width: 100%;
   }
 }
