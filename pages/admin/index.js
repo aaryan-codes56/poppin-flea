@@ -216,6 +216,9 @@ function Dashboard({ session }) {
             <br />
             <span className={a.role}>{session.role}</span>
           </p>
+          <Link href="/" className={a.tab}>
+            <Icon name="arrowUpRight" size={18} /> Back to website
+          </Link>
           <button className={a.tab} onClick={logout}>
             <Icon name="logout" size={18} /> Log out
           </button>
