@@ -239,6 +239,10 @@
 .statGrid + .statGrid {
   margin-top: 1.25rem;
 }
+/* Stats followed by search and filters (Workshops tab). */
+.statGrid + .toolbar {
+  margin-top: 1.5rem;
+}
 .stat {
   display: grid;
   gap: 0.1rem;
