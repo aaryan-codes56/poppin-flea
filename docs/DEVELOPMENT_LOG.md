@@ -3,7 +3,7 @@
 All work was done locally on 10 November 2026. Nothing was committed, pushed or deployed.
 
 ## 1. Audit & research
-- Read the whole repo, live site and available public sources. Findings → `PROJECT_AUDIT.md`.
+- Read the whole repo, live site and available public sources. Findings went into a project audit (removed in December 2026; see Git history).
 - Instagram was only partly visible without login (12 recent posts, no captions). Login was not attempted.
 - The owner then shared two official 2025 partner posters, confirming **Satvika Celebration** (Official Celebration Partner), **Dream Maker** (Official Décor Partner) and **Garda Patna** as the co-presenting official partner. Research trail → `BRAND_RESEARCH.md`.
 

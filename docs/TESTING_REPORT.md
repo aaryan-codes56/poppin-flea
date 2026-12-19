@@ -69,7 +69,7 @@ No negative values in any state.
 |---|---|---|
 | Writes to the live Google Sheet (`Vendor Enquiries`, `Subscribers`, booking status changes) | Avoid polluting production data | Use a copy of the spreadsheet: set `GOOGLE_SHEET_ID` to the copy, `DATA_DRIVER=sheets`, submit one enquiry |
 | Real Gmail delivery | Avoid sending real emails | With the copy above, set `EMAIL_DRIVER=smtp` and submit with your own email |
-| Cloudinary upload | Skipped in local mode; the old secret must be rotated first | After rotating, run `node scripts/test_cloudinary.js` |
+| Cloudinary upload | Skipped in local mode; the old secret must be rotated first | After rotating, upload a test image through a brand kit or workshop link |
 | Lighthouse scores | No Lighthouse CLI in this environment | Run Lighthouse in Chrome DevTools on `npm run start:local` |
 | Real iOS/Android devices | Emulated at 360/390 px only | Open `http://<your-LAN-IP>:3000` on a phone |
 
