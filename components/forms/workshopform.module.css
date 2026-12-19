@@ -295,6 +295,20 @@
   margin-top: var(--sp-2);
   justify-self: start;
 }
+.appPay {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: var(--sp-2);
+}
+.appRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.appRow .appBtn:global(.btn) {
+  flex: 1 1 0;
+  min-width: 6.5rem;
+}
 .qr {
   display: grid;
   gap: 0.5rem;

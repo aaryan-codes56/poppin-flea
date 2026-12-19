@@ -77,14 +77,16 @@ export default function WorkshopForm({ workshop }) {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
   const [restored, setRestored] = useState(false);
-  const [mobile, setMobile] = useState(false);
+  const [platform, setPlatform] = useState(''); // 'android' | 'ios' | '' (computer)
   const topRef = useRef(null);
 
   const price = useMemo(() => priceBreakdown(workshop, values.seats), [workshop, values.seats]);
 
   // Restore saved progress (e.g. after coming back from the UPI app).
   useEffect(() => {
-    setMobile(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) setPlatform('android');
+    else if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) setPlatform('ios');
     try {
       const saved = JSON.parse(localStorage.getItem(key) || 'null');
       if (saved && Date.now() - saved.at < SAVE_HOURS * 3600_000) {
@@ -259,7 +261,16 @@ export default function WorkshopForm({ workshop }) {
     ) : null;
   const showAlert = message && (message !== CHECK || Object.values(errors).some(Boolean));
 
-  const upiLink = `upi://pay?pa=${encodeURIComponent(WORKSHOP_PAYMENT.upiId)}&pn=${encodeURIComponent(WORKSHOP_PAYMENT.payeeName)}&am=${price.total}&cu=INR&tn=${encodeURIComponent(`Poppin x Brew&Brush ${workshop.dayNum} Dec`)}`;
+  // UPI payment links with the payee, amount and a note filled in. Android
+  // shows its own list of the UPI apps installed for upi://. iPhones have no
+  // such list (upi:// can even open WhatsApp), so they get one button per app.
+  const upiQuery = `pa=${encodeURIComponent(WORKSHOP_PAYMENT.upiId)}&pn=${encodeURIComponent(WORKSHOP_PAYMENT.payeeName)}&am=${price.total}&cu=INR&tn=${encodeURIComponent(`Poppin x Brew&Brush ${workshop.dayNum} Dec`)}`;
+  const upiLink = `upi://pay?${upiQuery}`;
+  const iosApps = [
+    { id: 'gpay', label: 'Google Pay', href: `gpay://upi/pay?${upiQuery}` },
+    { id: 'phonepe', label: 'PhonePe', href: `phonepe://pay?${upiQuery}` },
+    { id: 'paytm', label: 'Paytm', href: `paytmmp://pay?${upiQuery}` },
+  ];
 
   // ---------- Done ----------
   if (step === 'done' && result) {
@@ -493,7 +504,11 @@ export default function WorkshopForm({ workshop }) {
               </p>
               <ol className={w.payHow}>
                 <li>
-                  {mobile ? 'Tap “Pay in UPI app”, or scan / save the QR' : 'Scan the QR with any UPI app (GPay, PhonePe, Paytm…)'}
+                  {platform === 'android'
+                    ? 'Tap “Pay in UPI app”, or scan / save the QR'
+                    : platform === 'ios'
+                      ? 'Tap your UPI app below, or scan / save the QR'
+                      : 'Scan the QR with any UPI app (GPay, PhonePe, Paytm…)'}
                 </li>
                 <li>
                   Pay exactly <strong>₹{price.total}</strong> to <strong>{WORKSHOP_PAYMENT.payeeName}</strong> ({PARTNER.name})
@@ -505,10 +520,26 @@ export default function WorkshopForm({ workshop }) {
                 <CopyChip text={WORKSHOP_PAYMENT.upiId} label="Copy UPI ID" />
                 <CopyChip text={String(price.total)} label="Copy amount" />
               </div>
-              {mobile && (
-                <a href={upiLink} className={`btn btn-primary ${w.upiBtn}`} onClick={() => track('workshop_upi_open', { workshop: workshop.slug })}>
-                  Pay ₹{price.total} in UPI app <Icon name="arrowUpRight" />
-                </a>
+              {platform === 'android' && (
+                <>
+                  <a href={upiLink} className={`btn btn-primary ${w.upiBtn}`} onClick={() => track('workshop_upi_open', { workshop: workshop.slug, app: 'chooser' })}>
+                    Pay ₹{price.total} in UPI app <Icon name="arrowUpRight" />
+                  </a>
+                  <p className={w.muted}>Your phone shows your UPI apps (GPay, PhonePe, Paytm…). Pick one and the amount is filled in.</p>
+                </>
+              )}
+              {platform === 'ios' && (
+                <div className={w.appPay}>
+                  <p className={w.payLabel}>Pay ₹{price.total} with</p>
+                  <div className={w.appRow}>
+                    {iosApps.map((app) => (
+                      <a key={app.id} href={app.href} className={`btn btn-primary btn-sm ${w.appBtn}`} onClick={() => track('workshop_upi_open', { workshop: workshop.slug, app: app.id })}>
+                        {app.label}
+                      </a>
+                    ))}
+                  </div>
+                  <p className={w.muted}>Opens the app with the amount filled in. Using another UPI app, or nothing opens? Scan or save the QR.</p>
+                </div>
               )}
             </div>
             <figure className={w.qr}>
