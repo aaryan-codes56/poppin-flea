@@ -18,7 +18,7 @@ function waLink(phone, text) {
 
 function kitWhatsApp(kit, deadlineLabel) {
   const name = kit.contactName ? kit.contactName.split(' ')[0] : 'there';
-  return `Hi ${name}! Poppin team here 🎄 We'd love to feature ${kit.brandName} on the Poppin Winter Carnival website line-up. Please add your logo, tagline, brand story, 3–5 photos and an owner photo here (takes 5 minutes): ${kit.link}${deadlineLabel ? `\nPlease send it by ${deadlineLabel}.` : ''}`;
+  return `Hi ${name}! Poppin team here 🎄 We'd love to feature ${kit.brandName} on the Poppin Winter Carnival website line-up. Please add your logo, tagline, brand story, 3–5 photos and an owner photo here (takes 5 minutes): ${kit.link}${deadlineLabel ? `\nPlease send it by ${deadlineLabel}.` : '\nPlease send it as soon as possible 🙏'}`;
 }
 
 function CopyButton({ text, label = 'Copy link' }) {

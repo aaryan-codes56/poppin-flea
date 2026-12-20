@@ -20,7 +20,7 @@
 
 - **Customer table bookings** (Winter Carnival 2026): free, confirmed instantly, 23–25 Dec, 45-minute slots starting hourly from 4 PM (last slot 9 PM), Indoor 16 + Library (Smoking) 4 adults per slot. Settings in `lib/config/tableBooking.js`; switch off with `NEXT_PUBLIC_TABLE_BOOKING_ENABLED=false`. Paid bookings (UPI QR + screenshot) can be switched back on with `payment.required`.
 
-- **Brand kits + line-up**: request from confirmed vendors in Dashboard → Brand kits. Deadline shown to vendors: Saturday 19 December (`lib/config/brandKit.js`).
+- **Brand kits + line-up**: request from confirmed vendors in Dashboard → Brand kits. Vendors are asked to send it as soon as possible (a fixed deadline can be set in `lib/config/brandKit.js`).
 
 ## Waiting on information from you
 

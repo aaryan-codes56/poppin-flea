@@ -32,7 +32,7 @@ export default function BrandKitPage({ invalid, refId, token, kit }) {
     <PageHeader
       eyebrow={`${E.fullName} · Brand kit`}
       title={kit ? <>Let’s show off <span className="display-italic">{kit.brandName}.</span></> : 'Brand kit'}
-      intro={kit && !done && kit.status !== 'Live' ? `Your stall is confirmed! Share your logo, photos and story so we can feature you on the Poppin website and Instagram. Please send it by ${BRAND_KIT.deadlineLabel}.` : undefined}
+      intro={kit && !done && kit.status !== 'Live' ? `Your stall is confirmed! Share your logo, photos and story so we can feature you on the Poppin website and Instagram. ${BRAND_KIT.deadlineLabel ? `Please send it by ${BRAND_KIT.deadlineLabel}.` : 'Please send it as soon as possible.'}` : undefined}
     />
   );
 
