@@ -15,6 +15,7 @@ const PLAUSIBLE = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
 // Sticky bottom bar on phones: appears after the first screen of scrolling.
 // Hidden over the footer (so it never covers footer links) and while a form field is focused.
+// While it shows, the navbar's own Stall/Table buttons fade out (see layout.module.css).
 function MobileCta() {
   const [scrolled, setScrolled] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
@@ -42,6 +43,13 @@ function MobileCta() {
     };
   }, []);
   const show = scrolled && !footerVisible && !typing;
+  // Tell the navbar the bar is up, so phones never show Stall/Table twice.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (show) root.setAttribute('data-sticky-cta', '');
+    else root.removeAttribute('data-sticky-cta');
+    return () => root.removeAttribute('data-sticky-cta');
+  }, [show]);
   return (
     <div className={`${styles.mobileCta} ${show ? styles.mobileCtaShow : ''}`} aria-hidden={!show}>
       <Link href="/book-a-stall" className={`btn btn-primary ${styles.mobileCtaMain}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_stall', location: 'sticky' })}>
