@@ -11,7 +11,6 @@ import Faq from '@/components/ui/Faq';
 import StringLights from '@/components/ui/StringLights';
 import { EventFacts, Stamp } from '@/components/sections/Hero';
 import { WhatToExpect, Announcements, TableCta } from '@/components/sections/EventSections';
-import { BrandWall } from '@/components/sections/Showcase';
 import Newsletter from '@/components/forms/Newsletter';
 import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
@@ -240,8 +239,6 @@ export default function WinterCarnival({ announcements, lineup }) {
           </Reveal>
         </div>
       </section>
-
-      <BrandWall limit={8} showFilters={false} />
 
       <section className="section bg-cream-deep" aria-labelledby="wc-faq" id="faq">
         <div className="container-narrow">

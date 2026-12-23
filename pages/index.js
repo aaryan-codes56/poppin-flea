@@ -36,7 +36,7 @@ export default function Home({ announcements, lineup }) {
       <TableCta />
       <StallSpotlight />
       <WorkshopsSpotlight tone="light" />
-      <LineupSection brands={lineup} tone="white" />
+      <LineupSection brands={lineup} tone="white" limit={8} />
       <BrandWall limit={8} showFilters={false} />
       <PartnerWall compact />
       <PastEventsPreview />

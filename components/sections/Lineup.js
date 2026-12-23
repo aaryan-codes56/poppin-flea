@@ -35,8 +35,9 @@ export function LineupCard({ brand, index = 0 }) {
   );
 }
 
-// Homepage / carnival page section. Hidden until at least one brand is live.
-export function LineupSection({ brands, limit = 6, tone = 'cream' }) {
+// Homepage, carnival page and brands page section. Hidden until at least one
+// brand is live. Shows live brands up to `limit`, then a "Show all" button to /lineup.
+export function LineupSection({ brands, limit = 12, tone = 'cream' }) {
   if (!brands || !brands.length) return null;
   return (
     <section className={`section ${tone === 'cream' ? 'bg-cream' : 'bg-white'}`} aria-labelledby="lineup-title">
@@ -50,26 +51,25 @@ export function LineupSection({ brands, limit = 6, tone = 'cream' }) {
                 Brands at the <span className="display-italic">Winter Carnival.</span>
               </>
             }
-            intro="Meet some of the independent brands setting up shop at Cafe The Cartel this Christmas."
+            intro="Meet the independent brands setting up shop at Cafe The Cartel this Christmas."
           />
-          {brands.length > limit && (
-            <Link href="/lineup" className="btn btn-outline">
-              See all {brands.length} brands <Icon name="arrowRight" />
-            </Link>
-          )}
         </div>
         <ul className={s.grid}>
           {brands.slice(0, limit).map((b, i) => (
             <LineupCard key={b.slug} brand={b} index={i} />
           ))}
         </ul>
-        {brands.length <= limit && (
-          <Reveal className={s.foot}>
+        <Reveal className={s.foot}>
+          {brands.length > limit ? (
+            <Link href="/lineup" className="btn btn-outline">
+              Show all {brands.length} brands <Icon name="arrowRight" />
+            </Link>
+          ) : (
             <Link href="/lineup" className="link">
               See the full line-up
             </Link>
-          </Reveal>
-        )}
+          )}
+        </Reveal>
       </div>
     </section>
   );

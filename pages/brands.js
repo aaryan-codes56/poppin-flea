@@ -2,8 +2,10 @@ import Layout from '@/components/layout/Layout';
 import PageHeader from '@/components/layout/PageHeader';
 import { BrandWall, PartnerWall } from '@/components/sections/Showcase';
 import { StallSpotlight } from '@/components/sections/EventSections';
+import { LineupSection } from '@/components/sections/Lineup';
+import { liveLineup } from '@/lib/server/brandKits';
 
-export default function Brands() {
+export default function Brands({ lineup }) {
   return (
     <Layout
       seo={{
@@ -18,11 +20,17 @@ export default function Brands() {
             The brands that make <span className="display-italic">Poppin pop.</span>
           </>
         }
-        intro="Every brand listed here has taken part in a previous Poppin market. We only list brands we can verify, so the directory grows as we confirm our vendor archive."
+        intro="Meet the brands at Poppin Winter Carnival 2026, plus the independent businesses that have set up shop at previous Poppin markets. We only list brands we can verify."
       />
-      <BrandWall heading={false} />
+      <LineupSection brands={lineup} tone="white" />
+      <BrandWall heading={lineup.length > 0} />
       <PartnerWall />
       <StallSpotlight />
     </Layout>
   );
+}
+
+// Approved brand kits appear here within a couple of minutes of going live.
+export async function getStaticProps() {
+  return { props: { lineup: await liveLineup() }, revalidate: 120 };
 }

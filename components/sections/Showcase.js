@@ -72,13 +72,13 @@ export function BrandWall({ limit, showFilters = true, heading = true, tone = 'c
         {heading && (
           <SectionHeading
             id="brands-title"
-            eyebrow="Brands at Poppin"
+            eyebrow="From past Poppin events"
             title={
               <>
                 Made in Patna, <span className="display-italic">found at Poppin.</span>
               </>
             }
-            intro="A few of the independent brands that have set up shop at previous Poppin markets. More names are being added as we verify our vendor archive."
+            intro="Independent brands that have set up shop at previous Poppin markets. More names are being added as we verify our vendor archive."
           />
         )}
         {filtersOn && (
@@ -96,7 +96,7 @@ export function BrandWall({ limit, showFilters = true, heading = true, tone = 'c
           ))}
           <Reveal as="li" className={`${s.brandCard} ${s.brandJoin}`} delay={list.length * 70}>
             <p className="eyebrow">Your brand here</p>
-            <h3 className={s.brandName}>Join the Winter Carnival line-up</h3>
+            <h3 className={s.brandName}>Want a stall at the next Poppin?</h3>
             <Link href="/book-a-stall" className="btn btn-burgundy btn-sm">
               Enquire for a stall <Icon name="arrowRight" />
             </Link>

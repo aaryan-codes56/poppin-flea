@@ -110,6 +110,8 @@
 }
 .foot {
   margin-top: var(--sp-5);
+  display: flex;
+  justify-content: center;
 }
 
 /* ---------- Brand detail page ---------- */
