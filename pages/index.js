@@ -1,7 +1,7 @@
 import Layout from '@/components/layout/Layout';
 import Hero, { Ribbon } from '@/components/sections/Hero';
 import { AboutPoppin, CarnivalAbout, WhatToExpect, StallSpotlight, Announcements, TableCta } from '@/components/sections/EventSections';
-import { BrandWall, PartnerWall, PastEventsPreview, InstagramSection, StatsStrip } from '@/components/sections/Showcase';
+import { PartnerWall, PastEventsPreview, InstagramSection, StatsStrip } from '@/components/sections/Showcase';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Gallery from '@/components/ui/Gallery';
 import Faq from '@/components/ui/Faq';
@@ -39,7 +39,6 @@ export default function Home({ announcements, lineup }) {
       <WorkshopsSpotlight tone="light" />
       <LineupSection brands={lineup} tone="white" limit={8} />
       <CarnivalPartners />
-      <BrandWall limit={8} showFilters={false} lineup={lineup} />
       <PartnerWall compact />
       <PastEventsPreview />
       <WhatToExpect />
