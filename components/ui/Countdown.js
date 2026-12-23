@@ -32,7 +32,7 @@ export default function Countdown({ tone = 'dark', compact = false, label = true
   if (phase === 'live') {
     return (
       <div className={`${styles.countdownMessage} ${styles[`cd_${tone}`]}`} role="status">
-        <span className="live-dot" aria-hidden="true" /> The Winter Carnival is happening now — see you in Patna!
+        <span className="live-dot" aria-hidden="true" /> We’re live! Join us at {E.venue.name} today, {E.timings} 🎄
       </div>
     );
   }

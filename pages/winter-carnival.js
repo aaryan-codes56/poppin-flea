@@ -9,7 +9,7 @@ import ContactButtons from '@/components/ui/ContactButtons';
 import ShareButtons from '@/components/ui/ShareButtons';
 import Faq from '@/components/ui/Faq';
 import StringLights from '@/components/ui/StringLights';
-import { EventFacts, Stamp, OpenBadges } from '@/components/sections/Hero';
+import { EventFacts, Stamp } from '@/components/sections/Hero';
 import { WhatToExpect, Announcements, TableCta } from '@/components/sections/EventSections';
 import { BrandWall } from '@/components/sections/Showcase';
 import Newsletter from '@/components/forms/Newsletter';
@@ -56,7 +56,6 @@ export default function WinterCarnival({ announcements, lineup }) {
         <StringLights className={p.wcLights} count={26} />
         <Snow count={40} />
         <div className={`container ${p.wcHeroInner}`}>
-          <OpenBadges />
           <p className="eyebrow">{E.returnLine}</p>
           <h1 id="wc-title" className={p.wcTitle}>
             <SplitWords delay={120} step={110}>

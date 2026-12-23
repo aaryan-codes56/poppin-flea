@@ -11,22 +11,6 @@ import { track } from '@/lib/analytics';
 import { Snow, SplitWords, useParallax } from '../ui/motion';
 import s from './sections.module.css';
 
-// "Stall pre-bookings are now open" / "Table bookings are now open" badges.
-export function OpenBadges({ className = '' }) {
-  return (
-    <div className={`${s.openBadges} ${className}`} style={{ '--d': '0ms' }}>
-      <Link href="/book-a-stall" className={`chip ${s.heroChip}`}>
-        <span className="live-dot" aria-hidden="true" /> Stall pre-bookings open
-      </Link>
-      {TABLE_BOOKING.enabled && (
-        <Link href="/book" className={`chip ${s.heroChip}`}>
-          <span className="live-dot" aria-hidden="true" /> Table bookings open · Free
-        </Link>
-      )}
-    </div>
-  );
-}
-
 export function EventFacts({ tone = 'dark' }) {
   return (
     <ul className={`${s.facts} ${tone === 'light' ? s.factsLight : ''}`}>
@@ -84,7 +68,6 @@ export default function Hero() {
       <Snow />
       <div className={`container ${s.heroGrid}`}>
         <div className={s.heroCopy}>
-          <OpenBadges className={s.heroIn} />
           <p className={`eyebrow ${s.heroIn}`} style={{ '--d': '80ms' }}>
             {E.fullName}
           </p>

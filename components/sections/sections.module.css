@@ -52,25 +52,6 @@
   gap: 1.15rem;
   justify-items: start;
 }
-.openBadges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.openBadges .heroChip {
-  text-decoration: none;
-  white-space: normal;
-  transition: background var(--dur), border-color var(--dur);
-}
-.openBadges .heroChip:hover {
-  background: rgba(251, 246, 236, 0.16);
-  border-color: rgba(251, 246, 236, 0.45);
-}
-.heroChip {
-  color: var(--cream-50);
-  background: rgba(251, 246, 236, 0.08);
-  border-color: rgba(251, 246, 236, 0.22);
-}
 .heroTitle {
   font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem);
   line-height: var(--lh-tight);
