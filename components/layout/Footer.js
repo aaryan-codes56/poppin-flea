@@ -35,7 +35,7 @@ export default function Footer() {
               <a href={SITE.organiser.instagram} target="_blank" rel="noopener noreferrer" className="link">
                 Garda Patna
               </a>
-              .
+              . Winter Carnival 2026 presented by Satvika Celebration.
             </p>
           </div>
 

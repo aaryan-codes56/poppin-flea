@@ -13,6 +13,7 @@ import { eventSchema, organizationSchema, faqSchema, graph } from '@/lib/schema'
 import { publishedAnnouncements } from '@/lib/server/announcements';
 import { liveLineup } from '@/lib/server/brandKits';
 import { LineupSection } from '@/components/sections/Lineup';
+import { CarnivalPartners } from '@/components/sections/CarnivalPartners';
 import { WorkshopsSpotlight } from '@/components/sections/Workshops';
 
 export default function Home({ announcements, lineup }) {
@@ -37,7 +38,8 @@ export default function Home({ announcements, lineup }) {
       <StallSpotlight />
       <WorkshopsSpotlight tone="light" />
       <LineupSection brands={lineup} tone="white" limit={8} />
-      <BrandWall limit={8} showFilters={false} />
+      <CarnivalPartners />
+      <BrandWall limit={8} showFilters={false} lineup={lineup} />
       <PartnerWall compact />
       <PastEventsPreview />
       <WhatToExpect />

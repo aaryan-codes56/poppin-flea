@@ -23,7 +23,7 @@ export default function Brands({ lineup }) {
         intro="Meet the brands at Poppin Winter Carnival 2026, plus the independent businesses that have set up shop at previous Poppin markets. We only list brands we can verify."
       />
       <LineupSection brands={lineup} tone="white" />
-      <BrandWall heading={lineup.length > 0} />
+      <BrandWall heading={lineup.length > 0} lineup={lineup} />
       <PartnerWall />
       <StallSpotlight />
     </Layout>

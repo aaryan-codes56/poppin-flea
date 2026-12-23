@@ -11,6 +11,7 @@ import { CONTACT } from '@/lib/config/site';
 import { INSTAGRAM_POSTS, postsFor } from '@/lib/data/instagram';
 import InstagramCarousel from '../ui/InstagramCarousel';
 import { TiltBox, CountUp } from '../ui/motion';
+import { imgUrl } from '@/lib/images';
 import s from './sections.module.css';
 
 function initials(name) {
@@ -21,13 +22,36 @@ function initials(name) {
 }
 
 // ---------- Brands ----------
+
+const normName = (n) => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// Past brands that are also in this year's line-up borrow the logo, Instagram
+// and category from their approved brand kit, and link to their line-up page.
+function withLineup(brands, lineup) {
+  if (!lineup || !lineup.length) return brands;
+  const byName = new Map(lineup.map((l) => [normName(l.brandName), l]));
+  return brands.map((b) => {
+    const kit = byName.get(normName(b.name));
+    if (!kit) return b;
+    const ig = String(kit.instagram || '').replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '');
+    return {
+      ...b,
+      kitLogo: b.logo ? null : kit.logoUrl || null,
+      instagram: b.instagram || ig || null,
+      category: b.category || kit.category || null,
+      lineupSlug: kit.slug,
+    };
+  });
+}
 export function BrandCard({ brand, index = 0 }) {
   return (
     <Reveal as="li" delay={(index % 4) * 70} className={s.cell}>
       <TiltBox className={s.brandCard}>
-      <div className={s.brandMark} data-tone={index % 4}>
+      <div className={`${s.brandMark} ${brand.logo || brand.kitLogo ? s.brandMarkLogo : ''}`} data-tone={index % 4}>
         {brand.logo ? (
           <Image src={brand.logo} alt={`${brand.name} logo`} width={120} height={120} className={s.brandLogo} />
+        ) : brand.kitLogo ? (
+          <img src={imgUrl(brand.kitLogo, 200)} alt={`${brand.name} logo`} width={76} height={76} loading="lazy" className={s.brandLogo} />
         ) : (
           <span aria-hidden="true">{initials(brand.name)}</span>
         )}
@@ -37,6 +61,11 @@ export function BrandCard({ brand, index = 0 }) {
         <h3 className={s.brandName}>{brand.name}</h3>
         {brand.blurb && <p className={s.brandBlurb}>{brand.blurb}</p>}
         <p className={s.brandEvent}>Seen at {brand.event}</p>
+        {brand.lineupSlug && (
+          <Link href={`/lineup/${brand.lineupSlug}`} className={s.brandBack}>
+            Back for Winter Carnival 2026 <Icon name="arrowRight" size={14} />
+          </Link>
+        )}
       </div>
       {brand.instagram ? (
         <a
@@ -56,8 +85,8 @@ export function BrandCard({ brand, index = 0 }) {
   );
 }
 
-export function BrandWall({ limit, showFilters = true, heading = true, tone = 'cream' }) {
-  const brands = publishedBrands();
+export function BrandWall({ limit, showFilters = true, heading = true, tone = 'cream', lineup }) {
+  const brands = useMemo(() => withLineup(publishedBrands(), lineup), [lineup]);
   const categories = brandCategories(brands);
   const [cat, setCat] = useState('All');
   const filtersOn = showFilters && brands.length >= MIN_BRANDS_FOR_FILTERS;

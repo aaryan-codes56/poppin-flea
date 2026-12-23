@@ -704,6 +704,25 @@
   height: 100%;
   object-fit: cover;
 }
+.brandMarkLogo {
+  overflow: hidden;
+  background: var(--cream-50);
+  box-shadow: 0 0 0 1px var(--cream-200);
+}
+.brandBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  justify-self: start;
+  margin-top: 0.15rem;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--burgundy-600);
+  text-decoration: none;
+}
+.brandBack:hover {
+  text-decoration: underline;
+}
 .brandBody {
   display: grid;
   gap: 0.35rem;
