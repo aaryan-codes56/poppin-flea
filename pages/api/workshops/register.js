@@ -96,7 +96,10 @@ export default async function handler(req, res) {
 
   const { workshop, values, photos, uploadId, errors } = validateRegistration(input);
   if (workshop && !registrationOpen(workshop)) {
-    return res.status(403).json({ message: 'Registration for this workshop has closed. WhatsApp us to check for spots.' });
+    const message = workshop.soldOut
+      ? 'Sorry, this workshop is full and registrations have closed.'
+      : 'Registration for this workshop has closed. WhatsApp us to check for spots.';
+    return res.status(403).json({ message });
   }
   if (Object.keys(errors).length) return res.status(400).json({ message: 'Please check the highlighted parts.', errors });
 

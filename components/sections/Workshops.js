@@ -6,7 +6,7 @@ import Icon from '../ui/Icon';
 import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
 import { track } from '@/lib/analytics';
-import { PARTNER, WORKSHOPS, BAILEY, registrationOpen } from '@/lib/config/workshops';
+import { PARTNER, WORKSHOPS, BAILEY, registrationOpen, closedLabel } from '@/lib/config/workshops';
 import s from './workshops.module.css';
 
 // "POPPIN' × brew & brush" logo lock-up. `tone` = background it sits on.
@@ -106,7 +106,7 @@ export function WorkshopCard({ w, location = 'workshops' }) {
             Register &amp; pay <Icon name="arrowRight" />
           </Link>
         ) : (
-          <span className={`${s.closed}`}>Registration closed</span>
+          <span className={s.closed}>{closedLabel(w)}</span>
         )}
       </div>
     </article>
@@ -234,7 +234,7 @@ export function WorkshopsSpotlight({ tone = 'dark' }) {
                         Register <Icon name="arrowRight" size={16} />
                       </Link>
                     ) : (
-                      <span className={s.closed}>Registration closed</span>
+                      <span className={s.closed}>{closedLabel(w)}</span>
                     )}
                   </div>
                 </article>

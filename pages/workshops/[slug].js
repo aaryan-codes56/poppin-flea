@@ -77,11 +77,20 @@ export default function WorkshopPage({ slug }) {
           ) : (
             <div style={{ textAlign: 'center', display: 'grid', gap: '1rem', justifyItems: 'center' }}>
               <h2 className={s.wsTitle} style={{ color: 'var(--ink-900)' }}>
-                Registration is closed.
+                {w.soldOut ? 'We’re full!' : 'Registration is closed.'}
               </h2>
-              <p className="muted">Online registration for this workshop has closed. WhatsApp us to check for walk-in seats.</p>
-              <a href={whatsappLink(`Hi Poppin! Are there any seats left for the ${w.name}?`)} className="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" /> WhatsApp us
+              <p className="muted">
+                {w.soldOut
+                  ? `Every seat for the ${w.name} has been taken, so registrations are now closed. Thank you to everyone who registered. See you at ${w.venue.name}!`
+                  : 'Online registration for this workshop has closed. WhatsApp us to check for walk-in seats.'}
+              </p>
+              <a
+                href={whatsappLink(w.soldOut ? `Hi Poppin! I have a question about the ${w.name}.` : `Hi Poppin! Are there any seats left for the ${w.name}?`)}
+                className="btn btn-whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="whatsapp" /> {w.soldOut ? 'Questions? WhatsApp us' : 'WhatsApp us'}
               </a>
             </div>
           )}
