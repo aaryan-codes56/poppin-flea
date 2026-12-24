@@ -742,3 +742,8 @@
 .spot .st5 {
   display: none;
 }
+
+/* On-spot registration form */
+.onSpotForm {
+  max-width: 760px;
+}

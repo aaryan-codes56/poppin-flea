@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Layout from '@/components/layout/Layout';
 import Icon from '@/components/ui/Icon';
@@ -8,11 +9,15 @@ import { Snow } from '@/components/ui/motion';
 import { CollabLockup, CraftStickers, CartelWorkshops, HowItWorks, BaileyWorkshops } from '@/components/sections/Workshops';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import { whatsappLink } from '@/lib/config/site';
-import { PARTNER, WORKSHOPS, BAILEY, CARTEL, PAST_WORKSHOP_PHOTOS } from '@/lib/config/workshops';
+import OnSpotForm from '@/components/forms/OnSpotForm';
+import { PARTNER, WORKSHOPS, BAILEY, CARTEL, PAST_WORKSHOP_PHOTOS, ON_SPOT, onSpotOpen } from '@/lib/config/workshops';
 import s from '@/components/sections/workshops.module.css';
 
 export default function Workshops() {
   const from = Math.min(...WORKSHOPS.map((w) => w.price.single));
+  // The page is static, so re-check on the device that on-spot is still open.
+  const [onSpot, setOnSpot] = useState(onSpotOpen());
+  useEffect(() => setOnSpot(onSpotOpen()), []);
   return (
     <Layout
       seo={{
@@ -47,8 +52,13 @@ export default function Workshops() {
             </span>
           </div>
           <div className="btn-row" style={{ justifyContent: 'center' }}>
-            <a href="#cartel" className="btn btn-primary btn-lg">
-              Register now <Icon name="arrowRight" />
+            {onSpot && (
+              <a href="#on-spot" className="btn btn-primary btn-lg">
+                On-spot registration <Icon name="arrowRight" />
+              </a>
+            )}
+            <a href="#cartel" className={`btn ${onSpot ? 'btn-ghost' : 'btn-primary'} btn-lg`}>
+              Register now {!onSpot && <Icon name="arrowRight" />}
             </a>
             <a href="#gallery" className="btn btn-ghost btn-lg">
               Past workshops
@@ -56,6 +66,26 @@ export default function Workshops() {
           </div>
         </div>
       </header>
+
+      {onSpot && (
+        <section className="section bg-cream-deep" id="on-spot" aria-labelledby="on-spot-title" style={{ scrollMarginTop: 'var(--nav-h)' }}>
+          <div className="container">
+            <SectionHeading
+              id="on-spot-title"
+              eyebrow={`On-spot at ${E.name} · ${CARTEL.name}`}
+              title={
+                <>
+                  Walk in, <span className="display-italic">join in.</span>
+                </>
+              }
+              intro={`${ON_SPOT.events.map((e) => `${e.name} (₹${e.price} per person)`).join(' and ')} at the Poppin × ${PARTNER.name} desk. Pay at the desk by cash or UPI, then register here and we’ll email your receipt.`}
+            />
+            <div className={s.onSpotForm}>
+              <OnSpotForm />
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section bg-cream" id="cartel" aria-labelledby="cartel-title" style={{ scrollMarginTop: 'var(--nav-h)' }}>
         <div className="container">

@@ -1,0 +1,72 @@
+/* On-spot registration: activity picker cards (fields come from forms/workshopform). */
+.events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+.event {
+  --accent: var(--pop-yellow);
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  border: 2.5px solid var(--ink-900);
+  border-radius: var(--r-lg);
+  background: var(--cream-50);
+  cursor: var(--cursor-pointer, pointer);
+  transition: background-color var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast);
+}
+.event:hover {
+  transform: translateY(-1px);
+}
+.event:has(input:focus-visible) {
+  outline: 3px solid var(--burgundy-500, #7a1f2e);
+  outline-offset: 2px;
+}
+.accent_yellow {
+  --accent: var(--pop-yellow);
+}
+.accent_teal {
+  --accent: var(--pop-teal);
+}
+.eventOn {
+  background: var(--accent);
+  box-shadow: 5px 5px 0 var(--ink-900);
+}
+.eventTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.eventName {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.15;
+}
+.tick {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink-900);
+  border-radius: 50%;
+  background: var(--white);
+}
+.eventPrice {
+  font-weight: 800;
+  font-size: var(--fs-lg);
+}
+.eventPrice small {
+  font-weight: 600;
+  font-size: var(--fs-xs, 0.75rem);
+  color: var(--ink-700, #4a3a3d);
+}
+.eventDesc {
+  font-size: var(--fs-sm);
+  color: var(--ink-700, #4a3a3d);
+}
+.payChip {
+  min-width: 96px;
+  justify-content: center;
+}
