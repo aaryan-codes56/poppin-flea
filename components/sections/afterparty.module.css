@@ -388,3 +388,113 @@
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
+
+/* ---------- Homepage spotlight ---------- */
+.spot {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  color: #fff;
+  background:
+    radial-gradient(50% 60% at 75% 45%, rgba(255, 150, 150, 0.3), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 16px, rgba(255, 255, 255, 0.05) 16px 30px, rgba(0, 0, 0, 0.1) 30px 46px),
+    linear-gradient(180deg, #e81b2c 0%, #b60f1d 55%, #6a0812 100%);
+  border-block: 4px solid var(--ap-dark);
+}
+.spot :global(.btn-primary) {
+  --btn-bg: #fff;
+  --btn-fg: var(--ap-red-ink);
+}
+.spot :global(.btn-primary:hover) {
+  --btn-bg: #ffe6e8;
+}
+.spot :global(.btn-ghost) {
+  color: #fff;
+}
+.spotGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.spotCopy {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-4);
+}
+.spotDj {
+  font-size: clamp(2.8rem, 1.8rem + 5vw, 5.25rem);
+}
+.spotNights {
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+  font-size: var(--fs-md);
+}
+.spotNights strong {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.spotMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+.spotPosters {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.spotPoster a {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 8px 8px 0 var(--ap-dark);
+  transition: transform var(--dur) var(--ease-out);
+}
+.spotPoster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.spotPosterA a {
+  transform: rotate(-3deg);
+}
+.spotPosterB {
+  margin-top: 2.5rem;
+}
+.spotPosterB a {
+  transform: rotate(3deg);
+  border-color: var(--ap-gold);
+}
+.spotPoster a:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+@media (max-width: 860px) {
+  .spotGrid {
+    grid-template-columns: 1fr;
+  }
+  .spotCopy {
+    justify-items: center;
+    text-align: center;
+  }
+  .spotCopy :global(.btn-row) {
+    justify-content: center;
+  }
+  .spotMeta {
+    justify-content: center;
+  }
+  .spotPosters {
+    max-width: 440px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}

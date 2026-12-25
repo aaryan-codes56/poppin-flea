@@ -1179,3 +1179,24 @@ a.partnerInner:hover {
     flex: 1 1 100%;
   }
 }
+
+/* Hero link to the After Party, in the poster's red. */
+.heroParty {
+  --btn-bg: #d8141f;
+  --btn-fg: #fff;
+  --btn-border: rgba(255, 255, 255, 0.85);
+  justify-self: start;
+  align-self: start;
+  width: fit-content;
+  margin-top: var(--sp-3);
+  box-shadow: 0 0 0 4px rgba(216, 20, 31, 0.25), 0 10px 28px rgba(216, 20, 31, 0.45);
+}
+.heroParty:hover {
+  --btn-bg: #a90d18;
+}
+@media (max-width: 420px) {
+  .heroParty {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import Link from 'next/link';
+import { AFTER_PARTY, nightOpen, pricePerPerson } from '@/lib/config/afterParty';
 import Image from 'next/image';
 import Icon from '../ui/Icon';
 import Countdown from '../ui/Countdown';
@@ -99,6 +100,11 @@ export default function Hero() {
               </Link>
             )}
           </div>
+          {AFTER_PARTY.bookingOpen && AFTER_PARTY.nights.some((n) => nightOpen(n)) && (
+            <Link href="/after-party" className={`btn btn-lg ${s.heroParty} ${s.heroIn}`} style={{ '--d': '370ms' }} onClick={() => track('cta_click', { cta: 'after_party', location: 'hero' })}>
+              🪩 Book the After Party · ₹{pricePerPerson()} <Icon name="arrowRight" />
+            </Link>
+          )}
           {TABLE_BOOKING.enabled && (
             <Link href="/winter-carnival" className={`link ${s.heroIn} ${s.heroMore}`} style={{ '--d': '400ms' }}>
               Explore the carnival →

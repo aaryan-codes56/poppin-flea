@@ -14,6 +14,7 @@ import { publishedAnnouncements } from '@/lib/server/announcements';
 import { liveLineup } from '@/lib/server/brandKits';
 import { LineupSection } from '@/components/sections/Lineup';
 import { CarnivalPartners } from '@/components/sections/CarnivalPartners';
+import AfterPartySpotlight from '@/components/sections/AfterPartySpotlight';
 
 export default function Home({ announcements, lineup }) {
   const homeFaqs = FAQS.slice(0, 10);
@@ -30,6 +31,7 @@ export default function Home({ announcements, lineup }) {
       <Hero />
       <Ribbon />
       <StatsStrip />
+      <AfterPartySpotlight />
       <Announcements items={announcements} />
       <AboutPoppin />
       <CarnivalAbout />
