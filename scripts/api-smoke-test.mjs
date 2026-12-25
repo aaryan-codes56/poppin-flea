@@ -33,7 +33,7 @@ const LOGIN_IP = '10.200.' + (Date.now() % 250) + '.9'; const ENQ_IP = '10.201.'
 // ---------- 1. Admin APIs refuse anonymous access ----------
 for (const [m, p] of [['GET', '/api/getBookings'], ['POST', '/api/updateBookingStatus'], ['POST', '/api/cancelBooking'], ['POST', '/api/confirmPayment'],
   ['GET', '/api/admin/enquiries'], ['GET', '/api/admin/enquiries?format=csv'], ['PATCH', '/api/admin/enquiries/PWC26-AAAAAA'],
-  ['GET', '/api/admin/announcements'], ['POST', '/api/admin/announcements'], ['GET', '/api/admin/subscribers']]) {
+  ['GET', '/api/admin/announcements'], ['POST', '/api/admin/announcements']]) {
   const r = await req(p, { method: m, body: m === 'GET' ? undefined : { rowIndex: 2, status: 'Cancelled' } });
   check(`anonymous ${m} ${p} → 401`, r.status === 401, `got ${r.status}`);
 }
@@ -127,14 +127,6 @@ await req(`/api/admin/announcements/${ann.json.announcement.id}`, { method: 'PAT
 check('unpublished announcement hidden', !(await req('/')).text.includes('QA test announcement'));
 const del = await req(`/api/admin/announcements/${ann.json.announcement.id}`, { method: 'DELETE', cookie: ADMIN });
 check('announcement deleted', del.status === 200);
-
-// ---------- 6. Subscribe / unsubscribe ----------
-const sub = await req('/api/subscribe', { method: 'POST', body: { email: 'qa-sub@example.com', consent: true, page: '/' } });
-check('subscribe with consent → 200', sub.status === 200);
-check('subscribe without consent rejected', (await req('/api/subscribe', { method: 'POST', body: { email: 'x@example.com' } })).status === 400);
-check('unsubscribe with forged token rejected', (await req('/api/unsubscribe', { method: 'POST', body: { email: 'qa-sub@example.com', token: 'x'.repeat(32) } })).status === 400);
-const subs = await req('/api/admin/subscribers', { cookie: ADMIN });
-check('admin sees subscriber', subs.json?.subscribers?.some((s) => s.email === 'qa-sub@example.com' && s.status === 'subscribed'));
 
 // ---------- 7. Table bookings (original flow) ----------
 const tableEnabled = (await req('/book')).status === 200;

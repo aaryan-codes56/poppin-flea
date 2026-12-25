@@ -26,9 +26,6 @@ export default function Privacy() {
               reference you provide.
             </li>
             <li>
-              <strong>Event updates:</strong> your email address (and name if given) when you subscribe.
-            </li>
-            <li>
               <strong>Analytics:</strong> if enabled, we use cookieless, privacy-friendly analytics that count page views and button clicks without
               identifying you. We do not use advertising cookies.
             </li>
@@ -36,7 +33,7 @@ export default function Privacy() {
           <h2>How we use it</h2>
           <ul>
             <li>To respond to your enquiry, manage stall applications and confirm bookings.</li>
-            <li>To send confirmation emails and, if you subscribed, event updates.</li>
+            <li>To send confirmation emails and receipts.</li>
             <li>To understand which channels bring people to the site so we can improve our events.</li>
           </ul>
           <p>We never sell your information. We don’t share it with third parties except the services we use to run the site (below).</p>
@@ -57,7 +54,6 @@ export default function Privacy() {
           </p>
           <h2>Your choices</h2>
           <ul>
-            <li>Unsubscribe from updates any time using the link in any email.</li>
             <li>
               Ask us to see, correct or delete your information: call or WhatsApp {CONTACT.phone} or DM {CONTACT.instagramHandle}.
             </li>

@@ -5,7 +5,6 @@ import { PartnerWall, PastEventsPreview, InstagramSection, StatsStrip } from '@/
 import SectionHeading from '@/components/ui/SectionHeading';
 import Gallery from '@/components/ui/Gallery';
 import Faq from '@/components/ui/Faq';
-import Newsletter from '@/components/forms/Newsletter';
 import { GALLERY } from '@/lib/data/gallery';
 import { FAQS } from '@/lib/data/faqs';
 import { WINTER_CARNIVAL as E, venueText } from '@/lib/config/event';
@@ -67,7 +66,6 @@ export default function Home({ announcements, lineup }) {
       </section>
 
       <InstagramSection />
-      <Newsletter />
     </Layout>
   );
 }

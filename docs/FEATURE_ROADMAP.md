@@ -8,7 +8,7 @@
 | B. Vendor category directory | ✅ | `/brands`; category filters appear automatically at 8+ verified brands |
 | C. Event archive | ✅ | `/past-events`, grouped by year |
 | D. Event updates | ✅ | Announcements section on home + carnival page, published items only |
-| E. Updates subscription | ✅ | Consent checkbox, confirmation email, signed one-click unsubscribe, admin list + CSV |
+| E. Updates subscription | Removed (25 Dec 2026) | Sign-up form, unsubscribe page and admin Subscribers tab taken out |
 | F. WhatsApp integration | ✅ | Pre-filled stall message, sticky mobile bar, success-screen follow-up, admin quick-reply |
 | G. Event analytics | ✅ (needs config) | Plausible events: `cta_click`, `contact_click`, `enquiry_form_started`, `enquiry_submitted`, `enquiry_failed`, `subscribe`, `share`. UTM/referrer stored on each enquiry → "where vendors came from" chart. Set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` to switch on. |
 | H. SEO-ready event pages | ✅ | Config-driven event, Event JSON-LD, sitemap. A future edition = new config + page. |

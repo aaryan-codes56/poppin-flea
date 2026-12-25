@@ -19,7 +19,7 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 
 1. **Promote the event.** A countdown, event details, the brand line-up, past editions and Instagram reels.
 2. **Take sign-ups.** Stall enquiries from businesses, free table bookings, and paid workshop registrations, each with an instant reference number and email.
-3. **Run the operation.** A private dashboard to manage vendors, brand kits, bookings, workshops, announcements and subscribers. Everything is stored in Google Sheets.
+3. **Run the operation.** A private dashboard to manage vendors, brand kits, bookings, workshops (online and on-spot) and announcements. Everything is stored in Google Sheets.
 4. **Run campaigns.** A hidden Christmas tree game for influencers, with one QR code and its own analytics.
 
 ## Contents
@@ -49,7 +49,6 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 | `/brands` | Brands seen at past Poppin events |
 | `/past-events` | Archive of previous editions |
 | `/about`, `/contact`, `/privacy`, `/terms` | Information pages |
-| `/unsubscribe` | One-click unsubscribe from email updates |
 | `/brand-kit/<ref>` | **Private.** A confirmed vendor's brand kit upload link, sent by email |
 | `/christmas-game` | **Hidden.** Influencer game, reached by QR code only |
 | `/admin` | **Private.** Organiser dashboard (log in at `/admin/login`) |
@@ -69,7 +68,6 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 - **Photo and video gallery** with a full-screen viewer.
 - **One-tap Call and WhatsApp** everywhere, with ready-made messages.
 - **Announcements,** published from the dashboard.
-- **Email update sign-ups,** with consent and one-click unsubscribe.
 - **Phone-first.** Tested from 320 px wide, with a sticky booking bar and large tap targets.
 
 ### Stall enquiries (`/book-a-stall`)
@@ -129,13 +127,13 @@ Poppin is a community-driven flea market and lifestyle event brand from Patna, B
 | **Brand kits** | Request kits from all confirmed vendors, review photos, approve and publish, request changes, unpublish, send reminders, copy or WhatsApp the vendor link, download all images |
 | **Table bookings** | Filter by day, search, see guest totals, mark guests as arrived, cancel |
 | **Workshops** | Check each payment and move the registration from Pending verification to Confirmed, Payment not found or Cancelled (the person gets an email); add notes; send WhatsApp messages; export CSV; download pictures as a ZIP |
+| **On-spot** | Desk registrations for Shell Mirror Making and Face Painting (paid live, no verification): totals by cash / UPI, search, cancel mistakes, notes, CSV, download each PDF receipt |
 | **Christmas game** | QR code downloads, game analytics, top handles, CSV |
 | **Announcements** | Create, publish, pin, edit and delete site announcements |
-| **Subscribers** | List and export email sign-ups |
 
 There are two logins:
 - **Admin** can do everything.
-- **Staff** (optional, set with `STAFF_EMAIL`) can do everything except announcements, subscribers and the vendor CSV export.
+- **Staff** (optional, set with `STAFF_EMAIL`) can do everything except announcements and the vendor CSV export.
 
 ### More screens
 
@@ -170,7 +168,7 @@ Everything is stored in **Google Sheets** through a service account. Tabs are cr
 | Vendor enquiries | Main | `Vendor Enquiries` |
 | Brand kits | Main | `Brand Kits` |
 | Announcements | Main | `Announcements` |
-| Email subscribers | Main | `Subscribers` |
+| On-spot workshop registrations | Main | `On-spot Registrations` |
 | Workshop registrations | `WORKSHOPS_SHEET_ID` if set, otherwise main | `Workshop Registrations` |
 | Christmas game events | `CHRISTMAS_GAME_SHEET_ID` if set, otherwise main | `Christmas Game Events` |
 
@@ -327,7 +325,6 @@ docs/          screenshots and feature docs
 **Not done yet:**
 - [ ] Stall pricing (waiting on confirmation)
 - [ ] Online stall payments after approval
-- [ ] Emailing subscribers from the dashboard
 
 More ideas and their effort are in the [Feature roadmap](docs/FEATURE_ROADMAP.md).
 

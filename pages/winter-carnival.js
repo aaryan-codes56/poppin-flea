@@ -11,7 +11,6 @@ import Faq from '@/components/ui/Faq';
 import StringLights from '@/components/ui/StringLights';
 import { EventFacts, Stamp } from '@/components/sections/Hero';
 import { WhatToExpect, Announcements, TableCta } from '@/components/sections/EventSections';
-import Newsletter from '@/components/forms/Newsletter';
 import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
@@ -264,8 +263,6 @@ export default function WinterCarnival({ announcements, lineup }) {
           <ContactButtons location="carnival_contact" />
         </div>
       </section>
-
-      <Newsletter />
     </Layout>
   );
 }

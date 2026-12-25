@@ -12,7 +12,7 @@ import BrandKitsPanel from '@/components/admin/BrandKitsPanel';
 import WorkshopsPanel from '@/components/admin/WorkshopsPanel';
 import ChristmasGamePanel from '@/components/admin/ChristmasGamePanel';
 import OnSpotPanel from '@/components/admin/OnSpotPanel';
-import { AnnouncementsPanel, SubscribersPanel } from '@/components/admin/ContentPanels';
+import { AnnouncementsPanel } from '@/components/admin/ContentPanels';
 import Icon from '@/components/ui/Icon';
 import { api, todayIST } from '@/components/admin/api';
 import { OPEN_STATUSES } from '@/lib/config/crm';
@@ -31,7 +31,6 @@ const TABS = [
   { key: 'game', label: 'Christmas game', icon: 'gift' },
   { key: 'bookings', label: 'Table bookings', icon: 'ticket', hidden: !TABLE_BOOKING.enabled },
   { key: 'announcements', label: 'Announcements', icon: 'megaphone', adminOnly: true },
-  { key: 'subscribers', label: 'Subscribers', icon: 'mail', adminOnly: true },
 ];
 
 function Stat({ label, value, hint, onClick, accent }) {
@@ -290,7 +289,6 @@ function Dashboard({ session }) {
         {tab === 'game' && <ChristmasGamePanel />}
         {tab === 'bookings' && TABLE_BOOKING.enabled && <BookingsPanel bookings={bookings} reload={loadBookings} loading={loading.bk} error={errors.bk} />}
         {tab === 'announcements' && isAdmin && <AnnouncementsPanel />}
-        {tab === 'subscribers' && isAdmin && <SubscribersPanel />}
       </main>
     </div>
   );
