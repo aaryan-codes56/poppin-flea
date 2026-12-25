@@ -12,6 +12,7 @@ import BrandKitsPanel from '@/components/admin/BrandKitsPanel';
 import WorkshopsPanel from '@/components/admin/WorkshopsPanel';
 import ChristmasGamePanel from '@/components/admin/ChristmasGamePanel';
 import OnSpotPanel from '@/components/admin/OnSpotPanel';
+import AfterPartyPanel from '@/components/admin/AfterPartyPanel';
 import { AnnouncementsPanel } from '@/components/admin/ContentPanels';
 import Icon from '@/components/ui/Icon';
 import { api, todayIST } from '@/components/admin/api';
@@ -27,6 +28,7 @@ const TABS = [
   { key: 'enquiries', label: 'Vendor enquiries', icon: 'store' },
   { key: 'kits', label: 'Brand kits', icon: 'image' },
   { key: 'workshops', label: 'Workshops', icon: 'hand' },
+  { key: 'afterparty', label: 'After party', icon: 'star' },
   // Hidden while on-spot registration is off (ON_SPOT.open in lib/config/workshops.js).
   { key: 'onspot', label: 'On-spot', icon: 'ticket', hidden: !ON_SPOT.open },
   { key: 'game', label: 'Christmas game', icon: 'gift' },
@@ -287,6 +289,7 @@ function Dashboard({ session }) {
         {tab === 'kits' && <BrandKitsPanel enquiries={enquiries} kits={kits} deadlineLabel={kitDeadline} loading={loading.kits || loading.enq} error={errors.kits} reload={loadKits} />}
         {tab === 'workshops' && <WorkshopsPanel registrations={workshops} sheet={wsSheet} loading={loading.ws} error={errors.ws} reload={loadWorkshops} />}
         {tab === 'onspot' && ON_SPOT.open && <OnSpotPanel />}
+        {tab === 'afterparty' && <AfterPartyPanel />}
         {tab === 'game' && <ChristmasGamePanel />}
         {tab === 'bookings' && TABLE_BOOKING.enabled && <BookingsPanel bookings={bookings} reload={loadBookings} loading={loading.bk} error={errors.bk} />}
         {tab === 'announcements' && isAdmin && <AnnouncementsPanel />}

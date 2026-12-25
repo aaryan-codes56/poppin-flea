@@ -7,6 +7,7 @@ const ROUTES = [
   ...(STALL_BOOKING_OPEN ? [{ path: '/book-a-stall', priority: '0.9', changefreq: 'weekly' }] : []),
   { path: '/book', priority: '0.9', changefreq: 'weekly' },
   { path: '/lineup', priority: '0.8', changefreq: 'daily' },
+  { path: '/after-party', priority: '0.9', changefreq: 'daily' },
   { path: '/workshops', priority: '0.8', changefreq: 'weekly' },
   { path: '/workshops/clay-polaroid-frame', priority: '0.7', changefreq: 'weekly' },
   { path: '/workshops/vision-board', priority: '0.7', changefreq: 'weekly' },

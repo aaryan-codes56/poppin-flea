@@ -1,0 +1,390 @@
+/* Poppin After Party page: styled after the posters (red curtains, chrome
+   lettering, white date strip, dark band, gold for the 31st). */
+.page {
+  --ap-red: #d8141f;
+  --ap-red-deep: #a90d18;
+  --ap-red-ink: #c0111c;
+  --ap-dark: #1a0306;
+  --ap-dark-2: #2a060b;
+  --ap-gold: #e9b949;
+  --ap-blush: #fff4f2;
+  /* The forms' highlight colour (selected seats, steps) becomes poster red. */
+  --pop-yellow: #ff5a66;
+  --pop-yellow-strong: #ff3f4d;
+}
+.page :global(.btn-burgundy),
+.page :global(.btn-primary) {
+  --btn-bg: var(--ap-red);
+  --btn-fg: #fff;
+}
+.page :global(.btn-burgundy:hover),
+.page :global(.btn-primary:hover) {
+  --btn-bg: var(--ap-red-deep);
+}
+.page :global(.eyebrow) {
+  color: var(--ap-red-ink);
+}
+.page :global(.tone-dark .eyebrow) {
+  color: #ff8a93;
+}
+
+/* ---------- Hero: red curtain + spotlight ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(2.75rem, 2rem + 4vw, 5rem);
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(55% 45% at 50% 38%, rgba(255, 150, 150, 0.35), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 16px, rgba(255, 255, 255, 0.05) 16px 30px, rgba(0, 0, 0, 0.1) 30px 46px),
+    linear-gradient(180deg, #e81b2c 0%, #b60f1d 55%, #6a0812 100%);
+}
+.hero :global(.btn-primary) {
+  --btn-bg: #fff;
+  --btn-fg: var(--ap-red-ink);
+}
+.hero :global(.btn-primary:hover) {
+  --btn-bg: #ffe6e8;
+}
+.hero :global(.btn-ghost) {
+  color: #fff;
+}
+.heroInner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+  padding-bottom: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+}
+.presents {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+.presents strong {
+  color: #fff;
+  font-weight: 900;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+/* Chrome lettering, like "House" on the poster. */
+.chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #ffe3e6 38%, #b9b9c4 52%, #ffffff 70%, #e9e9ef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(90, 6, 14, 0.75));
+}
+.djLabel {
+  font-size: var(--fs-sm);
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.dj {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: clamp(3rem, 1.8rem + 7vw, 6.25rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-shadow: 0 5px 0 rgba(90, 6, 14, 0.8);
+}
+.tagline {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--ap-red-ink);
+  font-weight: 900;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(60, 0, 8, 0.35);
+}
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--r-lg);
+  background: var(--ap-dark);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 5px 5px 0 rgba(60, 0, 8, 0.6);
+}
+.priceTag {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ap-gold);
+}
+.priceNow {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  line-height: 1;
+}
+.priceWas {
+  font-weight: 700;
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.pricePer {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.venueLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* White strip with red lettering, like "SAT 26 DEC + FROM 6 PM". */
+.strip {
+  position: relative;
+  background: #fff;
+  color: var(--ap-red-ink);
+  border-block: 4px solid var(--ap-dark);
+}
+.stripInner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding-block: 0.85rem;
+  font-weight: 900;
+  font-size: clamp(0.95rem, 0.8rem + 0.8vw, 1.35rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.star {
+  color: var(--ap-red);
+  font-size: 0.9em;
+}
+.stripGroup {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .stripSep {
+    display: none;
+  }
+}
+
+/* ---------- Nights (dark band) ---------- */
+.dark {
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(216, 20, 31, 0.22), transparent 70%),
+    var(--ap-dark);
+}
+.nights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 980px;
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .nights {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+}
+.night {
+  --night: var(--ap-red);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--ap-dark-2);
+  border: 2px solid var(--night);
+  border-radius: var(--r-lg);
+  box-shadow: 7px 7px 0 var(--night);
+  overflow: hidden;
+}
+.nightGold {
+  --night: var(--ap-gold);
+}
+.nightPoster {
+  display: block;
+  aspect-ratio: 1 / 1.15;
+  overflow: hidden;
+  background: #000;
+}
+.nightPoster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nightBody {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+}
+.nightDay {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--night);
+}
+.nightName {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+.nightTag {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.nightMeta {
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+  font-size: var(--fs-sm);
+}
+.nightMeta li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.nightMeta svg {
+  color: var(--night);
+  flex: none;
+}
+.nightActions {
+  margin-top: 0.4rem;
+}
+.nightGold .nightActions :global(.btn-burgundy) {
+  --btn-bg: var(--ap-gold);
+  --btn-fg: var(--ap-dark);
+}
+.nightGold .nightActions :global(.btn-burgundy:hover) {
+  --btn-bg: #f3cb6b;
+}
+.closed {
+  display: inline-flex;
+  padding: 0.55rem 1rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* ---------- Booking form ---------- */
+.blush {
+  background: var(--ap-blush);
+}
+.form {
+  max-width: 820px;
+  margin-inline: auto;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+/* ---------- Contact card, like the poster's phone box ---------- */
+.contactWrap {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-5);
+  text-align: center;
+}
+.contact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  width: min(100%, 560px);
+  background: #fff;
+  color: var(--ap-dark);
+  border: 3px solid var(--ap-red);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: left;
+}
+.contactIcon {
+  display: grid;
+  place-items: center;
+  padding-inline: clamp(0.9rem, 0.6rem + 1vw, 1.4rem);
+  background: var(--ap-red);
+  color: #fff;
+}
+.contactRows {
+  list-style: none;
+  display: grid;
+}
+.contactRow {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, auto) 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+.contactRow + .contactRow {
+  border-top: 1px solid #eadada;
+}
+.contactName {
+  font-weight: 900;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.contactNum {
+  font-weight: 900;
+  font-size: clamp(1.15rem, 0.9rem + 1vw, 1.6rem);
+  color: var(--ap-red-ink);
+  white-space: nowrap;
+}
+.contactBtns {
+  display: flex;
+  gap: 0.4rem;
+}
+.contactBtn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--ap-dark);
+  color: var(--ap-dark);
+  background: #fff;
+  transition: background var(--dur), color var(--dur);
+}
+.contactBtn:hover {
+  background: var(--ap-dark);
+  color: #fff;
+}
+.contactBtnWa {
+  background: #25d366;
+  border-color: #1da851;
+  color: #fff;
+}
+.contactBtnWa:hover {
+  background: #1da851;
+}
+@media (max-width: 520px) {
+  .contactRow {
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 0.75rem;
+  }
+  .contactName {
+    grid-column: 1 / -1;
+  }
+}
+.credits {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}

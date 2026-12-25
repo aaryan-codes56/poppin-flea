@@ -70,3 +70,11 @@
   min-width: 96px;
   justify-content: center;
 }
+/* After-party night picker extras */
+.accent_red {
+  --accent: #f3b0b4;
+}
+.eventOff {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
