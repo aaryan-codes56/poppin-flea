@@ -14,6 +14,8 @@ import { WhatToExpect, Announcements, TableCta } from '@/components/sections/Eve
 import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
+import { partyBookingOpen } from '@/lib/config/afterParty';
+import AfterPartySpotlight from '@/components/sections/AfterPartySpotlight';
 import { CONTACT, STALL_BOOKING_OPEN } from '@/lib/config/site';
 import { FAQS } from '@/lib/data/faqs';
 import { eventSchema, faqSchema, graph } from '@/lib/schema';
@@ -167,7 +169,8 @@ export default function WinterCarnival({ announcements, lineup }) {
       <LineupSection brands={lineup} tone="white" />
       <CarnivalPartners />
       <TableCta />
-      <WhatToExpect tone="dark" />
+      {!TABLE_BOOKING.enabled && <AfterPartySpotlight />}
+      <WhatToExpect tone={TABLE_BOOKING.enabled || partyBookingOpen() ? 'dark' : 'light'} />
       {/* Workshops only while one of them still takes registrations. */}
       {WORKSHOPS.some((w) => registrationOpen(w)) && <WorkshopsSpotlight tone="light" />}
 

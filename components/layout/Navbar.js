@@ -6,6 +6,7 @@ import Icon from '../ui/Icon';
 import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink } from '@/lib/config/site';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
+import { partyBookingOpen } from '@/lib/config/afterParty';
 import { track } from '@/lib/analytics';
 import styles from './layout.module.css';
 
@@ -112,6 +113,17 @@ export default function Navbar({ overlay = false }) {
               <span className={styles.ctaShort} aria-hidden="true">Table</span>
             </Link>
           )}
+          {!TABLE_BOOKING.enabled && !STALL_BOOKING_OPEN && partyBookingOpen() && (
+            <Link
+              href="/after-party"
+              className={`btn btn-primary btn-sm ${styles.navCta}`}
+              aria-label="Book the After Party"
+              onClick={() => track('cta_click', { cta: 'after_party', location: 'nav' })}
+            >
+              <span className={styles.ctaLong}>Book After Party</span>
+              <span className={styles.ctaShort} aria-hidden="true">After Party</span>
+            </Link>
+          )}
           {STALL_BOOKING_OPEN && (
             <Link
               href="/book-a-stall"
@@ -166,6 +178,11 @@ export default function Navbar({ overlay = false }) {
             {TABLE_BOOKING.enabled && (
               <Link href="/book" className={`btn ${STALL_BOOKING_OPEN ? 'btn-outline' : 'btn-primary'} btn-lg`}>
                 Book a table <Icon name="arrowRight" />
+              </Link>
+            )}
+            {!TABLE_BOOKING.enabled && partyBookingOpen() && (
+              <Link href="/after-party" className="btn btn-primary btn-lg">
+                Book the After Party <Icon name="arrowRight" />
               </Link>
             )}
           </div>

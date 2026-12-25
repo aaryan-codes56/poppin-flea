@@ -1,11 +1,12 @@
 import { SITE, STALL_BOOKING_OPEN } from '@/lib/config/site';
+import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import { liveLineup } from '@/lib/server/brandKits';
 
 const ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'daily' },
   { path: '/winter-carnival', priority: '0.95', changefreq: 'daily' },
   ...(STALL_BOOKING_OPEN ? [{ path: '/book-a-stall', priority: '0.9', changefreq: 'weekly' }] : []),
-  { path: '/book', priority: '0.9', changefreq: 'weekly' },
+  ...(TABLE_BOOKING.enabled ? [{ path: '/book', priority: '0.9', changefreq: 'weekly' }] : []),
   { path: '/lineup', priority: '0.8', changefreq: 'daily' },
   { path: '/after-party', priority: '0.9', changefreq: 'daily' },
   { path: '/workshops', priority: '0.8', changefreq: 'weekly' },

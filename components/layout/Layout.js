@@ -8,6 +8,7 @@ import Icon from '../ui/Icon';
 import { ScrollProgress } from '../ui/motion';
 import { CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink } from '@/lib/config/site';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
+import { partyBookingOpen } from '@/lib/config/afterParty';
 import { captureSource, track } from '@/lib/analytics';
 import styles from './layout.module.css';
 
@@ -60,6 +61,11 @@ function MobileCta() {
       {TABLE_BOOKING.enabled && (
         <Link href="/book" className={`btn ${styles.mobileCtaMain} ${STALL_BOOKING_OPEN ? styles.mobileCtaTable : 'btn-primary'}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_table', location: 'sticky' })}>
           <Icon name="ticket" /> {STALL_BOOKING_OPEN ? 'Table' : 'Book a table'}
+        </Link>
+      )}
+      {!TABLE_BOOKING.enabled && !STALL_BOOKING_OPEN && partyBookingOpen() && (
+        <Link href="/after-party" className={`btn btn-primary ${styles.mobileCtaMain}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'after_party', location: 'sticky' })}>
+          🪩 Book After Party
         </Link>
       )}
       <a

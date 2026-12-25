@@ -17,7 +17,7 @@ import { AnnouncementsPanel } from '@/components/admin/ContentPanels';
 import Icon from '@/components/ui/Icon';
 import { api, todayIST } from '@/components/admin/api';
 import { OPEN_STATUSES } from '@/lib/config/crm';
-import { TABLE_BOOKING, PAYMENT_REQUIRED } from '@/lib/config/tableBooking';
+import { PAYMENT_REQUIRED } from '@/lib/config/tableBooking';
 import { WINTER_CARNIVAL as E, venueText } from '@/lib/config/event';
 import { REG_STATUS, ON_SPOT } from '@/lib/config/workshops';
 import { getSession, authConfigured } from '@/lib/server/auth';
@@ -32,7 +32,7 @@ const TABS = [
   // Hidden while on-spot registration is off (ON_SPOT.open in lib/config/workshops.js).
   { key: 'onspot', label: 'On-spot', icon: 'ticket', hidden: !ON_SPOT.open },
   { key: 'game', label: 'Christmas game', icon: 'gift' },
-  { key: 'bookings', label: 'Table bookings', icon: 'ticket', hidden: !TABLE_BOOKING.enabled },
+  { key: 'bookings', label: 'Table bookings', icon: 'ticket' },
   { key: 'announcements', label: 'Announcements', icon: 'megaphone', adminOnly: true },
 ];
 
@@ -146,13 +146,13 @@ function Dashboard({ session }) {
     loadEnquiries();
     loadKits();
     loadWorkshops();
-    if (TABLE_BOOKING.enabled) loadBookings();
+    loadBookings();
     const id = setInterval(() => {
       if (document.visibilityState === 'visible') {
         loadEnquiries();
         loadKits();
         loadWorkshops();
-        if (TABLE_BOOKING.enabled) loadBookings();
+        loadBookings();
       }
     }, 30000);
     return () => clearInterval(id);
@@ -273,14 +273,12 @@ function Dashboard({ session }) {
               <Stat label="Workshop seats confirmed" value={loading.ws ? '…' : stats.wsSeats} onClick={() => go('workshops')} />
               <Stat label="Workshop payments confirmed" value={loading.ws ? '…' : `₹${stats.wsMoney.toLocaleString('en-IN')}`} onClick={() => go('workshops')} />
             </div>
-            {TABLE_BOOKING.enabled && (
-              <div className={a.statGrid}>
-                <Stat label="Table bookings" value={loading.bk ? '…' : stats.bookingsActive} hint="Active (not cancelled)" onClick={() => go('bookings')} accent />
-                <Stat label="Guests booked" value={loading.bk ? '…' : stats.guestsBooked} hint="Adults + children" onClick={() => go('bookings')} />
-                <Stat label="Guests arrived" value={loading.bk ? '…' : stats.arrived} hint="Marked at the door" onClick={() => go('bookings')} />
-                {PAYMENT_REQUIRED && <Stat label="Payments to verify" value={loading.bk ? '…' : stats.bookingsPending} onClick={() => go('bookings')} />}
-              </div>
-            )}
+            <div className={a.statGrid}>
+              <Stat label="Table bookings" value={loading.bk ? '…' : stats.bookingsActive} hint="Active (not cancelled)" onClick={() => go('bookings')} accent />
+              <Stat label="Guests booked" value={loading.bk ? '…' : stats.guestsBooked} hint="Adults + children" onClick={() => go('bookings')} />
+              <Stat label="Guests arrived" value={loading.bk ? '…' : stats.arrived} hint="Marked at the door" onClick={() => go('bookings')} />
+              {PAYMENT_REQUIRED && <Stat label="Payments to verify" value={loading.bk ? '…' : stats.bookingsPending} onClick={() => go('bookings')} />}
+            </div>
           </section>
         )}
         {tab === 'enquiries' && (
@@ -291,7 +289,7 @@ function Dashboard({ session }) {
         {tab === 'onspot' && ON_SPOT.open && <OnSpotPanel />}
         {tab === 'afterparty' && <AfterPartyPanel />}
         {tab === 'game' && <ChristmasGamePanel />}
-        {tab === 'bookings' && TABLE_BOOKING.enabled && <BookingsPanel bookings={bookings} reload={loadBookings} loading={loading.bk} error={errors.bk} />}
+        {tab === 'bookings' && <BookingsPanel bookings={bookings} reload={loadBookings} loading={loading.bk} error={errors.bk} />}
         {tab === 'announcements' && isAdmin && <AnnouncementsPanel />}
       </main>
     </div>
