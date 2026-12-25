@@ -75,6 +75,8 @@ export default function Navbar({ overlay = false }) {
     };
   }, [open]);
 
+  // No After Party button while already on the After Party page.
+  const showParty = !TABLE_BOOKING.enabled && partyBookingOpen() && router.pathname !== '/after-party';
   const isActive = (href) => (href === '/' ? router.pathname === '/' : router.pathname.startsWith(href));
   const solid = scrolled || !overlay || open;
 
@@ -113,7 +115,7 @@ export default function Navbar({ overlay = false }) {
               <span className={styles.ctaShort} aria-hidden="true">Table</span>
             </Link>
           )}
-          {!TABLE_BOOKING.enabled && !STALL_BOOKING_OPEN && partyBookingOpen() && (
+          {showParty && !STALL_BOOKING_OPEN && (
             <Link
               href="/after-party"
               className={`btn btn-primary btn-sm ${styles.navCta}`}
@@ -180,7 +182,7 @@ export default function Navbar({ overlay = false }) {
                 Book a table <Icon name="arrowRight" />
               </Link>
             )}
-            {!TABLE_BOOKING.enabled && partyBookingOpen() && (
+            {showParty && (
               <Link href="/after-party" className="btn btn-primary btn-lg">
                 Book the After Party <Icon name="arrowRight" />
               </Link>

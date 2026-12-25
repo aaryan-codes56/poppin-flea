@@ -54,6 +54,7 @@ export default function AfterParty() {
 
   return (
     <Layout
+      stickyCta={false}
       seo={{
         title: `${P.name}: house music by ${P.dj} · 26 & 31 Dec, Patna`,
         description: `Poppin After Party at ${P.venue.name}, Patna: house music by ${P.dj} on Sat 26 Dec from 6 PM and on 31st Night.${P.earlyBird ? ` Early bird ₹${P.price.earlyBird} per person (₹${P.price.full} later).` : ` ₹${P.price.full} per person.`} Book online.`,
