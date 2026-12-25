@@ -10,7 +10,7 @@ import { CollabLockup, CraftStickers, CartelWorkshops, HowItWorks, BaileyWorksho
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import { whatsappLink } from '@/lib/config/site';
 import OnSpotForm from '@/components/forms/OnSpotForm';
-import { PARTNER, WORKSHOPS, BAILEY, CARTEL, PAST_WORKSHOP_PHOTOS, ON_SPOT, onSpotOpen } from '@/lib/config/workshops';
+import { PARTNER, WORKSHOPS, BAILEY, CARTEL, PAST_WORKSHOP_PHOTOS, ON_SPOT, onSpotOpen, registrationOpen } from '@/lib/config/workshops';
 import s from '@/components/sections/workshops.module.css';
 
 export default function Workshops() {
@@ -18,11 +18,13 @@ export default function Workshops() {
   // The page is static, so re-check on the device that on-spot is still open.
   const [onSpot, setOnSpot] = useState(onSpotOpen());
   useEffect(() => setOnSpot(onSpotOpen()), []);
+  // Once every Cartel workshop has closed, stop asking people to book.
+  const anyOpen = WORKSHOPS.some((w) => registrationOpen(w));
   return (
     <Layout
       seo={{
         title: `Workshops: Poppin × ${PARTNER.name}`,
-        description: `Hands-on craft workshops by ${PARTNER.name} at ${E.name}: Polaroid clay frames on 24 Dec and vision boards on 25 Dec at ${CARTEL.name}, Patna. From ₹${from}. Register and pay online.`,
+        description: `Hands-on craft workshops by ${PARTNER.name} at ${E.name}: Polaroid clay frames on 24 Dec and vision boards on 25 Dec at ${CARTEL.name}, Patna. From ₹${from}.${anyOpen ? ' Register and pay online.' : ''}`,
       }}
     >
       <header className={`${s.hero} tone-dark`}>
@@ -58,7 +60,7 @@ export default function Workshops() {
               </a>
             )}
             <a href="#cartel" className={`btn ${onSpot ? 'btn-ghost' : 'btn-primary'} btn-lg`}>
-              Register now {!onSpot && <Icon name="arrowRight" />}
+              {anyOpen ? 'Register now' : 'See the workshops'} {!onSpot && <Icon name="arrowRight" />}
             </a>
             <a href="#gallery" className="btn btn-ghost btn-lg">
               Past workshops
@@ -97,25 +99,29 @@ export default function Workshops() {
                 Two days, <span className="display-italic">two workshops.</span>
               </>
             }
-            intro="Book your seats online. Coming as a pair? Every two seats are charged at the couple price."
+            intro={anyOpen ? 'Book your seats online. Coming as a pair? Every two seats are charged at the couple price.' : 'Registrations for both workshops are now closed. Thank you to everyone who crafted with us!'}
           />
           <CartelWorkshops location="workshops_page" />
-          <p className="muted" style={{ textAlign: 'center', marginTop: '2rem' }}>
-            Group of more than 6?{' '}
-            <a className="link" href={whatsappLink(`Hi Poppin! I'd like to book a group for a ${PARTNER.name} workshop.`)} target="_blank" rel="noopener noreferrer">
-              WhatsApp us
-            </a>{' '}
-            and we’ll sort it out.
-          </p>
+          {anyOpen && (
+            <p className="muted" style={{ textAlign: 'center', marginTop: '2rem' }}>
+              Group of more than 6?{' '}
+              <a className="link" href={whatsappLink(`Hi Poppin! I'd like to book a group for a ${PARTNER.name} workshop.`)} target="_blank" rel="noopener noreferrer">
+                WhatsApp us
+              </a>{' '}
+              and we’ll sort it out.
+            </p>
+          )}
         </div>
       </section>
 
-      <section className="section bg-cream-deep" aria-labelledby="how-title">
-        <div className="container">
-          <SectionHeading id="how-title" eyebrow="How it works" title="Book in a minute." align="center" />
-          <HowItWorks />
-        </div>
-      </section>
+      {anyOpen && (
+        <section className="section bg-cream-deep" aria-labelledby="how-title">
+          <div className="container">
+            <SectionHeading id="how-title" eyebrow="How it works" title="Book in a minute." align="center" />
+            <HowItWorks />
+          </div>
+        </section>
+      )}
 
       <section className="section bg-white" aria-labelledby="bailey-title">
         <div className="container">
@@ -160,7 +166,15 @@ export default function Workshops() {
       <section className="section bg-forest tone-dark" aria-labelledby="ws-cta">
         <div className="container" style={{ textAlign: 'center', display: 'grid', justifyItems: 'center', gap: '1.25rem' }}>
           <h2 id="ws-cta" className={s.heroTitle} style={{ fontSize: 'var(--fs-2xl)' }}>
-            Grab a seat before <span className="display-italic">they’re gone.</span>
+            {anyOpen ? (
+              <>
+                Grab a seat before <span className="display-italic">they’re gone.</span>
+              </>
+            ) : (
+              <>
+                Thanks for crafting <span className="display-italic">with us.</span>
+              </>
+            )}
           </h2>
           <div className="btn-row" style={{ justifyContent: 'center' }}>
             {WORKSHOPS.map((w) => (
