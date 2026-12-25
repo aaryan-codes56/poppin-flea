@@ -18,7 +18,7 @@ import { api, todayIST } from '@/components/admin/api';
 import { OPEN_STATUSES } from '@/lib/config/crm';
 import { TABLE_BOOKING, PAYMENT_REQUIRED } from '@/lib/config/tableBooking';
 import { WINTER_CARNIVAL as E, venueText } from '@/lib/config/event';
-import { REG_STATUS } from '@/lib/config/workshops';
+import { REG_STATUS, ON_SPOT } from '@/lib/config/workshops';
 import { getSession, authConfigured } from '@/lib/server/auth';
 import a from '@/components/admin/admin.module.css';
 
@@ -27,7 +27,8 @@ const TABS = [
   { key: 'enquiries', label: 'Vendor enquiries', icon: 'store' },
   { key: 'kits', label: 'Brand kits', icon: 'image' },
   { key: 'workshops', label: 'Workshops', icon: 'hand' },
-  { key: 'onspot', label: 'On-spot', icon: 'ticket' },
+  // Hidden while on-spot registration is off (ON_SPOT.open in lib/config/workshops.js).
+  { key: 'onspot', label: 'On-spot', icon: 'ticket', hidden: !ON_SPOT.open },
   { key: 'game', label: 'Christmas game', icon: 'gift' },
   { key: 'bookings', label: 'Table bookings', icon: 'ticket', hidden: !TABLE_BOOKING.enabled },
   { key: 'announcements', label: 'Announcements', icon: 'megaphone', adminOnly: true },
@@ -285,7 +286,7 @@ function Dashboard({ session }) {
         )}
         {tab === 'kits' && <BrandKitsPanel enquiries={enquiries} kits={kits} deadlineLabel={kitDeadline} loading={loading.kits || loading.enq} error={errors.kits} reload={loadKits} />}
         {tab === 'workshops' && <WorkshopsPanel registrations={workshops} sheet={wsSheet} loading={loading.ws} error={errors.ws} reload={loadWorkshops} />}
-        {tab === 'onspot' && <OnSpotPanel />}
+        {tab === 'onspot' && ON_SPOT.open && <OnSpotPanel />}
         {tab === 'game' && <ChristmasGamePanel />}
         {tab === 'bookings' && TABLE_BOOKING.enabled && <BookingsPanel bookings={bookings} reload={loadBookings} loading={loading.bk} error={errors.bk} />}
         {tab === 'announcements' && isAdmin && <AnnouncementsPanel />}

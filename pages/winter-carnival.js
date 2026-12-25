@@ -22,6 +22,7 @@ import { liveLineup } from '@/lib/server/brandKits';
 import { LineupSection } from '@/components/sections/Lineup';
 import { CarnivalPartners } from '@/components/sections/CarnivalPartners';
 import { WorkshopsSpotlight } from '@/components/sections/Workshops';
+import { WORKSHOPS, registrationOpen } from '@/lib/config/workshops';
 import { Snow, SplitWords } from '@/components/ui/motion';
 import p from '@/styles/pages.module.css';
 
@@ -161,33 +162,38 @@ export default function WinterCarnival({ announcements, lineup }) {
         </div>
       </section>
 
-      <LineupSection brands={lineup} tone="cream" />
+      {/* Light and dark sections alternate from here: cream details above,
+          white line-up, wine partners, cream table, wine what-to-expect. */}
+      <LineupSection brands={lineup} tone="white" />
       <CarnivalPartners />
-      <WhatToExpect tone="dark" />
       <TableCta />
-      <WorkshopsSpotlight />
+      <WhatToExpect tone="dark" />
+      {/* Workshops only while one of them still takes registrations. */}
+      {WORKSHOPS.some((w) => registrationOpen(w)) && <WorkshopsSpotlight tone="light" />}
 
-      {/* Vendor categories */}
-      <section className="section bg-white" aria-labelledby="cats-title">
-        <div className="container">
-          <SectionHeading
-            id="cats-title"
-            eyebrow="Who can apply"
-            title={
-              <>
-                Calling all businesses, brands <span className="display-italic">&amp; entrepreneurs!</span>
-              </>
-            }
-            intro={E.stalls.pitch}
-          />
-          <Reveal as="ul" className={p.catCloud}>
-            {VENDOR_CATEGORIES.filter((c) => c !== 'Other').map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-            <li className={p.catMore}>…and more</li>
-          </Reveal>
-        </div>
-      </section>
+      {/* Vendor categories (a call for stall applications, so only while stalls are open) */}
+      {STALL_BOOKING_OPEN && (
+        <section className="section bg-white" aria-labelledby="cats-title">
+          <div className="container">
+            <SectionHeading
+              id="cats-title"
+              eyebrow="Who can apply"
+              title={
+                <>
+                  Calling all businesses, brands <span className="display-italic">&amp; entrepreneurs!</span>
+                </>
+              }
+              intro={E.stalls.pitch}
+            />
+            <Reveal as="ul" className={p.catCloud}>
+              {VENDOR_CATEGORIES.filter((c) => c !== 'Other').map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+              <li className={p.catMore}>…and more</li>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Stall booking info (only while stall bookings are open) */}
       {STALL_BOOKING_OPEN && (

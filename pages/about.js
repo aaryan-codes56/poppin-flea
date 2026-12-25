@@ -65,7 +65,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section bg-white" aria-labelledby="pillars">
+      <section className="section bg-cream-deep" aria-labelledby="pillars">
         <div className="container">
           <SectionHeading id="pillars" eyebrow="What we stand for" title="Three things every Poppin gets right." />
           <ul className={p.pillars}>
