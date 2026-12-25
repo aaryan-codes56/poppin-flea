@@ -7,6 +7,7 @@ import StringLights from '../ui/StringLights';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import VenueChip from '../ui/VenueChip';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
+import { STALL_BOOKING_OPEN } from '@/lib/config/site';
 import { track } from '@/lib/analytics';
 import { Snow, SplitWords, useParallax } from '../ui/motion';
 import s from './sections.module.css';
@@ -83,15 +84,17 @@ export default function Hero() {
             <EventFacts />
           </div>
           <div className={`btn-row ${s.heroIn}`} style={{ '--d': '340ms' }}>
-            <Link href="/book-a-stall" className="btn btn-primary btn-lg" onClick={() => track('cta_click', { cta: 'book_stall', location: 'hero' })}>
-              Book a stall <Icon name="arrowRight" />
-            </Link>
+            {STALL_BOOKING_OPEN && (
+              <Link href="/book-a-stall" className="btn btn-primary btn-lg" onClick={() => track('cta_click', { cta: 'book_stall', location: 'hero' })}>
+                Book a stall <Icon name="arrowRight" />
+              </Link>
+            )}
             {TABLE_BOOKING.enabled ? (
-              <Link href="/book" className="btn btn-outline btn-lg" onClick={() => track('cta_click', { cta: 'book_table', location: 'hero' })}>
+              <Link href="/book" className={`btn ${STALL_BOOKING_OPEN ? 'btn-outline' : 'btn-primary'} btn-lg`} onClick={() => track('cta_click', { cta: 'book_table', location: 'hero' })}>
                 Book a table <Icon name="arrowRight" />
               </Link>
             ) : (
-              <Link href="/winter-carnival" className="btn btn-outline btn-lg" onClick={() => track('cta_click', { cta: 'explore_carnival', location: 'hero' })}>
+              <Link href="/winter-carnival" className={`btn ${STALL_BOOKING_OPEN ? 'btn-outline' : 'btn-primary'} btn-lg`} onClick={() => track('cta_click', { cta: 'explore_carnival', location: 'hero' })}>
                 Explore the carnival
               </Link>
             )}

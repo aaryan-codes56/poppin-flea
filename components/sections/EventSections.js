@@ -6,7 +6,7 @@ import SectionHeading from '../ui/SectionHeading';
 import ContactButtons from '../ui/ContactButtons';
 import { WINTER_CARNIVAL as E, EXPECTATIONS, venueText } from '@/lib/config/event';
 import VenueChip from '../ui/VenueChip';
-import { CONTACT } from '@/lib/config/site';
+import { CONTACT, STALL_BOOKING_OPEN } from '@/lib/config/site';
 import { ANNOUNCEMENT_TYPES } from '@/lib/config/crm';
 import { TiltBox } from '../ui/motion';
 import { TABLE_BOOKING, PAYMENT_REQUIRED } from '@/lib/config/tableBooking';
@@ -188,6 +188,7 @@ export function TableCta() {
 
 // ---------- Stall booking CTA ----------
 export function StallSpotlight() {
+  if (!STALL_BOOKING_OPEN) return null;
   const points = [
     'Stall pre-bookings are now open',
     'Limited stalls available',

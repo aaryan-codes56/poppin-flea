@@ -14,7 +14,7 @@ import { WhatToExpect, Announcements, TableCta } from '@/components/sections/Eve
 import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
-import { CONTACT } from '@/lib/config/site';
+import { CONTACT, STALL_BOOKING_OPEN } from '@/lib/config/site';
 import { FAQS } from '@/lib/data/faqs';
 import { eventSchema, faqSchema, graph } from '@/lib/schema';
 import { publishedAnnouncements } from '@/lib/server/announcements';
@@ -43,8 +43,8 @@ export default function WinterCarnival({ announcements, lineup }) {
     <Layout
       overlayNav
       seo={{
-        title: `${E.fullName} — Stalls open · 23–25 Dec, Patna`,
-        description: `${E.headline} 23–25 December 2026 at ${venueText()}. ${E.description} Book a stall: call ${CONTACT.phone}.`,
+        title: `${E.fullName} — ${STALL_BOOKING_OPEN ? 'Stalls open' : 'We’re live'} · 23–25 Dec, Patna`,
+        description: `${E.headline} 23–25 December 2026 at ${venueText()}. ${E.description} ${STALL_BOOKING_OPEN ? 'Book a stall' : 'Questions'}: call ${CONTACT.phone}.`,
         jsonLd: graph(eventSchema(), faqSchema(FAQS)),
       }}
     >
@@ -65,15 +65,17 @@ export default function WinterCarnival({ announcements, lineup }) {
           <p className={p.wcHeadline}>{E.headline}</p>
           <EventFacts />
           <div className="btn-row">
-            <Link href="/book-a-stall" className="btn btn-primary btn-lg">
-              Book a stall <Icon name="arrowRight" />
-            </Link>
+            {STALL_BOOKING_OPEN && (
+              <Link href="/book-a-stall" className="btn btn-primary btn-lg">
+                Book a stall <Icon name="arrowRight" />
+              </Link>
+            )}
             {TABLE_BOOKING.enabled ? (
-              <Link href="/book" className="btn btn-outline btn-lg">
+              <Link href="/book" className={`btn ${STALL_BOOKING_OPEN ? 'btn-outline' : 'btn-primary'} btn-lg`}>
                 Book a table <Icon name="arrowRight" />
               </Link>
             ) : (
-              <a href="#details" className="btn btn-outline btn-lg">
+              <a href="#details" className={`btn ${STALL_BOOKING_OPEN ? 'btn-outline' : 'btn-primary'} btn-lg`}>
                 Event details
               </a>
             )}
@@ -152,7 +154,7 @@ export default function WinterCarnival({ announcements, lineup }) {
               </div>
               <div>
                 <dt>Stalls</dt>
-                <dd>Pre-bookings open · limited</dd>
+                <dd>{STALL_BOOKING_OPEN ? 'Pre-bookings open · limited' : 'Bookings closed · the carnival is live'}</dd>
               </div>
             </dl>
           </Reveal>
@@ -187,59 +189,61 @@ export default function WinterCarnival({ announcements, lineup }) {
         </div>
       </section>
 
-      {/* Stall booking info */}
-      <section className="section bg-forest tone-dark" aria-labelledby="stall-info" id="stalls">
-        <div className={`container ${p.twoCol}`}>
-          <div>
-            <SectionHeading
-              id="stall-info"
-              eyebrow="Stall booking"
-              title={
-                <>
-                  Stall pre-bookings are <span className="display-italic">now open!</span>
-                </>
-              }
-              intro="Limited stalls available. Send an enquiry, call or WhatsApp to reserve your spot. Every application is reviewed and confirmed directly by the Poppin team."
-            />
-            <Reveal>
-              <ContactButtons size="lg" location="carnival_stalls" />
-            </Reveal>
-            <Reveal as="ol" className={p.steps}>
-              <li>
-                <span>
-                  <strong>Enquire</strong>: online form, call or WhatsApp {CONTACT.phone}.
-                </span>
-              </li>
-              <li>
-                <span>
-                  <strong>Hear back</strong>: the team contacts you with availability and stall details.
-                </span>
-              </li>
-              <li>
-                <span>
-                  <strong>Confirm</strong>: your stall is booked once the Poppin team confirms it with you.
-                </span>
-              </li>
+      {/* Stall booking info (only while stall bookings are open) */}
+      {STALL_BOOKING_OPEN && (
+        <section className="section bg-forest tone-dark" aria-labelledby="stall-info" id="stalls">
+          <div className={`container ${p.twoCol}`}>
+            <div>
+              <SectionHeading
+                id="stall-info"
+                eyebrow="Stall booking"
+                title={
+                  <>
+                    Stall pre-bookings are <span className="display-italic">now open!</span>
+                  </>
+                }
+                intro="Limited stalls available. Send an enquiry, call or WhatsApp to reserve your spot. Every application is reviewed and confirmed directly by the Poppin team."
+              />
+              <Reveal>
+                <ContactButtons size="lg" location="carnival_stalls" />
+              </Reveal>
+              <Reveal as="ol" className={p.steps}>
+                <li>
+                  <span>
+                    <strong>Enquire</strong>: online form, call or WhatsApp {CONTACT.phone}.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Hear back</strong>: the team contacts you with availability and stall details.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Confirm</strong>: your stall is booked once the Poppin team confirms it with you.
+                  </span>
+                </li>
+              </Reveal>
+            </div>
+            <Reveal className={p.infoTable} delay={100}>
+              <table>
+                <caption className="visually-hidden">Stall booking details</caption>
+                <tbody>
+                  {stallInfo.map(([k, v]) => (
+                    <tr key={k}>
+                      <th scope="row">{k}</th>
+                      <td className={v === PENDING ? p.pending : ''}>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className={p.tableNote}>
+                Pricing, sizes and inclusions are being finalised and will be published here once confirmed.
+              </p>
             </Reveal>
           </div>
-          <Reveal className={p.infoTable} delay={100}>
-            <table>
-              <caption className="visually-hidden">Stall booking details</caption>
-              <tbody>
-                {stallInfo.map(([k, v]) => (
-                  <tr key={k}>
-                    <th scope="row">{k}</th>
-                    <td className={v === PENDING ? p.pending : ''}>{v}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className={p.tableNote}>
-              Pricing, sizes and inclusions are being finalised and will be published here once confirmed.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section bg-cream-deep" aria-labelledby="wc-faq" id="faq">
         <div className="container-narrow">
@@ -255,10 +259,10 @@ export default function WinterCarnival({ announcements, lineup }) {
             eyebrow="Contact the organisers"
             title={
               <>
-                Reserve your spot: <a href={`tel:${CONTACT.phoneE164}`} className={p.bigPhone}>{CONTACT.phone}</a>
+                {STALL_BOOKING_OPEN ? 'Reserve your spot' : 'Questions? Call'}: <a href={`tel:${CONTACT.phoneE164}`} className={p.bigPhone}>{CONTACT.phone}</a>
               </>
             }
-            intro={`Call or WhatsApp for stall bookings, or DM ${CONTACT.instagramHandle} on Instagram.`}
+            intro={STALL_BOOKING_OPEN ? `Call or WhatsApp for stall bookings, or DM ${CONTACT.instagramHandle} on Instagram.` : `Call or WhatsApp the organisers, or DM ${CONTACT.instagramHandle} on Instagram.`}
           />
           <ContactButtons location="carnival_contact" />
         </div>

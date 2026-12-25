@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Icon from './Icon';
-import { CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
+import { CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink } from '@/lib/config/site';
 import { track } from '@/lib/analytics';
 
 // Reserve / Call / WhatsApp trio used wherever stall booking is promoted.
@@ -8,7 +8,7 @@ export default function ContactButtons({ reserve = true, reserveLabel = 'Reserve
   const sz = size === 'lg' ? 'btn-lg' : size === 'sm' ? 'btn-sm' : '';
   return (
     <div className="btn-row">
-      {reserve && (
+      {reserve && STALL_BOOKING_OPEN && (
         <Link href="/book-a-stall" className={`btn btn-primary ${sz}`} onClick={() => track('cta_click', { cta: 'reserve_stall', location })}>
           {reserveLabel}
           <Icon name="arrowRight" />
@@ -19,7 +19,7 @@ export default function ContactButtons({ reserve = true, reserveLabel = 'Reserve
         Call {CONTACT.phone}
       </a>
       <a
-        href={whatsappLink(WHATSAPP_MESSAGES.stall)}
+        href={whatsappLink(STALL_BOOKING_OPEN ? WHATSAPP_MESSAGES.stall : WHATSAPP_MESSAGES.general)}
         target="_blank"
         rel="noopener noreferrer"
         className={`btn btn-whatsapp ${sz}`}

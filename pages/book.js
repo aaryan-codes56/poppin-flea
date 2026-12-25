@@ -395,6 +395,6 @@ export default function Book() {
 
 // While table bookings are switched off, send visitors to the stall enquiry page.
 export function getServerSideProps() {
-  if (!TABLE_BOOKING.enabled) return { redirect: { destination: '/book-a-stall', permanent: false } };
+  if (!TABLE_BOOKING.enabled) return { redirect: { destination: '/winter-carnival', permanent: false } };
   return { props: {} };
 }

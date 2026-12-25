@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import Icon from '../ui/Icon';
-import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
+import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink } from '@/lib/config/site';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import { track } from '@/lib/analytics';
@@ -104,7 +104,7 @@ export default function Navbar({ overlay = false }) {
           {TABLE_BOOKING.enabled && (
             <Link
               href="/book"
-              className={`btn btn-outline btn-sm ${styles.navCta} ${styles.navCtaAlt}`}
+              className={`btn ${STALL_BOOKING_OPEN ? 'btn-outline' : 'btn-primary'} btn-sm ${styles.navCta} ${STALL_BOOKING_OPEN ? styles.navCtaAlt : ''}`}
               aria-label="Book a table"
               onClick={() => track('cta_click', { cta: 'book_table', location: 'nav' })}
             >
@@ -112,15 +112,17 @@ export default function Navbar({ overlay = false }) {
               <span className={styles.ctaShort} aria-hidden="true">Table</span>
             </Link>
           )}
-          <Link
-            href="/book-a-stall"
-            className={`btn btn-primary btn-sm ${styles.navCta}`}
-            aria-label="Book a stall"
-            onClick={() => track('cta_click', { cta: 'book_stall', location: 'nav' })}
-          >
-            <span className={styles.ctaLong}>Book a stall</span>
-            <span className={styles.ctaShort} aria-hidden="true">Stall</span>
-          </Link>
+          {STALL_BOOKING_OPEN && (
+            <Link
+              href="/book-a-stall"
+              className={`btn btn-primary btn-sm ${styles.navCta}`}
+              aria-label="Book a stall"
+              onClick={() => track('cta_click', { cta: 'book_stall', location: 'nav' })}
+            >
+              <span className={styles.ctaLong}>Book a stall</span>
+              <span className={styles.ctaShort} aria-hidden="true">Stall</span>
+            </Link>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -156,11 +158,13 @@ export default function Navbar({ overlay = false }) {
             {E.fullName} · {E.dateLabel} · {E.locationLabel}
           </p>
           <div className={styles.mobileCtas}>
-            <Link href="/book-a-stall" className="btn btn-primary btn-lg">
-              Book a stall <Icon name="arrowRight" />
-            </Link>
+            {STALL_BOOKING_OPEN && (
+              <Link href="/book-a-stall" className="btn btn-primary btn-lg">
+                Book a stall <Icon name="arrowRight" />
+              </Link>
+            )}
             {TABLE_BOOKING.enabled && (
-              <Link href="/book" className="btn btn-outline btn-lg">
+              <Link href="/book" className={`btn ${STALL_BOOKING_OPEN ? 'btn-outline' : 'btn-primary'} btn-lg`}>
                 Book a table <Icon name="arrowRight" />
               </Link>
             )}

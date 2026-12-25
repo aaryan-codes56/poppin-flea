@@ -7,7 +7,7 @@ import SectionHeading from '../ui/SectionHeading';
 import { publishedBrands, brandCategories, MIN_BRANDS_FOR_FILTERS } from '@/lib/data/brands';
 import { publishedPartners, PARTNER_TIERS } from '@/lib/data/partners';
 import { PAST_EVENTS } from '@/lib/data/events';
-import { CONTACT } from '@/lib/config/site';
+import { CONTACT, STALL_BOOKING_OPEN } from '@/lib/config/site';
 import { INSTAGRAM_POSTS, postsFor } from '@/lib/data/instagram';
 import InstagramCarousel from '../ui/InstagramCarousel';
 import { TiltBox, CountUp } from '../ui/motion';
@@ -123,13 +123,15 @@ export function BrandWall({ limit, showFilters = true, heading = true, tone = 'c
           {list.map((b, i) => (
             <BrandCard key={b.slug} brand={b} index={i} />
           ))}
-          <Reveal as="li" className={`${s.brandCard} ${s.brandJoin}`} delay={list.length * 70}>
-            <p className="eyebrow">Your brand here</p>
-            <h3 className={s.brandName}>Want a stall at the next Poppin?</h3>
-            <Link href="/book-a-stall" className="btn btn-burgundy btn-sm">
-              Enquire for a stall <Icon name="arrowRight" />
-            </Link>
-          </Reveal>
+          {STALL_BOOKING_OPEN && (
+            <Reveal as="li" className={`${s.brandCard} ${s.brandJoin}`} delay={list.length * 70}>
+              <p className="eyebrow">Your brand here</p>
+              <h3 className={s.brandName}>Want a stall at the next Poppin?</h3>
+              <Link href="/book-a-stall" className="btn btn-burgundy btn-sm">
+                Enquire for a stall <Icon name="arrowRight" />
+              </Link>
+            </Reveal>
+          )}
         </ul>
       </div>
     </section>
@@ -155,12 +157,14 @@ export function StatsStrip() {
             <span className={s.statSub}>{x.sub}</span>
           </Reveal>
         ))}
-        <Reveal delay={280} className={`${s.statItem} ${s.statCta}`}>
-          <span className={s.statLabel}>Limited stalls</span>
-          <Link href="/book-a-stall" className="btn btn-primary btn-sm">
-            Reserve yours <Icon name="arrowRight" />
-          </Link>
-        </Reveal>
+        {STALL_BOOKING_OPEN && (
+          <Reveal delay={280} className={`${s.statItem} ${s.statCta}`}>
+            <span className={s.statLabel}>Limited stalls</span>
+            <Link href="/book-a-stall" className="btn btn-primary btn-sm">
+              Reserve yours <Icon name="arrowRight" />
+            </Link>
+          </Reveal>
+        )}
       </div>
     </section>
   );

@@ -5,6 +5,7 @@ import { clean, isEmail, normalisePhone, normaliseInstagram, oneOf, body, LIMITS
 import { enquiryRef } from '@/lib/server/tokens';
 import { sendMail, vendorConfirmationEmail, vendorOrganiserEmail, organiserEmail } from '@/lib/server/mailer';
 import { VENDOR_CATEGORIES, STALL_PREFERENCES, WINTER_CARNIVAL } from '@/lib/config/event';
+import { STALL_BOOKING_OPEN } from '@/lib/config/site';
 
 export function validateEnquiry(input) {
   const errors = {};
@@ -50,7 +51,9 @@ const inFlight = new Set();
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
-  if (!WINTER_CARNIVAL.stalls.preBookingOpen) return res.status(403).json({ message: 'Stall enquiries are closed.' });
+  if (!STALL_BOOKING_OPEN || !WINTER_CARNIVAL.stalls.preBookingOpen) {
+    return res.status(403).json({ message: 'Stall bookings are closed: the Winter Carnival is live. WhatsApp us about stalls at the next Poppin.' });
+  }
 
   const input = body(req);
   // Honeypot: real visitors never see or fill this field.

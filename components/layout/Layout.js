@@ -6,7 +6,7 @@ import Footer from './Footer';
 import Seo from './Seo';
 import Icon from '../ui/Icon';
 import { ScrollProgress } from '../ui/motion';
-import { CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
+import { CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink } from '@/lib/config/site';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import { captureSource, track } from '@/lib/analytics';
 import styles from './layout.module.css';
@@ -52,16 +52,18 @@ function MobileCta() {
   }, [show]);
   return (
     <div className={`${styles.mobileCta} ${show ? styles.mobileCtaShow : ''}`} aria-hidden={!show}>
-      <Link href="/book-a-stall" className={`btn btn-primary ${styles.mobileCtaMain}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_stall', location: 'sticky' })}>
-        <Icon name="store" /> {TABLE_BOOKING.enabled ? 'Stall' : 'Book a stall'}
-      </Link>
+      {STALL_BOOKING_OPEN && (
+        <Link href="/book-a-stall" className={`btn btn-primary ${styles.mobileCtaMain}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_stall', location: 'sticky' })}>
+          <Icon name="store" /> {TABLE_BOOKING.enabled ? 'Stall' : 'Book a stall'}
+        </Link>
+      )}
       {TABLE_BOOKING.enabled && (
-        <Link href="/book" className={`btn ${styles.mobileCtaMain} ${styles.mobileCtaTable}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_table', location: 'sticky' })}>
-          <Icon name="ticket" /> Table
+        <Link href="/book" className={`btn ${styles.mobileCtaMain} ${STALL_BOOKING_OPEN ? styles.mobileCtaTable : 'btn-primary'}`} tabIndex={show ? 0 : -1} onClick={() => track('cta_click', { cta: 'book_table', location: 'sticky' })}>
+          <Icon name="ticket" /> {STALL_BOOKING_OPEN ? 'Table' : 'Book a table'}
         </Link>
       )}
       <a
-        href={whatsappLink(WHATSAPP_MESSAGES.stall)}
+        href={whatsappLink(STALL_BOOKING_OPEN ? WHATSAPP_MESSAGES.stall : WHATSAPP_MESSAGES.general)}
         target="_blank"
         rel="noopener noreferrer"
         className={`btn btn-whatsapp ${styles.mobileCtaIcon}`}

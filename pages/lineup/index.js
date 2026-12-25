@@ -5,6 +5,7 @@ import Icon from '@/components/ui/Icon';
 import { LineupCard } from '@/components/sections/Lineup';
 import { TableCta } from '@/components/sections/EventSections';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import { STALL_BOOKING_OPEN } from '@/lib/config/site';
 import { liveLineup } from '@/lib/server/brandKits';
 import s from '@/components/sections/lineup.module.css';
 
@@ -40,9 +41,11 @@ export default function Lineup({ brands }) {
                 We’re confirming this year’s brands now. Follow us on Instagram or check back closer to the carnival.
               </p>
               <div className={s.actions} style={{ justifyContent: 'center' }}>
-                <Link href="/book-a-stall" className="btn btn-primary">
-                  Book a stall <Icon name="arrowRight" />
-                </Link>
+                {STALL_BOOKING_OPEN && (
+                  <Link href="/book-a-stall" className="btn btn-primary">
+                    Book a stall <Icon name="arrowRight" />
+                  </Link>
+                )}
                 <Link href="/brands" className="btn btn-outline">
                   Past brands
                 </Link>

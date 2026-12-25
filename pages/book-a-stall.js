@@ -6,11 +6,50 @@ import Icon from '@/components/ui/Icon';
 import Countdown from '@/components/ui/Countdown';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
-import { CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
+import { CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink } from '@/lib/config/site';
 import { track } from '@/lib/analytics';
 import p from '@/styles/pages.module.css';
 
+// Shown instead of the form once stall bookings close (STALL_BOOKING_OPEN).
+function StallsClosed() {
+  return (
+    <Layout stickyCta={false} seo={{ title: `Stall bookings closed — ${E.fullName}`, description: `Stall bookings for ${E.fullName} are closed. The carnival is live at ${E.venue.name}, Patna.`, noindex: true }}>
+      <PageHeader
+        eyebrow={`${E.fullName} · We’re live`}
+        title={
+          <>
+            Stall bookings are <span className="display-italic">closed.</span>
+          </>
+        }
+        intro={`The Winter Carnival is live at ${E.venue.name}, ${E.timings}. Thank you to every brand that applied! Want a stall at the next Poppin? Message us and we’ll let you know when bookings open.`}
+      />
+      <section className="section bg-cream">
+        <div className="container" style={{ display: 'grid', justifyItems: 'center', gap: '1rem', textAlign: 'center' }}>
+          <div className="btn-row" style={{ justifyContent: 'center' }}>
+            <a
+              href={whatsappLink('Hi Poppin! I’d like a stall at the next Poppin event.\n\nBrand name:\nCategory:\nInstagram:')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp btn-lg"
+              onClick={() => track('contact_click', { method: 'whatsapp', location: 'stalls_closed' })}
+            >
+              <Icon name="whatsapp" /> WhatsApp us
+            </a>
+            <Link href="/lineup" className="btn btn-outline btn-lg">
+              Meet this year’s brands <Icon name="arrowRight" />
+            </Link>
+          </div>
+          <p className="muted">
+            Or call {CONTACT.phoneDisplay} · Instagram {CONTACT.instagramHandle}
+          </p>
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
 export default function BookAStall() {
+  if (!STALL_BOOKING_OPEN) return <StallsClosed />;
   return (
     <Layout
       stickyCta={false}

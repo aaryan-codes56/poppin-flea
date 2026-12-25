@@ -5,7 +5,7 @@ import Reveal from '@/components/ui/Reveal';
 import Icon from '@/components/ui/Icon';
 import Faq from '@/components/ui/Faq';
 import SectionHeading from '@/components/ui/SectionHeading';
-import { CONTACT, WHATSAPP_MESSAGES, whatsappLink } from '@/lib/config/site';
+import { CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink } from '@/lib/config/site';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
 import { FAQS } from '@/lib/data/faqs';
@@ -83,9 +83,15 @@ export default function Contact() {
                 {E.dateLabelLong} · {E.locationLabel} · <VenueChip location="contact" />
               </p>
             </div>
-            <Link href="/book-a-stall" className="btn btn-burgundy">
-              Stall enquiry form <Icon name="arrowRight" />
-            </Link>
+            {STALL_BOOKING_OPEN ? (
+              <Link href="/book-a-stall" className="btn btn-burgundy">
+                Stall enquiry form <Icon name="arrowRight" />
+              </Link>
+            ) : (
+              <Link href="/winter-carnival" className="btn btn-burgundy">
+                Event details <Icon name="arrowRight" />
+              </Link>
+            )}
           </Reveal>
         </div>
       </section>

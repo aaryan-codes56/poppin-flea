@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Icon from '../ui/Icon';
 import StringLights from '../ui/StringLights';
-import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, whatsappLink, SITE } from '@/lib/config/site';
+import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink, SITE } from '@/lib/config/site';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import VenueChip from '../ui/VenueChip';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
@@ -15,15 +15,31 @@ export default function Footer() {
       <StringLights count={26} className={styles.footerLights} />
       <div className="container">
         <div className={styles.footerCta}>
-          <div>
-            <p className="eyebrow">Stall pre-bookings open</p>
-            <h2 className={styles.footerCtaTitle}>
-              Bring your brand to the <span className="display-italic">Winter Carnival.</span>
-            </h2>
-          </div>
-          <Link href="/book-a-stall" className="btn btn-primary btn-lg">
-            Enquire for a stall <Icon name="arrowRight" />
-          </Link>
+          {STALL_BOOKING_OPEN ? (
+            <>
+              <div>
+                <p className="eyebrow">Stall pre-bookings open</p>
+                <h2 className={styles.footerCtaTitle}>
+                  Bring your brand to the <span className="display-italic">Winter Carnival.</span>
+                </h2>
+              </div>
+              <Link href="/book-a-stall" className="btn btn-primary btn-lg">
+                Enquire for a stall <Icon name="arrowRight" />
+              </Link>
+            </>
+          ) : (
+            <>
+              <div>
+                <p className="eyebrow">We’re live · {E.venue.name}, 4 PM onwards</p>
+                <h2 className={styles.footerCtaTitle}>
+                  See you at the <span className="display-italic">Winter Carnival.</span>
+                </h2>
+              </div>
+              <a href={E.venue.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                Get directions <Icon name="arrowUpRight" />
+              </a>
+            </>
+          )}
         </div>
 
         <div className={styles.footerGrid}>
@@ -69,11 +85,13 @@ export default function Footer() {
                   2026 line-up
                 </Link>
               </li>
-              <li>
-                <Link href="/book-a-stall" className={styles.footerLink}>
-                  Stall enquiry
-                </Link>
-              </li>
+              {STALL_BOOKING_OPEN && (
+                <li>
+                  <Link href="/book-a-stall" className={styles.footerLink}>
+                    Stall enquiry
+                  </Link>
+                </li>
+              )}
               {TABLE_BOOKING.enabled && (
                 <li>
                   <Link href="/book" className={styles.footerLink}>

@@ -8,12 +8,12 @@ import Faq from '@/components/ui/Faq';
 import { GALLERY } from '@/lib/data/gallery';
 import { FAQS } from '@/lib/data/faqs';
 import { WINTER_CARNIVAL as E, venueText } from '@/lib/config/event';
+import { STALL_BOOKING_OPEN } from '@/lib/config/site';
 import { eventSchema, organizationSchema, faqSchema, graph } from '@/lib/schema';
 import { publishedAnnouncements } from '@/lib/server/announcements';
 import { liveLineup } from '@/lib/server/brandKits';
 import { LineupSection } from '@/components/sections/Lineup';
 import { CarnivalPartners } from '@/components/sections/CarnivalPartners';
-import { WorkshopsSpotlight } from '@/components/sections/Workshops';
 
 export default function Home({ announcements, lineup }) {
   const homeFaqs = FAQS.slice(0, 10);
@@ -22,7 +22,7 @@ export default function Home({ announcements, lineup }) {
       overlayNav
       seo={{
         title: `${E.fullName} — 23–25 December, Patna`,
-        description: `${E.description} 23–25 December at ${venueText()}. Stall pre-bookings are open — limited stalls.`,
+        description: `${E.description} 23–25 December at ${venueText()}. ${STALL_BOOKING_OPEN ? 'Stall pre-bookings are open — limited stalls.' : 'We’re live at the carnival, 4 PM onwards.'}`,
         jsonLd: graph(organizationSchema(), eventSchema(), faqSchema(homeFaqs)),
         path: '/',
       }}
@@ -35,7 +35,6 @@ export default function Home({ announcements, lineup }) {
       <CarnivalAbout />
       <TableCta />
       <StallSpotlight />
-      <WorkshopsSpotlight tone="light" />
       <LineupSection brands={lineup} tone="white" limit={8} />
       <CarnivalPartners />
       <PartnerWall compact />
