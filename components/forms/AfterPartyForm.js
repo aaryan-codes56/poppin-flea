@@ -6,13 +6,14 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Icon from '../ui/Icon';
 import { track } from '@/lib/analytics';
+import { compressImage, imgUrl } from '@/lib/images';
 import { AFTER_PARTY, AFTER_PARTY_PAYMENT, nightOpen, partyContactsText, partyWhatsApp, pricePerPerson } from '@/lib/config/afterParty';
 import f from './forms.module.css';
 import w from './workshopform.module.css';
 import o from './onspot.module.css';
 
 const KEY = 'pp_after_party';
-const EMPTY = { night: '', name: '', phone: '', email: '', people: 1, attendees: '', utr: '', paidConfirm: false, website: '' };
+const EMPTY = { night: '', name: '', phone: '', email: '', people: 1, attendees: '', utr: '', paidConfirm: false, screenshot: '', uploadId: '', uploadToken: '', website: '' };
 const SAVE_HOURS = 6;
 const CHECK = 'Please check the highlighted parts.';
 const PHONE_RE = /^[6-9]\d{9}$/;
@@ -65,6 +66,7 @@ export default function AfterPartyForm({ selected, onSelect }) {
   const [result, setResult] = useState(null);
   const [restored, setRestored] = useState(false);
   const [platform, setPlatform] = useState('');
+  const [uploading, setUploading] = useState(false);
   const topRef = useRef(null);
 
   const price = pricePerPerson();
@@ -133,10 +135,41 @@ export default function AfterPartyForm({ selected, onSelect }) {
     scrollTop();
   }
 
+  // Payment screenshot: resized in the browser, uploaded straight away, and
+  // kept in the saved progress so leaving for the UPI app loses nothing.
+  async function attachScreenshot(file) {
+    if (!file) return;
+    setUploading(true);
+    setErrors((e) => ({ ...e, screenshot: undefined }));
+    try {
+      const prepared = await compressImage(file, { maxSize: 1800 });
+      const fd = new FormData();
+      if (values.uploadId) {
+        fd.append('uploadId', values.uploadId);
+        fd.append('t', values.uploadToken);
+      }
+      fd.append('file', prepared);
+      const res = await fetch('/api/after-party/upload', { method: 'POST', body: fd });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.message || 'Upload failed. Please try again.');
+      setValues((v) => ({ ...v, screenshot: json.url, uploadId: json.uploadId, uploadToken: json.t }));
+      track('party_screenshot', { night: values.night });
+    } catch (err) {
+      setErrors((e) => ({ ...e, screenshot: err.message }));
+    } finally {
+      setUploading(false);
+    }
+  }
+
   async function submit(e) {
     e.preventDefault();
+    if (uploading) {
+      setMessage('Please wait for your screenshot to finish uploading.');
+      return;
+    }
     const errs = {};
     if (!/^[A-Z0-9]{8,35}$/.test(cleanUtr(values.utr))) errs.utr = 'Please enter the UPI transaction ID (UTR) from your payment app: usually 12 digits.';
+    if (!values.screenshot) errs.screenshot = 'Please attach a screenshot of your payment.';
     if (!values.paidConfirm) errs.paidConfirm = 'Please confirm you have made the payment.';
     setErrors(errs);
     if (Object.keys(errs).length) {
@@ -167,7 +200,7 @@ export default function AfterPartyForm({ selected, onSelect }) {
       if (!res.ok) {
         const errs2 = json.errors || {};
         setErrors(errs2);
-        if (Object.keys(errs2).some((k) => !['utr', 'paidConfirm'].includes(k))) setStep('details');
+        if (Object.keys(errs2).some((k) => !['utr', 'paidConfirm', 'screenshot'].includes(k))) setStep('details');
         throw new Error(json.message || 'Something went wrong. Please try again.');
       }
       setResult({ ref: json.ref, amount: json.amount, emailSent: json.emailSent });
@@ -477,6 +510,43 @@ export default function AfterPartyForm({ selected, onSelect }) {
             <Err name="utr" />
           </div>
 
+          <div className={`${f.field} ${errors.screenshot ? f.hasError : ''}`}>
+            <span className={f.label} id="ap-shot-label">
+              Payment screenshot <span className={f.req}>*</span>
+            </span>
+            {values.screenshot ? (
+              <div className={o.shot}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={imgUrl(values.screenshot, 300)} alt="Your payment screenshot" className={o.shotImg} />
+                <div className={o.shotInfo}>
+                  <span className={o.shotOk}>
+                    <Icon name="check" size={16} /> Screenshot attached
+                  </span>
+                  <label className={`btn btn-outline btn-sm ${o.shotReplace}`}>
+                    <input type="file" accept="image/*" className="visually-hidden" disabled={uploading} onChange={(e) => attachScreenshot(e.target.files?.[0])} />
+                    {uploading ? 'Uploading…' : 'Replace'}
+                  </label>
+                </div>
+              </div>
+            ) : (
+              <label className={`${o.shotDrop} ${uploading ? o.shotBusy : ''}`} aria-labelledby="ap-shot-label">
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="visually-hidden"
+                  disabled={uploading}
+                  aria-invalid={errors.screenshot ? 'true' : undefined}
+                  aria-describedby={errors.screenshot ? 'ap-screenshot-error' : undefined}
+                  onChange={(e) => attachScreenshot(e.target.files?.[0])}
+                />
+                <Icon name="image" size={22} />
+                <span>{uploading ? 'Uploading…' : 'Attach screenshot'}</span>
+              </label>
+            )}
+            <p className={f.hint}>A screenshot of the successful payment in your UPI app, showing the amount and transaction ID.</p>
+            <Err name="screenshot" />
+          </div>
+
           <label className={`${f.check} ${errors.paidConfirm ? f.hasError : ''}`}>
             <input type="checkbox" name="paidConfirm" checked={values.paidConfirm} onChange={onChange} {...aria('paidConfirm')} />
             <span>
@@ -489,8 +559,8 @@ export default function AfterPartyForm({ selected, onSelect }) {
             <button type="button" className="btn btn-outline" onClick={() => { setStep('details'); setMessage(''); scrollTop(); }}>
               Back
             </button>
-            <button className="btn btn-burgundy btn-lg" disabled={submitting}>
-              {submitting ? 'Submitting…' : 'Submit booking'}
+            <button className="btn btn-burgundy btn-lg" disabled={submitting || uploading}>
+              {submitting ? 'Submitting…' : uploading ? 'Uploading…' : 'Submit booking'}
             </button>
           </div>
         </form>

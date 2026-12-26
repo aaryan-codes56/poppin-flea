@@ -4,7 +4,8 @@
 import { store } from '@/lib/server/store';
 import { rateLimit, clientIp } from '@/lib/server/rateLimit';
 import { clean, isEmail, normalisePhone, body, LIMITS } from '@/lib/server/validate';
-import { afterPartyRef } from '@/lib/server/tokens';
+import { afterPartyRef, verifyPartyUploadToken } from '@/lib/server/tokens';
+import { isPartyScreenshotUrl } from '@/lib/server/media';
 import { sendMail, organiserEmail, afterPartyReceivedEmail, afterPartyOrganiserEmail } from '@/lib/server/mailer';
 import { AFTER_PARTY, PARTY_STATUS, nightBySlug, nightOpen, pricePerPerson } from '@/lib/config/afterParty';
 import { REG_STATUS } from '@/lib/config/workshops';
@@ -33,6 +34,11 @@ export function validateBooking(input) {
   if (v.people === 1 && !v.attendees) v.attendees = v.name;
   if (!v.utr) errors.utr = 'Please enter the UPI transaction ID (UTR) from your payment app: usually 12 digits.';
   if (!v.paidConfirm) errors.paidConfirm = 'Please confirm you have made the payment.';
+  // Payment screenshot (required), uploaded earlier under a signed upload id.
+  const uploadId = String(input.uploadId || '');
+  const shot = String(input.screenshot || '');
+  v.screenshot = shot && verifyPartyUploadToken(uploadId, String(input.uploadToken || '')) && isPartyScreenshotUrl(shot, uploadId) ? shot : '';
+  if (!v.screenshot) errors.screenshot = 'Please attach a screenshot of your payment.';
   return { night, values: v, errors };
 }
 
@@ -103,6 +109,7 @@ export default async function handler(req, res) {
       updatedBy: '',
       nightSlug: night.slug,
       source: sourceFrom(input),
+      screenshot: values.screenshot,
     };
     await store.insert('afterPartyBookings', booking);
 

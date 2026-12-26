@@ -7,7 +7,7 @@ const CSV_COLUMNS = [
   ['ref', 'Reference'], ['createdAt', 'Booked at (UTC)'], ['night', 'Night'], ['nightDate', 'Date'],
   ['name', 'Name'], ['phone', 'Phone'], ['email', 'Email'], ['people', 'People'], ['attendees', 'Attendees'],
   ['pricePerPerson', 'Price per person (₹)'], ['amount', 'Amount (₹)'], ['utr', 'UPI transaction ID'],
-  ['status', 'Status'], ['notes', 'Notes'], ['source', 'Source'],
+  ['screenshot', 'Payment screenshot'], ['status', 'Status'], ['notes', 'Notes'], ['source', 'Source'],
 ].map(([key, label]) => ({ key, label }));
 
 async function handler(req, res) {

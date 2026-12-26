@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '../ui/Icon';
 import { api, fmtDate } from './api';
+import { imgUrl } from '@/lib/images';
 import { AFTER_PARTY, AFTER_PARTY_PAYMENT, PARTY_STATUS, PARTY_STATUSES, nightBySlug } from '@/lib/config/afterParty';
 import a from './admin.module.css';
 
@@ -128,6 +129,20 @@ function Drawer({ booking: b, dupes, onClose, onChanged }) {
             <div>
               <dt>UPI transaction ID</dt>
               <dd className={a.mono}>{b.utr}</dd>
+            </div>
+            <div>
+              <dt>Screenshot</dt>
+              <dd>
+                {b.screenshot ? (
+                  <a href={b.screenshot} target="_blank" rel="noopener noreferrer" title="Open the payment screenshot full size">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={imgUrl(b.screenshot, 480)} alt={`Payment screenshot for ${b.ref}`} style={{ display: 'block', width: 160, maxHeight: 280, objectFit: 'contain', borderRadius: 8, border: '1px solid rgba(0,0,0,0.12)', background: '#fff' }} />
+                    <span className="link" style={{ fontSize: '0.85rem' }}>Open full size ↗</span>
+                  </a>
+                ) : (
+                  <span className={a.muted}>None (booked before screenshots were added)</span>
+                )}
+              </dd>
             </div>
           </dl>
           <p className={a.muted}>
@@ -332,6 +347,7 @@ export default function AfterPartyPanel() {
                     </td>
                     <td data-label="UTR" className={a.mono}>
                       {r.utr}
+                      {r.screenshot && <div className={a.muted}>📎 Screenshot</div>}
                       {dup && <div className={a.warn} style={{ margin: 0, padding: '0.1rem 0.4rem' }}>Used twice</div>}
                     </td>
                     <td data-label="Status">
