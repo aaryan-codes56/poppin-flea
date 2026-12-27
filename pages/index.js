@@ -7,7 +7,7 @@ import Gallery from '@/components/ui/Gallery';
 import Faq from '@/components/ui/Faq';
 import { GALLERY } from '@/lib/data/gallery';
 import { FAQS } from '@/lib/data/faqs';
-import { WINTER_CARNIVAL as E, venueText } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E, venueText, eventEnded } from '@/lib/config/event';
 import { STALL_BOOKING_OPEN } from '@/lib/config/site';
 import { eventSchema, organizationSchema, faqSchema, graph } from '@/lib/schema';
 import { publishedAnnouncements } from '@/lib/server/announcements';
@@ -23,7 +23,9 @@ export default function Home({ announcements, lineup }) {
       overlayNav
       seo={{
         title: `${E.fullName} — 23–25 December, Patna`,
-        description: `${E.description} 23–25 December at ${venueText()}. ${STALL_BOOKING_OPEN ? 'Stall pre-bookings are open — limited stalls.' : 'We’re live at the carnival, 4 PM onwards.'}`,
+        description: eventEnded()
+          ? `That’s a wrap on ${E.fullName}: 23–25 December at ${venueText()}. Thank you, Patna! Follow @poppinflea for what’s next.`
+          : `${E.description} 23–25 December at ${venueText()}. ${STALL_BOOKING_OPEN ? 'Stall pre-bookings are open — limited stalls.' : 'We’re live at the carnival, 4 PM onwards.'}`,
         jsonLd: graph(organizationSchema(), eventSchema(), faqSchema(homeFaqs)),
         path: '/',
       }}

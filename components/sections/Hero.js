@@ -5,15 +5,15 @@ import Image from 'next/image';
 import Icon from '../ui/Icon';
 import Countdown from '../ui/Countdown';
 import StringLights from '../ui/StringLights';
-import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E, eventEnded } from '@/lib/config/event';
 import VenueChip from '../ui/VenueChip';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
-import { STALL_BOOKING_OPEN } from '@/lib/config/site';
+import { STALL_BOOKING_OPEN, CONTACT } from '@/lib/config/site';
 import { track } from '@/lib/analytics';
 import { Snow, SplitWords, useParallax } from '../ui/motion';
 import s from './sections.module.css';
 
-export function EventFacts({ tone = 'dark' }) {
+export function EventFacts({ tone = 'dark', past = false }) {
   return (
     <ul className={`${s.facts} ${tone === 'light' ? s.factsLight : ''}`}>
       <li>
@@ -22,7 +22,7 @@ export function EventFacts({ tone = 'dark' }) {
           <strong>{E.dateLabel}</strong>
         </span>
       </li>
-      {E.timings && (
+      {E.timings && !past && (
         <li>
           <Icon name="clock" size={20} />
           <span>
@@ -63,6 +63,14 @@ export function Stamp({ text = 'Christmas & New Year week · Patna · 2026 · ' 
 
 export default function Hero() {
   const visual = useParallax();
+  const ended = eventEnded();
+  const partyOpen = AFTER_PARTY.bookingOpen && AFTER_PARTY.nights.some((n) => nightOpen(n));
+  const partyBtn = partyOpen && (
+    <Link href="/after-party" className={`btn btn-lg ${s.heroParty} ${s.heroIn}`} style={{ '--d': '370ms' }} onClick={() => track('cta_click', { cta: 'after_party', location: 'hero' })}>
+      🪩 Book the After Party · ₹{pricePerPerson()} <Icon name="arrowRight" />
+    </Link>
+  );
+  if (ended) return <WrapHero visual={visual} partyBtn={partyBtn} />;
   return (
     <section className={`${s.hero} tone-dark`} aria-labelledby="hero-title">
       <StringLights className={s.heroLights} count={24} />
@@ -100,11 +108,7 @@ export default function Hero() {
               </Link>
             )}
           </div>
-          {AFTER_PARTY.bookingOpen && AFTER_PARTY.nights.some((n) => nightOpen(n)) && (
-            <Link href="/after-party" className={`btn btn-lg ${s.heroParty} ${s.heroIn}`} style={{ '--d': '370ms' }} onClick={() => track('cta_click', { cta: 'after_party', location: 'hero' })}>
-              🪩 Book the After Party · ₹{pricePerPerson()} <Icon name="arrowRight" />
-            </Link>
-          )}
+          {partyBtn}
           {TABLE_BOOKING.enabled && (
             <Link href="/winter-carnival" className={`link ${s.heroIn} ${s.heroMore}`} style={{ '--d': '400ms' }}>
               Explore the carnival →
@@ -112,32 +116,83 @@ export default function Hero() {
           )}
         </div>
 
-        <div ref={visual} className={`${s.heroVisual} ${s.heroIn}`} style={{ '--d': '200ms' }}>
-          <div className={s.heroArch}>
-            <Image
-              src="/christmas-flea.jpg"
-              alt="Poppin’s Christmas installation with a red bow, silver stars, a reindeer, a snowman and a lit Christmas tree"
-              fill
-              preload
-              loading="eager"
-              sizes="(max-width: 1023px) 80vw, 40vw"
-              className={s.cover}
-            />
-          </div>
-          <div className={s.heroThumb}>
-            <Image src="/flea-stalls.jpg" alt="Vendors at their stalls at a previous Poppin market" fill sizes="200px" className={s.cover} />
-          </div>
-          <div className={s.heroDate} aria-hidden="true">
-            <span>Dec</span>
-            <strong>23–25</strong>
-            <span>2026</span>
-          </div>
-          <Stamp />
-        </div>
+        <HeroVisual visual={visual} />
       </div>
 
       <div className={`container ${s.heroBottom}`}>
         <Countdown />
+        <p className={s.heroTagline}>
+          <span className="display-italic">“{E.headline}”</span>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function HeroVisual({ visual }) {
+  return (
+    <div ref={visual} className={`${s.heroVisual} ${s.heroIn}`} style={{ '--d': '200ms' }}>
+      <div className={s.heroArch}>
+        <Image
+          src="/christmas-flea.jpg"
+          alt="Poppin’s Christmas installation with a red bow, silver stars, a reindeer, a snowman and a lit Christmas tree"
+          fill
+          preload
+          loading="eager"
+          sizes="(max-width: 1023px) 80vw, 40vw"
+          className={s.cover}
+        />
+      </div>
+      <div className={s.heroThumb}>
+        <Image src="/flea-stalls.jpg" alt="Vendors at their stalls at a previous Poppin market" fill sizes="200px" className={s.cover} />
+      </div>
+      <div className={s.heroDate} aria-hidden="true">
+        <span>Dec</span>
+        <strong>23–25</strong>
+        <span>2026</span>
+      </div>
+      <Stamp />
+    </div>
+  );
+}
+
+// After the carnival: thank-you message; the After Party stays bookable.
+function WrapHero({ visual, partyBtn }) {
+  return (
+    <section className={`${s.hero} tone-dark`} aria-labelledby="hero-title">
+      <StringLights className={s.heroLights} count={24} />
+      <div className={s.heroGlow} aria-hidden="true" />
+      <Snow />
+      <div className={`container ${s.heroGrid}`}>
+        <div className={s.heroCopy}>
+          <p className={`eyebrow ${s.heroIn}`} style={{ '--d': '80ms' }}>
+            {E.fullName}
+          </p>
+          <h1 id="hero-title" className={s.heroTitle}>
+            <SplitWords delay={160}>
+              That’s a wrap on the <span className="display-italic">Winter Carnival!</span>
+            </SplitWords>
+          </h1>
+          <p className={`${s.heroLead} ${s.heroIn}`} style={{ '--d': '220ms' }}>
+            Three days of shopping, food, independent brands and festive vibes at {E.venue.name}. Thank you, Patna, and every brand and partner who made it so special.
+          </p>
+          <div className={s.heroIn} style={{ '--d': '280ms' }}>
+            <EventFacts past />
+          </div>
+          {partyBtn}
+          <div className={`btn-row ${s.heroIn}`} style={{ '--d': '400ms' }}>
+            <Link href="/lineup" className={`btn ${partyBtn ? 'btn-outline' : 'btn-primary'} btn-lg`} onClick={() => track('cta_click', { cta: 'lineup', location: 'hero_wrap' })}>
+              Meet the brands <Icon name="arrowRight" />
+            </Link>
+          </div>
+          <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className={`link ${s.heroIn} ${s.heroMore}`} style={{ '--d': '440ms' }} onClick={() => track('cta_click', { cta: 'instagram', location: 'hero_wrap' })}>
+            Follow {CONTACT.instagramHandle} for what’s next →
+          </a>
+        </div>
+        <HeroVisual visual={visual} />
+      </div>
+
+      <div className={`container ${s.heroBottom}`}>
         <p className={s.heroTagline}>
           <span className="display-italic">“{E.headline}”</span>
         </p>

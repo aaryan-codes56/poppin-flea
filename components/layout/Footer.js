@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Icon from '../ui/Icon';
 import StringLights from '../ui/StringLights';
 import { NAV_LINKS, CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink, SITE } from '@/lib/config/site';
-import { WINTER_CARNIVAL as E } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E, eventEnded } from '@/lib/config/event';
 import VenueChip from '../ui/VenueChip';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import styles from './layout.module.css';
@@ -15,7 +15,19 @@ export default function Footer() {
       <StringLights count={26} className={styles.footerLights} />
       <div className="container">
         <div className={styles.footerCta}>
-          {STALL_BOOKING_OPEN ? (
+          {eventEnded() ? (
+            <>
+              <div>
+                <p className="eyebrow">That’s a wrap · {E.fullName}</p>
+                <h2 className={styles.footerCtaTitle}>
+                  See you at the <span className="display-italic">next Poppin.</span>
+                </h2>
+              </div>
+              <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                Follow {CONTACT.instagramHandle} <Icon name="arrowUpRight" />
+              </a>
+            </>
+          ) : STALL_BOOKING_OPEN ? (
             <>
               <div>
                 <p className="eyebrow">Stall pre-bookings open</p>
