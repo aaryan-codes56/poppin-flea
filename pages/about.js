@@ -9,6 +9,9 @@ import { PartnerWall } from '@/components/sections/Showcase';
 import { WhatToExpect } from '@/components/sections/EventSections';
 import { PAST_EVENTS } from '@/lib/data/events';
 import { SITE } from '@/lib/config/site';
+import { WINTER_CARNIVAL as E, eventEnded } from '@/lib/config/event';
+import { CARNIVAL_2026_PARTNERS as PARTNERS } from '@/lib/data/partners';
+import { liveLineup } from '@/lib/server/brandKits';
 import { organizationSchema } from '@/lib/schema';
 import p from '@/styles/pages.module.css';
 
@@ -18,7 +21,66 @@ const PILLARS = [
   { icon: 'sparkle', title: 'Always an occasion', body: 'Each edition is tied to a celebration — Christmas, Valentine’s, Holi, Navratri — so shopping feels like a festival.' },
 ];
 
-export default function About() {
+// Winter Carnival 2026 recap: what happened, each linking to its own page.
+function CarnivalWrap({ brands }) {
+  const items = [
+    {
+      href: '/lineup',
+      title: brands > 0 ? `${brands} brands` : 'The brands',
+      body: 'Independent labels, makers and food stalls in the line-up.',
+    },
+    {
+      href: '/workshops',
+      title: '4 workshops',
+      body: 'Polaroid clay frames, vision boards, shell mirrors and face painting with Brew & Brush.',
+    },
+    {
+      href: '/after-party',
+      title: 'The After Party',
+      body: 'House music by DR34M$ at Cafe The Cartel on 26 December.',
+    },
+  ];
+  return (
+    <section className="section bg-wine tone-dark" aria-labelledby="wc-wrap">
+      <div className={`container ${p.wrapGrid}`}>
+        <div>
+          <SectionHeading
+            id="wc-wrap"
+            eyebrow={E.fullName}
+            title={
+              <>
+                That’s a wrap on <span className="display-italic">the Winter Carnival.</span>
+              </>
+            }
+            intro={`Three days, 23–25 December 2026, at ${E.venue.name} in Patna. Thank you to every brand, partner and visitor who came out and made it so special.`}
+          />
+          <Reveal as="dl" className={p.wrapCredits}>
+            {[PARTNERS.presentedBy, PARTNERS.official, PARTNERS.venue].map((x) => (
+              <div key={x.name}>
+                <dt>{x.role}</dt>
+                <dd>{x.name}</dd>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+        <ul className={p.wrapList}>
+          {items.map((x, i) => (
+            <Reveal as="li" key={x.href} delay={i * 90}>
+              <Link href={x.href} className={p.wrapItem}>
+                <strong>{x.title}</strong>
+                <span>{x.body}</span>
+                <Icon name="arrowRight" size={20} />
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export default function About({ brands = 0 }) {
+  const ended = eventEnded();
   return (
     <Layout seo={{ title: 'About Poppin', description: SITE.description, jsonLd: organizationSchema() }}>
       <PageHeader
@@ -47,12 +109,14 @@ export default function About() {
               </p>
               <p>
                 Our December 2025 edition welcomed Satvika Celebration as Official Celebration Partner and Dream Maker as Official Décor Partner.
-                On 23–25 December 2026 we’re back at Cafe The Cartel, going bigger with the Poppin Winter Carnival.
+                {ended
+                  ? ' On 23–25 December 2026 we went bigger with the Poppin Winter Carnival at Cafe The Cartel: three days of independent brands, food, craft workshops and a house After Party to close it out.'
+                  : ' On 23–25 December 2026 we’re back at Cafe The Cartel, going bigger with the Poppin Winter Carnival.'}
               </p>
             </Reveal>
             <Reveal className={p.aboutCtas}>
               <Link href="/winter-carnival" className="btn btn-burgundy">
-                Winter Carnival 2026 <Icon name="arrowRight" />
+                {ended ? 'The Winter Carnival' : 'Winter Carnival 2026'} <Icon name="arrowRight" />
               </Link>
               <Link href="/past-events" className="btn btn-outline">
                 {PAST_EVENTS.length} past events
@@ -64,6 +128,8 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+
+      {ended && <CarnivalWrap brands={brands} />}
 
       <section className="section bg-cream-deep" aria-labelledby="pillars">
         <div className="container">
@@ -86,4 +152,10 @@ export default function About() {
       <WhatToExpect tone="dark" />
     </Layout>
   );
+}
+
+export async function getStaticProps() {
+  // Live line-up count for the carnival recap (refreshed every 10 minutes).
+  const lineup = await liveLineup().catch(() => []);
+  return { props: { brands: lineup.length }, revalidate: 600 };
 }
