@@ -1200,3 +1200,32 @@ a.partnerInner:hover {
     justify-content: center;
   }
 }
+
+/* Event card links (e.g. the Winter Carnival recap pages) */
+.eventLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+/* Featured event: full width, photo beside the details (past-events page) */
+.eventFeature {
+  grid-column: 1 / -1;
+}
+@media (min-width: 860px) {
+  .eventFeature .eventCard {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .eventFeature .eventMedia {
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
+  .eventFeature .eventBody {
+    align-content: center;
+    padding: var(--sp-6) var(--sp-6) var(--sp-6) var(--sp-5);
+  }
+  .eventFeature .eventBody h3 {
+    font-size: var(--fs-2xl);
+  }
+}

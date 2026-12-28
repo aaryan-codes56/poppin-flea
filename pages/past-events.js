@@ -14,7 +14,7 @@ export default function PastEvents() {
     <Layout
       seo={{
         title: 'Past events',
-        description: 'The Poppin event archive: Christmas markets, the Valentine Edition, Garda Holi Festival and Garda Garba in Patna.',
+        description: 'The Poppin event archive: Poppin Winter Carnival 2026, the Christmas markets, the Valentine Edition, Garda Holi Festival and Garda Garba in Patna.',
       }}
     >
       <PageHeader
@@ -24,7 +24,7 @@ export default function PastEvents() {
             Every edition, <span className="display-italic">so far.</span>
           </>
         }
-        intro="Christmas markets, Valentine’s, Holi and Navratri: the Poppin markets and co-productions that brought Patna together."
+        intro="From the first Christmas flea in 2024 to the Poppin Winter Carnival 2026: the Poppin markets and co-productions that brought Patna together."
       />
       <section className="section bg-cream">
         <div className="container">
@@ -32,8 +32,8 @@ export default function PastEvents() {
             <div key={y} className={p.yearBlock}>
               <h2 className={p.yearTitle}>{y}</h2>
               <ul className={p.archiveGrid}>
-                {PAST_EVENTS.filter((e) => e.year === y).map((e, i) => (
-                  <EventCard key={e.slug} event={e} index={i} />
+                {PAST_EVENTS.filter((e) => e.year === y).map((e, i, list) => (
+                  <EventCard key={e.slug} event={e} index={i} feature={list.length === 1} />
                 ))}
               </ul>
             </div>

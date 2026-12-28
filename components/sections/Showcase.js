@@ -248,9 +248,9 @@ export function PartnerWall({ compact = false }) {
 }
 
 // ---------- Past events ----------
-export function EventCard({ event, index = 0, large = false }) {
+export function EventCard({ event, index = 0, large = false, feature = false }) {
   return (
-    <Reveal as="li" delay={(index % 3) * 80} className={`${s.cell} ${large ? s.eventLarge : ''}`}>
+    <Reveal as="li" delay={(index % 3) * 80} className={`${s.cell} ${large ? s.eventLarge : ''} ${feature ? s.eventFeature : ''}`}>
       <TiltBox as="article" max={4} className={s.eventCard}>
       <div className={`${s.eventMedia} ${event.imageKind === 'poster' ? s.eventPoster : ''}`}>
         <Image src={event.image} alt={event.imageAlt} fill sizes={large ? '(max-width: 900px) 92vw, 55vw' : '(max-width: 900px) 92vw, 30vw'} className={s.cover} />
@@ -275,6 +275,15 @@ export function EventCard({ event, index = 0, large = false }) {
           <a href={event.press.url} target="_blank" rel="noopener noreferrer" className={`link ${s.press}`}>
             In the press: {event.press.outlet} <Icon name="external" size={14} />
           </a>
+        )}
+        {event.links && (
+          <div className={s.eventLinks}>
+            {event.links.map((l) => (
+              <Link key={l.href} href={l.href} className="btn btn-sm btn-outline">
+                {l.label}
+              </Link>
+            ))}
+          </div>
         )}
         {event.yearNote && <p className={s.eventNote}>{event.yearNote}</p>}
       </div>
