@@ -6,7 +6,9 @@ import Icon from '../ui/Icon';
 import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
 import { track } from '@/lib/analytics';
-import { PARTNER, WORKSHOPS, BAILEY, registrationOpen, closedLabel } from '@/lib/config/workshops';
+import { useEffect, useRef, useState } from 'react';
+import Gallery from '../ui/Gallery';
+import { PARTNER, WORKSHOPS, CARNIVAL_PHOTO_GROUPS, CARNIVAL_WORKSHOP_PHOTOS, carnivalPhoto, registrationOpen, closedLabel } from '@/lib/config/workshops';
 import s from './workshops.module.css';
 
 // "POPPIN' × brew & brush" logo lock-up. `tone` = background it sits on.
@@ -132,6 +134,90 @@ const STEPS = [
   ['You’re in', 'We verify the payment and confirm your seats.'],
 ];
 
+// Photos from the carnival workshops. The four workshop tiles filter the
+// gallery; links to #photos-<key> (from the hero prints) pick a tile too.
+export function CarnivalPhotos() {
+  const [group, setGroup] = useState('all');
+  const root = useRef(null);
+  const total = CARNIVAL_WORKSHOP_PHOTOS.length;
+  const count = (key) => CARNIVAL_WORKSHOP_PHOTOS.filter((p) => p.group === key).length;
+  const items = group === 'all' ? CARNIVAL_WORKSHOP_PHOTOS : CARNIVAL_WORKSHOP_PHOTOS.filter((p) => p.group === group);
+  const current = CARNIVAL_PHOTO_GROUPS.find((g) => g.key === group);
+
+  useEffect(() => {
+    const fromHash = () => {
+      const key = window.location.hash.replace('#photos-', '');
+      if (!window.location.hash.startsWith('#photos-') || !CARNIVAL_PHOTO_GROUPS.some((g) => g.key === key)) return;
+      setGroup(key);
+      root.current?.closest('section')?.scrollIntoView({ block: 'start' });
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
+
+  return (
+    <div ref={root}>
+      <ul className={s.tiles} aria-label="Show photos from one workshop">
+        {CARNIVAL_PHOTO_GROUPS.map((g) => {
+          const cover = carnivalPhoto(g.cover);
+          const on = group === g.key;
+          return (
+            <li key={g.key}>
+              <button type="button" className={s.tile} aria-pressed={on} data-dim={group !== 'all' && !on ? '' : undefined} onClick={() => setGroup(on ? 'all' : g.key)}>
+                <span className={s.tileImg}>
+                  {cover && <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes="(max-width: 760px) 46vw, 280px" />}
+                </span>
+                <span className={s.tileBody}>
+                  <strong>{g.label}</strong>
+                  <span>{g.when}</span>
+                  <span className={s.tileCount}>
+                    {on ? 'Showing' : 'See'} {count(g.key)} photos
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className={s.galleryBar} aria-live="polite">
+        <p>{current ? `${items.length} photos from ${current.label}` : `All ${total} photos`}</p>
+        {current && (
+          <button type="button" className="link" onClick={() => setGroup('all')}>
+            Show all {total} photos
+          </button>
+        )}
+      </div>
+      <div className={s.pastGallery}>
+        <Gallery key={group} items={items} />
+      </div>
+    </div>
+  );
+}
+
+// Hero after the carnival: one print from each workshop, stacked like
+// Polaroids on a table. Each links to that workshop's photos.
+export function PrintStack() {
+  return (
+    <ul className={s.prints} aria-label="A photo from each workshop">
+      {CARNIVAL_PHOTO_GROUPS.map((g, i) => {
+        const p = carnivalPhoto(g.print);
+        if (!p) return null;
+        return (
+          <li key={g.key} className={`${s.print} ${s[`print${i + 1}`]}`}>
+            <a href={`#photos-${g.key}`}>
+              <span className={s.printImg}>
+                <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(max-width: 860px) 46vw, 260px" priority={i < 2} />
+              </span>
+              <span className={s.printCaption}>{g.label}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function HowItWorks() {
   return (
     <ol className={s.steps}>
@@ -146,18 +232,41 @@ export function HowItWorks() {
   );
 }
 
-export function BaileyWorkshops() {
+// After the carnival: a few workshop photos linking to the full gallery.
+export function WorkshopsWrap() {
+  const picks = ['polaroid-37', 'shell-12', 'vision-08', 'face-18'].map((f) => CARNIVAL_WORKSHOP_PHOTOS.find((p) => p.src.endsWith(`/${f}.jpg`))).filter(Boolean);
   return (
-    <ul className={s.baileyGrid}>
-      {BAILEY.workshops.map((w, i) => (
-        <Reveal as="li" key={w.n} delay={(i % 5) * 60} className={`${s.bTile} ${s[`bTile_${i % 4}`]}`}>
-          <span className={s.bNum}>{w.n}</span>
-          <h3 className={s.bName}>{w.name}</h3>
-          <p>{w.description}</p>
-          {w.kids && <span className={s.kids}>Kid-friendly</span>}
+    <section className="section bg-white" aria-labelledby="ws-wrap-title">
+      <div className="container">
+        <Reveal>
+          <CollabLockup tone="light" size="sm" />
         </Reveal>
-      ))}
-    </ul>
+        <SectionHeading
+          id="ws-wrap-title"
+          eyebrow="Workshops"
+          title={
+            <>
+              Crafted at <span className="display-italic">the carnival.</span>
+            </>
+          }
+          intro={`Polaroid clay frames, vision boards, shell mirrors and face painting with ${PARTNER.name}. Thank you to everyone who made something with us!`}
+        />
+        <ul className={s.wrapStrip}>
+          {picks.map((p, i) => (
+            <Reveal as="li" key={p.src} delay={i * 90}>
+              <Link href="/workshops#carnival-photos" tabIndex={-1} aria-hidden="true">
+                <Image src={p.src} alt="" width={p.width} height={p.height} sizes="(max-width: 700px) 46vw, 24vw" />
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal className="btn-row">
+          <Link href="/workshops#carnival-photos" className="btn btn-primary btn-lg" onClick={() => track('cta_click', { cta: 'workshop_photos', location: 'carnival_wrap' })}>
+            See all the photos <Icon name="arrowRight" />
+          </Link>
+        </Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -180,7 +289,7 @@ export function WorkshopsSpotlight({ tone = 'dark' }) {
                 Don’t just shop. <span className="display-italic">Make something.</span>
               </>
             }
-            intro={`Hands-on craft workshops with ${PARTNER.name} at ${WORKSHOPS[0].venue.name} on 24 & 25 December, with more coming to ${BAILEY.name}.`}
+            intro={`Hands-on craft workshops with ${PARTNER.name} at ${WORKSHOPS[0].venue.name} on 24 & 25 December.`}
           />
           <Reveal className="btn-row">
             <Link href="/workshops" className="btn btn-primary btn-lg" onClick={() => track('cta_click', { cta: 'explore_workshops', location: 'spotlight' })}>

@@ -384,78 +384,6 @@
   background: var(--cream-200);
 }
 
-/* ---------- Bailey Square ---------- */
-.soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: var(--r-pill);
-  background: var(--ink-900);
-  color: var(--pop-yellow);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-}
-.baileyGrid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: var(--sp-4);
-}
-.bTile {
-  --tile: var(--pop-yellow);
-  position: relative;
-  display: grid;
-  gap: 0.4rem;
-  align-content: start;
-  padding: var(--sp-5);
-  border-radius: var(--r-lg);
-  background: var(--white);
-  border: 2px solid var(--ink-900);
-  box-shadow: 4px 4px 0 var(--tile);
-  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
-}
-.bTile:hover {
-  transform: translateY(-3px) rotate(-0.6deg);
-  box-shadow: 6px 7px 0 var(--tile);
-}
-.bTile_1 {
-  --tile: var(--pop-teal);
-}
-.bTile_2 {
-  --tile: #e8475a;
-}
-.bTile_3 {
-  --tile: var(--burgundy-700);
-}
-.bTile p {
-  font-size: var(--fs-sm);
-  color: var(--ink-500);
-}
-.bNum {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink-900);
-}
-.bName {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-snug);
-}
-.kids {
-  justify-self: start;
-  margin-top: 0.3rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--r-pill);
-  background: var(--cream-100);
-  border: 1px solid var(--cream-300);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-}
-
 /* ---------- Past workshops ---------- */
 .galleryHead {
   display: flex;
@@ -746,4 +674,258 @@
 /* On-spot registration form */
 .onSpotForm {
   max-width: 760px;
+}
+
+/* ---------- Carnival photos: workshop tiles filter the gallery ---------- */
+.tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin: 0 0 var(--sp-6);
+  padding: 0;
+}
+.tile {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: auto 1fr;
+  text-align: left;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--white);
+  overflow: hidden;
+  transition: opacity var(--dur), border-color var(--dur), box-shadow var(--dur);
+}
+.tileImg {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--cream-200);
+}
+.tileImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out);
+}
+.tile:hover .tileImg img {
+  transform: scale(1.05);
+}
+.tileBody {
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.tileBody strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--ink-900);
+}
+.tileCount {
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: var(--burgundy-600);
+}
+.tile[aria-pressed='true'] {
+  border-color: var(--burgundy-800);
+  box-shadow: 0 0 0 2px var(--burgundy-800);
+}
+.tile[data-dim] {
+  opacity: 0.55;
+}
+.tile[data-dim]:hover {
+  opacity: 0.85;
+}
+.galleryBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  margin-bottom: var(--sp-4);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
+  .tileBody {
+    padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  }
+  .tileBody strong {
+    font-size: var(--fs-md);
+  }
+}
+
+/* ---------- Wrap-up hero: a stack of Polaroid prints ---------- */
+.wrapHero {
+  text-align: left;
+}
+.wrapGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+}
+.wrapText {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-5);
+}
+.wrapText .heroTitle {
+  max-width: 13ch;
+}
+.prints {
+  list-style: none;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1.16;
+  justify-self: center;
+}
+.print {
+  position: absolute;
+  width: 47%;
+  transform: rotate(var(--r));
+  transition: transform 300ms var(--ease-out);
+}
+.print a {
+  display: block;
+  padding: 0.6rem 0.6rem 0;
+  background: var(--cream-50);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 18px 34px rgba(0, 0, 0, 0.45);
+  color: var(--ink-900);
+}
+.printImg {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--cream-200);
+}
+.printImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.printCaption {
+  display: block;
+  padding: 0.55rem 0.2rem 0.7rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.85rem, 0.75rem + 0.4vw, 1.05rem);
+  text-align: center;
+  white-space: nowrap;
+}
+.print1 {
+  top: 0;
+  left: 1%;
+  --r: -7deg;
+  z-index: 2;
+}
+.print2 {
+  top: 4%;
+  right: 1%;
+  --r: 6deg;
+  z-index: 1;
+}
+.print3 {
+  bottom: 1%;
+  left: 6%;
+  --r: 3deg;
+  z-index: 3;
+}
+.print4 {
+  bottom: 4%;
+  right: 0;
+  --r: -4deg;
+  z-index: 4;
+}
+.print:hover,
+.print:focus-within {
+  z-index: 5;
+  transform: rotate(0deg) scale(1.04);
+}
+/* One load moment: the prints drop onto the table, one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .print a {
+    animation: print-drop 700ms var(--ease-out) both;
+  }
+  .print2 a {
+    animation-delay: 140ms;
+  }
+  .print3 a {
+    animation-delay: 280ms;
+  }
+  .print4 a {
+    animation-delay: 420ms;
+  }
+}
+@keyframes print-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-36px) scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 860px) {
+  .wrapGrid {
+    grid-template-columns: 1fr;
+  }
+  .prints {
+    width: 92%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1.3;
+  }
+}
+
+.wsGallery > ul {
+  columns: 3 220px;
+}
+@media (max-width: 600px) {
+  .wsGallery > ul {
+    columns: 2;
+  }
+}
+
+/* Carnival page: a strip of workshop photos after the carnival */
+.wrapStrip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin: 0 0 var(--sp-6);
+  padding: 0;
+}
+.wrapStrip a {
+  display: block;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+.wrapStrip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur) var(--ease-out);
+}
+.wrapStrip a:hover img {
+  transform: scale(1.04);
+}
+@media (max-width: 700px) {
+  .wrapStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
 }

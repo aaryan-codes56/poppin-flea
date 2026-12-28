@@ -11,7 +11,7 @@ import Faq from '@/components/ui/Faq';
 import StringLights from '@/components/ui/StringLights';
 import { EventFacts, Stamp } from '@/components/sections/Hero';
 import { WhatToExpect, Announcements, TableCta } from '@/components/sections/EventSections';
-import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced } from '@/lib/config/event';
+import { WINTER_CARNIVAL as E, VENDOR_CATEGORIES, venueText, isVenueAnnounced, eventEnded } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
 import { TABLE_BOOKING } from '@/lib/config/tableBooking';
 import { partyBookingOpen } from '@/lib/config/afterParty';
@@ -23,7 +23,7 @@ import { publishedAnnouncements } from '@/lib/server/announcements';
 import { liveLineup } from '@/lib/server/brandKits';
 import { LineupSection } from '@/components/sections/Lineup';
 import { CarnivalPartners } from '@/components/sections/CarnivalPartners';
-import { WorkshopsSpotlight } from '@/components/sections/Workshops';
+import { WorkshopsSpotlight, WorkshopsWrap } from '@/components/sections/Workshops';
 import { WORKSHOPS, registrationOpen } from '@/lib/config/workshops';
 import { Snow, SplitWords } from '@/components/ui/motion';
 import p from '@/styles/pages.module.css';
@@ -31,6 +31,8 @@ import p from '@/styles/pages.module.css';
 const PENDING = 'Shared by the team when you enquire';
 
 export default function WinterCarnival({ announcements, lineup }) {
+  // After 25 Dec the page reads as a wrap-up.
+  const ended = eventEnded();
   const stallInfo = [
     ['Booking status', 'Pre-bookings open'],
     ['Availability', 'Limited stalls'],
@@ -46,8 +48,10 @@ export default function WinterCarnival({ announcements, lineup }) {
     <Layout
       overlayNav
       seo={{
-        title: `${E.fullName} — ${STALL_BOOKING_OPEN ? 'Stalls open' : 'We’re live'} · 23–25 Dec, Patna`,
-        description: `${E.headline} 23–25 December 2026 at ${venueText()}. ${E.description} ${STALL_BOOKING_OPEN ? 'Book a stall' : 'Questions'}: call ${CONTACT.phone}.`,
+        title: `${E.fullName} — ${STALL_BOOKING_OPEN ? 'Stalls open' : ended ? 'That’s a wrap' : 'We’re live'} · 23–25 Dec, Patna`,
+        description: ended
+          ? `That’s a wrap on ${E.fullName}: 23–25 December 2026 at ${venueText()}. Thank you, Patna! Follow ${CONTACT.instagramHandle} for what’s next.`
+          : `${E.headline} 23–25 December 2026 at ${venueText()}. ${E.description} ${STALL_BOOKING_OPEN ? 'Book a stall' : 'Questions'}: call ${CONTACT.phone}.`,
         jsonLd: graph(eventSchema(), faqSchema(FAQS)),
       }}
     >
@@ -58,7 +62,7 @@ export default function WinterCarnival({ announcements, lineup }) {
         <StringLights className={p.wcLights} count={26} />
         <Snow count={40} />
         <div className={`container ${p.wcHeroInner}`}>
-          <p className="eyebrow">{E.returnLine}</p>
+          <p className="eyebrow">{ended ? 'Thank you, Patna!' : E.returnLine}</p>
           <h1 id="wc-title" className={p.wcTitle}>
             <SplitWords delay={120} step={110}>
               Poppin <span className="display-italic">Winter Carnival</span>
@@ -66,7 +70,7 @@ export default function WinterCarnival({ announcements, lineup }) {
             <span className={p.wcYear}>2026</span>
           </h1>
           <p className={p.wcHeadline}>{E.headline}</p>
-          <EventFacts />
+          <EventFacts past={ended} />
           <div className="btn-row">
             {STALL_BOOKING_OPEN && (
               <Link href="/book-a-stall" className="btn btn-primary btn-lg">
@@ -81,6 +85,11 @@ export default function WinterCarnival({ announcements, lineup }) {
               <a href="#details" className={`btn ${STALL_BOOKING_OPEN ? 'btn-outline' : 'btn-primary'} btn-lg`}>
                 Event details
               </a>
+            )}
+            {ended && (
+              <Link href="/workshops#carnival-photos" className="btn btn-outline btn-lg">
+                Workshop photos
+              </Link>
             )}
           </div>
           <div className={p.wcCountdown}>
@@ -106,11 +115,19 @@ export default function WinterCarnival({ announcements, lineup }) {
             />
             <Reveal className={p.prose}>
               <p className={p.bigQuote}>{E.description}</p>
-              <p>
-                Expect shopping from independent businesses, fashion and lifestyle labels, handmade products, food and refreshments and plenty of
-                unique finds, all wrapped in Christmas and New Year atmosphere, at Cafe The Cartel on Vidyapati Marg, the home of Poppin
-                Christmas 2025. Doors open at 4 PM on all three days.
-              </p>
+              {ended ? (
+                <p>
+                  Three days of shopping from independent businesses, fashion and lifestyle labels, handmade products, food and refreshments,
+                  plus craft workshops with Brew &amp; Brush, all wrapped in Christmas and New Year atmosphere at Cafe The Cartel on Vidyapati
+                  Marg. Thank you to every brand, partner and visitor who made it so special.
+                </p>
+              ) : (
+                <p>
+                  Expect shopping from independent businesses, fashion and lifestyle labels, handmade products, food and refreshments and plenty of
+                  unique finds, all wrapped in Christmas and New Year atmosphere, at Cafe The Cartel on Vidyapati Marg, the home of Poppin
+                  Christmas 2025. Doors open at 4 PM on all three days.
+                </p>
+              )}
             </Reveal>
             <Reveal className={p.shareBox}>
               <p className={p.shareLabel}>Tell your friends</p>
@@ -157,7 +174,7 @@ export default function WinterCarnival({ announcements, lineup }) {
               </div>
               <div>
                 <dt>Stalls</dt>
-                <dd>{STALL_BOOKING_OPEN ? 'Pre-bookings open · limited' : 'Bookings closed · the carnival is live'}</dd>
+                <dd>{STALL_BOOKING_OPEN ? 'Pre-bookings open · limited' : ended ? 'That’s a wrap · thank you, brands!' : 'Bookings closed · the carnival is live'}</dd>
               </div>
             </dl>
           </Reveal>
@@ -172,7 +189,7 @@ export default function WinterCarnival({ announcements, lineup }) {
       {!TABLE_BOOKING.enabled && <AfterPartySpotlight />}
       <WhatToExpect tone={TABLE_BOOKING.enabled || partyBookingOpen() ? 'dark' : 'light'} />
       {/* Workshops only while one of them still takes registrations. */}
-      {WORKSHOPS.some((w) => registrationOpen(w)) && <WorkshopsSpotlight tone="light" />}
+      {WORKSHOPS.some((w) => registrationOpen(w)) ? <WorkshopsSpotlight tone="light" /> : ended && <WorkshopsWrap />}
 
       {/* Vendor categories (a call for stall applications, so only while stalls are open) */}
       {STALL_BOOKING_OPEN && (

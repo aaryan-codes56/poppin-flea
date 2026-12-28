@@ -6,18 +6,25 @@ import { Snow } from '@/components/ui/motion';
 import { CollabLockup, CraftStickers } from '@/components/sections/Workshops';
 import WorkshopForm from '@/components/forms/WorkshopForm';
 import { whatsappLink } from '@/lib/config/site';
-import { PARTNER, WORKSHOPS, workshopBySlug, registrationOpen } from '@/lib/config/workshops';
+import Gallery from '@/components/ui/Gallery';
+import SectionHeading from '@/components/ui/SectionHeading';
+import { WINTER_CARNIVAL as E, eventEnded } from '@/lib/config/event';
+import { PARTNER, WORKSHOPS, workshopBySlug, registrationOpen, carnivalPhotosFor } from '@/lib/config/workshops';
 import s from '@/components/sections/workshops.module.css';
 
 export default function WorkshopPage({ slug }) {
   const w = workshopBySlug(slug);
   const open = registrationOpen(w);
+  const photos = carnivalPhotosFor(slug);
+  const ended = eventEnded();
   return (
     <Layout
       stickyCta={false}
       seo={{
         title: `${w.name}: Poppin × ${PARTNER.name}`,
-        description: `${w.description} ${w.dateLabel}, ${w.time} at ${w.venue.name}, ${w.venue.area}. ₹${w.price.single} single, ₹${w.price.couple} couple. Register and pay online.`,
+        description: ended
+          ? `That’s a wrap on the ${w.name} at ${E.fullName}: ${w.dateLabel} at ${w.venue.name}, ${w.venue.area}. See the photos.`
+          : `${w.description} ${w.dateLabel}, ${w.time} at ${w.venue.name}, ${w.venue.area}. ₹${w.price.single} single, ₹${w.price.couple} couple.${open ? ' Register and pay online.' : ''}`,
         image: w.poster.src,
         imageAlt: w.name,
       }}
@@ -76,6 +83,27 @@ export default function WorkshopPage({ slug }) {
             <WorkshopForm workshop={w} />
           ) : (
             <div style={{ textAlign: 'center', display: 'grid', gap: '1rem', justifyItems: 'center' }}>
+              {ended ? (
+                <>
+                  <h2 className={s.wsTitle} style={{ color: 'var(--ink-900)' }}>
+                    That’s a <span className="display-italic">wrap!</span>
+                  </h2>
+                  <p className="muted">
+                    The {w.name} took place on {w.dateLabel} at {w.venue.name}. Thank you to everyone who came and crafted with {PARTNER.name}!
+                  </p>
+                  <div className="btn-row" style={{ justifyContent: 'center' }}>
+                    {photos.length > 0 && (
+                      <a href="#ws-photos" className="btn btn-primary">
+                        See the photos <Icon name="arrowRight" />
+                      </a>
+                    )}
+                    <Link href="/workshops" className="btn btn-outline">
+                      All workshops
+                    </Link>
+                  </div>
+                </>
+              ) : (
+                <>
               <h2 className={s.wsTitle} style={{ color: 'var(--ink-900)' }}>
                 {w.soldOut ? 'We’re full!' : 'Registration is closed.'}
               </h2>
@@ -92,10 +120,37 @@ export default function WorkshopPage({ slug }) {
               >
                 <Icon name="whatsapp" /> {w.soldOut ? 'Questions? WhatsApp us' : 'WhatsApp us'}
               </a>
+                </>
+              )}
             </div>
           )}
         </div>
       </section>
+
+      {photos.length > 0 && (
+        <section className="section bg-cream-deep" id="ws-photos" aria-labelledby="ws-photos-title" style={{ scrollMarginTop: 'var(--nav-h)' }}>
+          <div className="container">
+            <SectionHeading
+              id="ws-photos-title"
+              eyebrow={`${E.fullName} · ${w.dateLabel}`}
+              title={
+                <>
+                  How it <span className="display-italic">went.</span>
+                </>
+              }
+              intro={`Photos from the ${w.name} at ${w.venue.name}. Tap a photo to see it bigger.`}
+            />
+            <div className={s.wsGallery}>
+              <Gallery items={photos} />
+            </div>
+            <p style={{ marginTop: '2rem' }}>
+              <Link href="/workshops#carnival-photos" className="link">
+                See photos from every carnival workshop →
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
     </Layout>
   );
 }

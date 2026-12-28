@@ -8,7 +8,7 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import { CONTACT, WHATSAPP_MESSAGES, STALL_BOOKING_OPEN, whatsappLink } from '@/lib/config/site';
 import { WINTER_CARNIVAL as E } from '@/lib/config/event';
 import VenueChip from '@/components/ui/VenueChip';
-import { FAQS } from '@/lib/data/faqs';
+import { faqsAt } from '@/lib/data/faqs';
 import { track } from '@/lib/analytics';
 import p from '@/styles/pages.module.css';
 
@@ -98,7 +98,7 @@ export default function Contact() {
       <section className="section bg-white" aria-labelledby="contact-faq">
         <div className="container-narrow">
           <SectionHeading id="contact-faq" eyebrow="FAQ" title="Before you ask…" align="center" />
-          <Faq items={FAQS.filter((_, i) => [1, 2, 4, 6, 9].includes(i))} />
+          <Faq items={faqsAt([1, 2, 4, 6, 9])} />
         </div>
       </section>
     </Layout>

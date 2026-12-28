@@ -1,4 +1,4 @@
-// Booking for the Poppin After Party (26 Dec / 31st Night).
+// Booking for the Poppin After Party (26 Dec).
 // Step 1: details. Step 2: pay by UPI, then enter the transaction ID (UTR).
 // Progress is saved on the device, so leaving for the UPI app and coming back
 // (even if the browser reloads the page) loses nothing.

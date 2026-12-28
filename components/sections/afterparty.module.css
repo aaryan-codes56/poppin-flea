@@ -1,5 +1,5 @@
 /* Poppin After Party page: styled after the posters (red curtains, chrome
-   lettering, white date strip, dark band, gold for the 31st). */
+   lettering, white date strip, dark band). */
 .page {
   --ap-red: #d8141f;
   --ap-red-deep: #a90d18;
@@ -496,5 +496,95 @@
     max-width: 440px;
     margin-inline: auto;
     width: 100%;
+  }
+}
+
+/* ---------- Wrap-up (after 26 Dec) ---------- */
+/* A rubber stamp pressed onto the poster title: the page's one moment. */
+.wrapStamp {
+  position: relative;
+  z-index: 1;
+  margin-top: -0.9rem;
+  padding: 0.35rem 1.1rem 0.45rem;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ap-red-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem);
+  line-height: 1.1;
+  outline: 2px solid var(--ap-red-ink);
+  outline-offset: -6px;
+  box-shadow: 0 8px 0 rgba(26, 3, 6, 0.45);
+  transform: rotate(-5deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wrapStamp {
+    animation: ap-stamp 520ms 350ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+}
+@keyframes ap-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(1.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-5deg) scale(1);
+  }
+}
+.thanks {
+  max-width: 44ch;
+  font-size: var(--fs-md);
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: balance;
+}
+.solo {
+  --night: #ff5a66;
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  max-width: 900px;
+  margin-inline: auto;
+}
+.soloPoster {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  transform: rotate(-2deg);
+  transition: transform 300ms var(--ease-out);
+}
+.soloPoster:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+.soloPoster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.soloBody {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+}
+.soloBody .nightMeta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.soloCredits {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+@media (max-width: 760px) {
+  .solo {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    max-width: 420px;
+  }
+  .soloPoster {
+    width: min(78vw, 320px);
   }
 }

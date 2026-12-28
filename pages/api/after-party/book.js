@@ -1,4 +1,4 @@
-// Public booking for the Poppin After Party (26 Dec / 31st Night).
+// Public booking for the Poppin After Party (26 Dec).
 // People pay by UPI first, then enter the UPI transaction ID (UTR). The team
 // checks it and confirms in the admin; both steps send an email.
 import { store } from '@/lib/server/store';
@@ -7,7 +7,7 @@ import { clean, isEmail, normalisePhone, body, LIMITS } from '@/lib/server/valid
 import { afterPartyRef, verifyPartyUploadToken } from '@/lib/server/tokens';
 import { isPartyScreenshotUrl } from '@/lib/server/media';
 import { sendMail, organiserEmail, afterPartyReceivedEmail, afterPartyOrganiserEmail } from '@/lib/server/mailer';
-import { AFTER_PARTY, PARTY_STATUS, nightBySlug, nightOpen, pricePerPerson } from '@/lib/config/afterParty';
+import { AFTER_PARTY, PARTY_STATUS, nightBySlug, nightOpen, partyBookingOpen, pricePerPerson } from '@/lib/config/afterParty';
 import { REG_STATUS } from '@/lib/config/workshops';
 import { normaliseUtr } from '../workshops/register';
 
@@ -57,6 +57,7 @@ const inFlight = new Set();
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
+  if (!partyBookingOpen()) return res.status(403).json({ message: 'After-party bookings have closed.' });
   const input = body(req);
   if (clean(input.website)) return res.status(200).json({ ok: true, ref: 'PAP-RECEIVED' }); // honeypot
 
