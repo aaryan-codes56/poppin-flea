@@ -14,6 +14,10 @@ import styles from './layout.module.css';
 
 const PLAUSIBLE = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
+// The sticky bar only shows while there is something to book (stall, table or
+// After Party). Without one it was just WhatsApp/call icons, so it stays off.
+const hasBookingCta = () => STALL_BOOKING_OPEN || TABLE_BOOKING.enabled || partyBookingOpen();
+
 // Sticky bottom bar on phones: appears after the first screen of scrolling.
 // Hidden over the footer (so it never covers footer links) and while a form field is focused.
 // While it shows, the navbar's own Stall/Table buttons fade out (see layout.module.css).
@@ -107,7 +111,7 @@ export default function Layout({ children, seo = {}, overlayNav = false, stickyC
         {children}
       </main>
       <Footer />
-      {stickyCta && <MobileCta />}
+      {stickyCta && hasBookingCta() && <MobileCta />}
     </>
   );
 }
