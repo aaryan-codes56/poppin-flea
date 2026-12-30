@@ -1,6 +1,6 @@
 import { Html, Head, Main, NextScript } from 'next/document';
 import Splash, { splashCss, splashHeadScript } from '@/components/layout/Splash';
-import { WINTER_CARNIVAL as EV } from '@/lib/config/event';
+import { WINTER_CARNIVAL as EV, eventEnded } from '@/lib/config/event';
 
 export default function Document() {
   return (
@@ -26,7 +26,13 @@ export default function Document() {
         </noscript>
       </Head>
       <body>
-        <Splash tagline={`<span>${EV.name.replace('Poppin ', '')}</span> <span><b>${EV.dateLabel.replace(' 2026', '')}</b> · ${EV.city}</span>`} />
+        <Splash
+          tagline={
+            eventEnded()
+              ? `<span>That’s a wrap</span> <span>· <b>Thank you, Patna!</b></span>`
+              : `<span>${EV.name.replace('Poppin ', '')}</span> <span><b>${EV.dateLabel.replace(' 2026', '')}</b> · ${EV.city}</span>`
+          }
+        />
         <Main />
         <NextScript />
       </body>
